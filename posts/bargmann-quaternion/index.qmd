@@ -2,7 +2,7 @@
 title: "What a Projective Qubit Triangle Remembers"
 subtitle: "Quaternions, the Bargmann invariant, and an elliptic cousin of hyperbolic geometry"
 author: "John Coady"
-date: "2026-11-15"
+date: "2026-11-14"
 categories: [pure-math, geometry, mathematical-physics, quantum mechanics, quaternions]
 description: "Three qubit states, a triangle on the Bloch sphere, and the question of what survives when you identify a Bloch vector with its antipode."
 format:

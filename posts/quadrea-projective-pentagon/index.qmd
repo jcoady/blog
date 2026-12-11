@@ -1,0 +1,230 @@
+---
+title: "The Quadrea of a Projective Pentagon: Gram Cycles, Vertex Coincidences, and Lean 4 Verification"
+description: "Extending Universal Hyperbolic Geometry's quadrea from Standard Triangle 1 and Standard Quadrangle 1 to a projective pentagon, proving the degeneration ladder SP₁ → SQ₁ → ST₁ and summarizing machine verification in Lean 4."
+author: "John D. Coady"
+date: "2026-12-11"
+categories: [pure-math, universal-hyperbolic-geometry, projective-geometry, quadrea, lean4]
+format:
+  html:
+    toc: true
+---
+
+::: {.callout-note title="Companion resources"}
+- **Previous post in this series:** [*The Quadrea of a Projective Quadrangle: Archimedes’ Function & Projective Pythagoras*](https://jcoady.github.io/blog/posts/quadrea-projective-quadrangle/) ([Zenodo paper, DOI: 10.5281/zenodo.17081213](https://doi.org/10.5281/zenodo.17081213)).
+- **Research paper & Lean 4 formalization (Zenodo, open access):** John D. Coady, *The Order-Preserving Cycle Quadrea of a Projective Pentagon in Universal Hyperbolic Geometry* (Version 2, including `UHG.lean`), 2026. DOI: [10.5281/zenodo.25023770](https://doi.org/10.5281/zenodo.25023770).
+- **Interactive web explorer:** [*Standard Pentagon Quadrea & Degenerations in Universal Hyperbolic Geometry*](https://jcoady.github.io/sites/projective-pentagon/) — live exact rational ($\mathbb{Q}$) canvas for $ST_1$, $SQ_1$, $SP_1$, vertex coincidences, and $O(n^3)$ trace cross-verification.
+:::
+
+## From the quadrangle to the pentagon
+
+In an [earlier post](https://jcoady.github.io/blog/posts/quadrea-projective-quadrangle/) based on [Coady (2025)](https://doi.org/10.5281/zenodo.17081213), we filled a gap in N. J. Wildberger's Universal Hyperbolic Geometry (UHG) by constructing the quadrea $\mathcal{B}(\overline{a_1a_2a_3a_4})$ of a projective quadrangle. The idea was to triangulate the quadrangle in two ways, obtain two quadratic constraints on $\mathcal{B}$, and let Archimedes' function $A(x,y,z) = (x+y+z)^2 - 2(x^2+y^2+z^2)$ certify that they share a rational root.
+
+That raises a natural next question: **what happens at $n = 5$?**
+
+If you try to generalize the quadrangle's triangulation trick directly to a pentagon—summing triangle quadreas across the five fan triangulations $J_k^{(5)} = \mathcal{A}_{k,k+1,k+2}+\mathcal{A}_{k,k+2,k+3}+\mathcal{A}_{k,k+3,k+4}$—it breaks immediately. Even when two adjacent vertices are right ($S_2 = S_3 = 1$), the five fan sums disagree with one another and with the true invariant. For instance, on
+$$
+a_1=[1:0:0],\quad a_2=[0:0:1],\quad a_3=[0:1:0],\quad a_4=[1:1:0],\quad a_5=[0:1:2],
+$$
+the five fan sums are $(\frac{5}{3}, 0, 3, \frac{5}{3}, \frac{1}{3})$, whereas the pentagon quadrea is $\mathcal{C} = -\frac{2}{3}$.
+
+To go from $n = 4$ to $n = 5$—and in fact to arbitrary $n$-gons—we switch from triangulation quadratics to **Gram cycle invariants** over any field $\mathbb{F}$ with $\operatorname{char}(\mathbb{F}) \neq 2$. Throughout, remember that in UHG the quadrea is a rational **metrical quantity** (analogous to squared-area invariants, not an area measure), defined purely algebraically without transcendental functions or real limits.
+
+---
+
+## Standard Triangle 1, Standard Quadrangle 1, and Standard Pentagon 1
+
+On the [interactive projective pentagon site](https://jcoady.github.io/sites/projective-pentagon/), we build a nested tower of three standard configurations on the $z = 1$ projective chart, starting from Wildberger's UHG setup with quadratic form $Q(a) = x^2 + y^2 - z^2$ and bilinear pairing $B(a_i, a_j) = x_i x_j + y_i y_j - z_i z_j$:
+
+1. **Standard Triangle 1 ($ST_1$, $n = 3$):**
+   $$
+   a_1 = \left[-\tfrac{3}{5} : \tfrac{3}{5} : 1\right], \qquad
+   a_2 = \left[\tfrac{4}{5} : 0 : 1\right], \qquad
+   a_3 = \left[\tfrac{2}{5} : -\tfrac{4}{5} : 1\right].
+   $$
+   In primitive integer coordinates these are $[-3:3:5]$, $[4:0:5]$, and $[2:-4:5]$, with $Q = (-7, -9, -5)$ (all inside the null circle $x^2+y^2=z^2$). Its triangle quadrea is
+   $$
+   \mathcal{A}(ST_1) = q_{12}q_{23}S_2 = -\frac{\det(a_1,a_2,a_3)^2}{Q_1 Q_2 Q_3} = \frac{5780}{63} \approx 91.746032.
+   $$
+
+2. **Standard Quadrangle 1 ($SQ_1$, $n = 4$):**
+   We adjoin the fourth vertex from Example 1 of the [previous quadrangle post](https://jcoady.github.io/blog/posts/quadrea-projective-quadrangle/),
+   $$
+   a_4 = \left[-\tfrac{2}{5} : -\tfrac{2}{5} : 1\right] \equiv [-2 : -2 : 5], \qquad Q_4 = -17,
+   $$
+   in cyclic order $(a_1, a_2, a_3, a_4)$, so $ST_1 \subset SQ_1$. Its quadrangle quadrea is
+   $$
+   \mathcal{B}(SQ_1) = \frac{17512}{315} \approx 55.593651.
+   $$
+
+3. **Standard Pentagon 1 ($SP_1$, $n = 5$):**
+   We complete the pentagon by intersecting the diagonals $L_1 = a_1 a_3$ and $L_2 = a_2 a_4$:
+   $$
+   a_5 = L_1(a_1,a_3) \cap L_2(a_2,a_4) = \left[\tfrac{1}{65} : -\tfrac{17}{65} : 1\right] \equiv [1 : -17 : 65], \qquad Q_5 = -3935.
+   $$
+   Thus $ST_1 \subset SQ_1 \subset SP_1$ gives a concrete geometric hierarchy where all five vertices sit inside the null cone—and on the [interactive canvas](https://jcoady.github.io/sites/projective-pentagon/), you can freely drag $a_4$ and $a_5$ both inside ($Q < 0$) and outside ($Q > 0$) the null circle $x^2 + y^2 = z^2$ while watching exact $\mathbb{Q}$-arithmetic telemetry update in real time.
+
+---
+
+## Gram cycles and the $O(n^3)$ matrix trace formula
+
+For non-null points $a_1, \dots, a_n$ ($Q_i \equiv Q(a_i) \neq 0$, $B_{ij} \equiv B(a_i,a_j)$), define the projectively and $O(2,1)$-invariant rational ratios
+$$
+p_{ij} \equiv \frac{B_{ij}^2}{Q_i Q_j} = 1 - q(a_i,a_j), \qquad
+\mathcal{P}_{i_1 i_2 \cdots i_k} \equiv \frac{B_{i_1 i_2} B_{i_2 i_3} \cdots B_{i_k i_1}}{Q_{i_1} Q_{i_2} \cdots Q_{i_k}}.
+$$
+Notice that if an index repeats adjacently, $B_{i_k i_k} = Q_{i_k}$ cancels one $Q_{i_k}$ in the denominator, giving $\mathcal{P}_{i_1\cdots i_k i_k} = \mathcal{P}_{i_1\cdots i_k}$.
+
+In these invariants, Wildberger's triangle quadrea $\mathcal{A}$ (Theorem 52 of *Universal Hyperbolic Geometry I*), the quadrangle cycle quadrea $\mathcal{B}_{\mathrm{cyc}}$, and the order-preserving pentagon quadrea $\mathcal{C}$ form a single coherent family:
+$$
+\begin{aligned}
+\mathcal{A}(a_1,a_2,a_3) &= 1 - (p_{12} + p_{23} + p_{31}) + 2\mathcal{P}_{123}, \\
+\mathcal{B}_{\mathrm{cyc}}(a_1,a_2,a_3,a_4) &= 2 - \sum_{i=1}^4 p_{i,i+1} - 2(p_{13}+p_{24}) + 2\sum_{1\le i<j<k\le 4}\mathcal{P}_{ijk} - 2\mathcal{P}_{1234}, \\
+\mathcal{C}(a_1,a_2,a_3,a_4,a_5) &= 3 - \sum_{i=1}^5 p_{i,i+1} - 2\sum_{i=1}^5 p_{i,i+2} + 2\sum_{1\le i<j<k\le 5}\mathcal{P}_{ijk} - 2\sum_{i=1}^5 \mathcal{P}_{i,i+1,i+2,i+3} + 2\mathcal{P}_{12345}.
+\end{aligned}
+$$
+
+::: {.callout-important title="Agreement with Theorem 4.1 of the quadrangle paper"}
+In Theorem 2.3(2) of the [pentagon paper](https://doi.org/10.5281/zenodo.25023770), $\mathcal{B}_{\mathrm{cyc}}$ is proved to satisfy both compatible quadratic equations $(\mathcal{B}-J_m)^2 = K_m$ ($m=1,2$) from [Coady (2025)](https://doi.org/10.5281/zenodo.17081213) whenever consecutive vertices are distinct and side lines are non-null. Wherever those equations determine a unique value ($J_1 \neq J_2$, or $J_1 = J_2$ with $K_1 = K_2 = 0$), $\mathcal{B}_{\mathrm{cyc}} = \mathcal{B}$ identically—so on $SQ_1$, $\mathcal{B}_{\mathrm{cyc}}(SQ_1) = \frac{17512}{315}$. Moreover, $\mathcal{B}_{\mathrm{cyc}}$ supplies a distinguished rational extension across null-side, collinear, and $J_1 = J_2$ ($K_1 = K_2 \neq 0$) configurations.
+:::
+
+For a general $n$-gon ($n \ge 3$, indices modulo $n$), the higher-cycle quadrea $\mathcal{Q}_n$ ($\mathcal{Q}_3 = \mathcal{A}$, $\mathcal{Q}_4 = \mathcal{B}_{\mathrm{cyc}}$, $\mathcal{Q}_5 = \mathcal{C}$, $\mathcal{Q}_6 = \mathcal{D}, \dots$) is
+$$
+\mathcal{Q}_n(a_1,\dots,a_n) \equiv (n-2) - \sum_{i=1}^n p_{i,i+1} - 2\sum_{\substack{1\le i<j\le n\\ \text{non-adj}}} p_{ij} + 2\sum_{k=3}^n (-1)^{k-1}\sum_{1\le i_1<\dots<i_k\le n}\mathcal{P}_{i_1\cdots i_k}.
+$$
+Instead of summing exponentially many cycles, Theorem 3.2(3) converts $\mathcal{Q}_n$ into an $O(n^3)$-arithmetic-operation matrix trace without square roots: letting $W_{ij} \equiv B_{ij}/Q_i$ with strictly upper part $U$ ($i<j$) and strictly lower part $W_{\mathrm{lower}}$ ($i>j$),
+$$
+\mathcal{Q}_n = (n-2) + \sum_{i=1}^n p_{i,i+1} + 2\tr\!\Big(\big((I+U)^{-1}-I\big)W_{\mathrm{lower}}\Big).
+$$
+Section 03 of the [interactive website](https://jcoady.github.io/sites/projective-pentagon/) computes all three representations side by side—the UHG quadrance–spread formulas, the Gram cycle sum $\mathcal{Q}_n$, and this $O(n^3)$ upper-triangular matrix trace—showing exact rational agreement ($\Delta = 0$) over $\mathbb{Q}$.
+
+---
+
+## The degeneration ladder: $SP_1 \to SQ_1 \to ST_1$
+
+Why is $\mathcal{C}$ built from these exact coefficients $(3, -1, -2, +2, +2, -2, +2)$? Because they make the **adjacent-vertex coincidence cascade** work identically at every step $n \to n-1$ (Theorem 3.2(2) and Theorem 3.3). You can trigger both steps directly on the [interactive site](https://jcoady.github.io/sites/projective-pentagon/) using **Snap $a_5$ to $a_4$** and **Snap $a_4$ to $a_1$**.
+
+### Step 1: Pentagon $\to$ Quadrangle ($a_5 = a_4$)
+
+Set $a_5 = a_4$ in $SP_1$ (or more generally in any pentagon of non-null points). Then $p_{45} = 1$, $p_{i5} = p_{i4}$, and $\mathcal{P}_{i_1\cdots i_k 5} = \mathcal{P}_{i_1\cdots i_k 4}$:
+
+- **Constant:** $p_{45} = 1$ reduces $3 - 1 = 2$.
+- **Boundary pairs $\{1,4\}$ and $\{3,4\}$:** each receives $-1$ (perimeter edge), $-2$ (diagonal), and $+2$ ($\mathcal{P}_{145}=p_{14}$ or $\mathcal{P}_{345}=p_{34}$), leaving $-1$.
+- **Interior diagonal $\{2,4\}$:** $-2p_{24} - 2p_{25} + 2\mathcal{P}_{245} = (-2 - 2 + 2)p_{24} = -2p_{24}$.
+- **3-cycles on $T \subset \{1,2,3,4\}$ containing $4$:** $+2\mathcal{P}_T + 2\mathcal{P}_{(T\setminus\{4\})\cup\{5\}} - 2\mathcal{P}_{T\cup\{5\}} = +2(1+1-1)\mathcal{P}_T = +2\mathcal{P}_T$.
+- **4-cycle $\{1,2,3,4\}$:** $-2\mathcal{P}_{1234} - 2\mathcal{P}_{1235} + 2\mathcal{P}_{12345} = (-2 - 2 + 2)\mathcal{P}_{1234} = -2\mathcal{P}_{1234}$.
+
+Every term matches $\mathcal{B}_{\mathrm{cyc}}(a_1,a_2,a_3,a_4)$ identically:
+$$
+\mathcal{C}(a_1,a_2,a_3,a_4,a_4) = \mathcal{B}_{\mathrm{cyc}}(a_1,a_2,a_3,a_4).
+$$
+On Standard Pentagon 1, snapping $a_5 \to a_4$ immediately reduces $\mathcal{C}(SP_1)$ to $\mathcal{B}(SQ_1) = \frac{17512}{315}$ (so $\mathcal{C} - \mathcal{B} = 0$). By $D_5$-invariance (Theorem 3.2(1)), the adjacent collapse $a_5 = a_1$ telescopes identically.
+
+### Step 2: Quadrangle $\to$ Triangle ($a_4 = a_1$)
+
+Now collapse $a_4 = a_1$ in Standard Quadrangle 1 (leaving $a_1, a_2, a_3$, which is Standard Triangle 1!). Since $B(a_1,a_1) = Q_1$, we have $p_{41} = 1$, $p_{24} = p_{12}$, $p_{34} = p_{13}$, $\mathcal{P}_{124} = p_{12}$, $\mathcal{P}_{341} = p_{13}$, while both $\mathcal{P}_{234}$ and $\mathcal{P}_{1234}$ collapse to $\mathcal{P}_{123}$. Substituting into $\mathcal{B}_{\mathrm{cyc}}$ gives:
+$$
+\begin{aligned}
+\mathcal{B}_{\mathrm{cyc}}(a_1,a_2,a_3,a_1)
+&= (2 - 1) - p_{12} - p_{23} - p_{13} - 2(p_{13} + p_{12}) + 2(\mathcal{P}_{123} + \mathcal{P}_{123} + p_{13} + p_{12}) - 2\mathcal{P}_{123} \\
+&= 1 - (p_{12} + p_{23} + p_{13}) + 2\mathcal{P}_{123} = \mathcal{A}(a_1,a_2,a_3).
+\end{aligned}
+$$
+In terms of the quadrangle paper's Theorem 4.1, $q_{41} = 0$ forces $K_1 = K_2 = 0$ and $J_1 = J_2 = q_{12}q_{23}S_2 = \mathcal{A}$, collapsing both compatibility quadratics to $(\mathcal{B}-\mathcal{A})^2 = 0$ (Corollary 4.1.1 of the quadrangle paper). On $SQ_1$, snapping $a_4 \to a_1$ (or $a_4 \to a_3$ by $D_4$ symmetry) reduces $\frac{17512}{315}$ directly to $\mathcal{A}(ST_1) = \frac{5780}{63}$.
+
+### What happens at non-adjacent coincidences?
+
+Adjacency in the cyclic ordering is essential. If you snap $a_4 = a_2$ in $SQ_1$, the 4-cycle traverses $a_1 \to a_2 \to a_3 \to a_2 \to a_1$, giving $p_{24} = 1$, $\mathcal{P}_{124}=p_{12}$, $\mathcal{P}_{234}=p_{23}$, $\mathcal{P}_{134}=\mathcal{P}_{123}$, and $\mathcal{P}_{1234} = p_{12}p_{23}$. Instead of $\mathcal{A}$, you get a folded residual:
+$$
+\mathcal{B}_{\mathrm{cyc}}(a_1,a_2,a_3,a_2) = -2p_{13} + 4\mathcal{P}_{123} - 2p_{12}p_{23} = -2\kappa_2 = -2q_{12}q_{23}(1 - S_2),
+$$
+which vanishes only when $a_2$ is a right vertex ($S_2 = 1$). Likewise, non-adjacent pentagon coincidences ($a_5 = a_2$ or $a_5 = a_3$) break cyclic adjacency and leave $\mathcal{C} \neq \mathcal{B}_{\mathrm{cyc}}$ in general—all of which is monitored live in the *Coincidence Residual Monitor* on the [website](https://jcoady.github.io/sites/projective-pentagon/).
+
+---
+
+## Further results in the pentagon paper
+
+Beyond the standard configuration ladder $SP_1 \to SQ_1 \to ST_1$, the [Zenodo paper](https://doi.org/10.5281/zenodo.25023770) develops several structural results:
+
+- **Formal uniqueness and the kernel $\mathcal{K}$ (Theorem 3.3 & Remark 3.4):** Within the $7$-dimensional formal span of $D_5$-invariant orbit sums of order-preserving sub-polygons ($1$, $\Sigma_{\mathrm{perim}}$, $\Sigma_{\mathrm{diag}}$, $\Sigma_{3,\mathrm{adj}}$, $\Sigma_{3,\mathrm{ch}}$, $\Sigma_{4,\mathrm{cyc}}$, $\mathcal{P}_{12345}$), $\mathcal{C}$ is uniquely determined by $a_5 = a_4$ reduction. Admitting crossed $4$- and $5$-cycles expands the space to $12$ dimensions, where the coincidence map has rank $11$ and a $1$-dimensional kernel $\mathcal{K}$ (which also vanishes at $O(\epsilon^6)$ in the real planar scaling limit $\mathcal{C} = \epsilon^4 \mathcal{C}^{\mathrm{Eucl}} + O(\epsilon^6)$, Theorem 3.5).
+- **Purely rational perimeter-spread and Gram compatibility (Section 4):** Without introducing square roots or extension fields, $\mathcal{C}$ satisfies an explicit cleared-denominator polynomial identity (Proposition 4.1) in perimeter products $\pi_i = 1 - q_{i,i+1}$, corner invariants $\kappa_i = q_{i-1,i}q_{i,i+1}(1-S_i)$, and rational invariants $u_i = \mathcal{P}_{i-1,i,i+1}-\pi_{i-1}\pi_i$ and $\Pi = \mathcal{P}_{12345}$, constrained by $\rank(G)\le 3$ Schur-complement and Desnanot–Jacobi Gram compatibility equations.
+- **Diagonal triangulations and the triply nil orthocenter $h_3$ (Section 5):** In the seven-point diagonal triangulation of four null points around the completely right diagonal triangle $\overline{a_3 a_5 a_7}$, $h_3$ lies on $a_2 a_4$ and yields three invariant $\mathcal{B}_{\mathrm{cyc}} = \frac{1}{3}$ evaluations summing to $\mathcal{A}(a_3,a_5,a_7) = 1$ (Theorem 5.1), right-side additivity and a Cevian concurrency identity (Theorem 5.2), and $\mathcal{C}(a_4,a_5,a_7,a_2,h_3) = \frac{2}{3}(q + \frac{1}{q}) = \frac{5\lambda^2+2\lambda+1}{3\lambda(\lambda+1)}$ (Theorem 5.3, verified at benchmarks $\frac{881}{600}$, $\frac{13}{9}$, and $\frac{25}{18}$).
+
+---
+
+## Try it in Python (exact rational arithmetic)
+
+The short standard-library script below reproduces $ST_1$, $SQ_1$, $SP_1$, verifies that the cycle sum and the $O(n^3)$ matrix trace agree identically over $\mathbb{Q}$, and checks both steps of the coincidence ladder $SP_1 \to SQ_1 \to ST_1$:
+
+```python
+from fractions import Fraction
+from itertools import combinations
+
+def B(a, b):
+    return a[0]*b[0] + a[1]*b[1] - a[2]*b[2]
+
+def Q(a):
+    return B(a, a)
+
+def p_inv(a, b):
+    return Fraction(B(a, b)**2, Q(a) * Q(b))
+
+def P_cycle(pts):
+    num, den, n = 1, 1, len(pts)
+    for k in range(n):
+        num *= B(pts[k], pts[(k + 1) % n])
+        den *= Q(pts[k])
+    return Fraction(num, den)
+
+def cycle_quadrea(pts):
+    n = len(pts)
+    perim = sum(p_inv(pts[i], pts[(i + 1) % n]) for i in range(n))
+    non_adj = sum(
+        p_inv(pts[i], pts[j])
+        for i in range(n)
+        for j in range(i + 1, n)
+        if (j - i) not in (1, n - 1)
+    )
+    res = Fraction(n - 2) - perim - 2 * non_adj
+    for k in range(3, n + 1):
+        sign = 2 * ((-1) ** (k - 1))
+        for idxs in combinations(range(n), k):
+            res += sign * P_cycle([pts[idx] for idx in idxs])
+    return res
+
+def trace_quadrea(pts):
+    n = len(pts)
+    W = [[Fraction(B(pts[i], pts[j]), Q(pts[i])) for j in range(n)] for i in range(n)]
+    X = [[Fraction(0) for _ in range(n)] for _ in range(n)]
+    for c in range(n):
+        X[c][c] = Fraction(1)
+        for r in range(c - 1, -1, -1):
+            X[r][c] = -sum(W[r][k] * X[k][c] for k in range(r + 1, c + 1))
+    tr = sum(X[r][c] * W[c][r] for r in range(n) for c in range(r + 1, n))
+    perim = sum(p_inv(pts[i], pts[(i + 1) % n]) for i in range(n))
+    return Fraction(n - 2) + perim + 2 * tr
+
+# Primitive integer homogeneous coordinates for ST_1, SQ_1, SP_1
+a1 = (-3, 3, 5)
+a2 = (4, 0, 5)
+a3 = (2, -4, 5)
+a4 = (-2, -2, 5)
+a5 = (1, -17, 65)  # L_1(a1,a3) meet L_2(a2,a4)
+
+st1 = [a1, a2, a3]
+sq1 = [a1, a2, a3, a4]
+sp1 = [a1, a2, a3, a4, a5]
+
+A_st1 = cycle_quadrea(st1)
+B_sq1 = cycle_quadrea(sq1)
+C_sp1 = cycle_quadrea(sp1)
+
+print("A(ST_1) =", A_st1, "| trace match:", A_st1 == trace_quadrea(st1))
+print("B(SQ_1) =", B_sq1, "| trace match:", B_sq1 == trace_quadrea(sq1))
+print("C(SP_1) =", C_sp1, "| trace match:", C_sp1 == trace_quadrea(sp1))
+
+# Degeneration ladder checks
+assert cycle_quadrea([a1, a2, a3, a4, a4]) == B_sq1  # a5 = a4 -> SQ_1
+assert cycle_quadrea([a1, a2, a3, a4, a1]) == B_sq1  # a5 = a1 -> SQ_1
+assert cycle_quadrea([a1, a2, a3, a1]) == A_st1      # a4 = a1 -> ST_1
+assert cycle_quadrea([a1, a2, a3, a3]) == A_st1      # a4 = a3 -> ST_1
+print("Degeneration ladder SP_1 -> SQ_1 -> ST_1 verified exactly over Q.")
