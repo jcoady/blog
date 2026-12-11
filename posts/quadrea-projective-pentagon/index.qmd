@@ -7,6 +7,8 @@ categories: [pure-math, universal-hyperbolic-geometry, projective-geometry, quad
 format:
   html:
     toc: true
+resources:
+  - code/pentagon_quadrea.py
 ---
 
 ::: {.callout-note title="Companion resources"}
@@ -151,9 +153,10 @@ Beyond the standard configuration ladder $SP_1 \to SQ_1 \to ST_1$, the [Zenodo p
 
 ---
 
-## Try it in Python (exact rational arithmetic)
+::: {.callout-note}
+## Interactive verification: Python
 
-The short standard-library script below reproduces $ST_1$, $SQ_1$, $SP_1$, verifies that the cycle sum and the $O(n^3)$ matrix trace agree identically over $\mathbb{Q}$, and checks both steps of the coincidence ladder $SP_1 \to SQ_1 \to ST_1$:
+The standard-library script below ([download `pentagon_quadrea.py`](code/pentagon_quadrea.py)) reproduces $ST_1$, $SQ_1$, and $SP_1$ in exact $\mathbb{Q}$ arithmetic, verifies that the cycle sum and the $O(n^3)$ matrix trace agree identically, and checks both steps of the degeneration ladder $SP_1 \to SQ_1 \to ST_1$ along with the non-adjacent fold residual $-2\kappa_2$.
 
 ```python
 from fractions import Fraction
@@ -208,11 +211,9 @@ a1 = (-3, 3, 5)
 a2 = (4, 0, 5)
 a3 = (2, -4, 5)
 a4 = (-2, -2, 5)
-a5 = (1, -17, 65)  # L_1(a1,a3) meet L_2(a2,a4)
+a5 = (1, -17, 65)  # L_1(a1, a3) meet L_2(a2, a4)
 
-st1 = [a1, a2, a3]
-sq1 = [a1, a2, a3, a4]
-sp1 = [a1, a2, a3, a4, a5]
+st1, sq1, sp1 = [a1, a2, a3], [a1, a2, a3, a4], [a1, a2, a3, a4, a5]
 
 A_st1 = cycle_quadrea(st1)
 B_sq1 = cycle_quadrea(sq1)
@@ -222,9 +223,38 @@ print("A(ST_1) =", A_st1, "| trace match:", A_st1 == trace_quadrea(st1))
 print("B(SQ_1) =", B_sq1, "| trace match:", B_sq1 == trace_quadrea(sq1))
 print("C(SP_1) =", C_sp1, "| trace match:", C_sp1 == trace_quadrea(sp1))
 
-# Degeneration ladder checks
+# Degeneration ladder checks: SP_1 -> SQ_1 -> ST_1
 assert cycle_quadrea([a1, a2, a3, a4, a4]) == B_sq1  # a5 = a4 -> SQ_1
 assert cycle_quadrea([a1, a2, a3, a4, a1]) == B_sq1  # a5 = a1 -> SQ_1
 assert cycle_quadrea([a1, a2, a3, a1]) == A_st1      # a4 = a1 -> ST_1
 assert cycle_quadrea([a1, a2, a3, a3]) == A_st1      # a4 = a3 -> ST_1
 print("Degeneration ladder SP_1 -> SQ_1 -> ST_1 verified exactly over Q.")
+```
+:::
+
+---
+
+## Machine verification in Lean 4 (`UHG.lean`)
+
+Alongside the paper PDF on [Zenodo (DOI: 10.5281/zenodo.25023770)](https://doi.org/10.5281/zenodo.25023770), Version 2 includes a self-contained Lean 4 formalization, **`UHG.lean`**, built using **Lean core only** (no Mathlib). Originally developed on Lean 4.24.0 and verified with zero errors and zero linter warnings on Lean 4.36.0 (using `grind`, `simp only`, and `decide +kernel`, depending solely on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`), `UHG.lean` proves **66 theorems over an arbitrary field `K`** and **6 exact `Rat` benchmark examples**:
+
+- **Triangles, quadrangles, and Sylvester compatibility (Theorem 2.3 & Remark 2.4):** `A3_cycle`, Gram-level and point-level quadrangle compatibility (`G4_compat1`, `G4_compat2`, `thm23_compat`), Sylvester determinant $= -A(K_1, K_2, \Delta J^2)$ (`sylvester_det`, `sylvester_eq_neg_arch`), and uniqueness (`common_root_unique`).
+- **Pentagon invariants, telescoping, and $n=5$ trace (Theorems 3.2, 3.3 & Remark 3.4):** $D_5$-invariance (`C_shift`, `C_refl`), adjacent-coincidence telescoping $n=5\to 4$ (`C_coinc`) and $n=4\to 3$ (`Bcyc_coinc_A`), the $n=5$ matrix trace identity (`trace_identity5`), the formal 7-parameter coefficient system (`C_eq_F`, `F_coinc`, `coeff_unique`, `coeff_consistent`), and $D_5$-invariance and coincidence vanishing of the kernel $\mathcal{K}$ (`K_shift`, `K_refl`, `K_coinc`).
+- **Perimeter-spread and Gram rank (Section 4):** the rational perimeter-spread relations and cleared-denominator polynomial identity (`prop41a_i`, `prop41b_i`, `prop41c`, `prop41_poly`), plus vanishing of the $4\times 4$ Gram determinant (`gram4_det_zero`).
+- **Diagonal triangulations, $h_3$, and numeric benchmarks (Section 5):** `thm51_a`/`b`/`c`, `h3_collinear`, `Q_h3`, `orthocenter`, `thm52_1`, `thm52_3`, `cevian_det`, `thm53_1`, `thm53_2`, `thm53_lambda`, and the six rational benchmarks ($\frac{1249}{900}$, $0$, $\frac{881}{600}$, $\frac{13}{9}$, $\frac{25}{18}$, and $-\frac{2}{3}$).
+
+In keeping with strict scope hygiene, `UHG.lean` does **not** formalize the general-$n$ ($n \ge 6$) statements of Theorem 3.2, the real planar $\epsilon$-scaling asymptotics of Theorem 3.5, the function-level rank-$7$ / rank-$11$ linear-independence checks of Theorem 3.3 and Remark 3.4, the Desnanot–Jacobi identity of Section 4, Theorem 5.2(2), or Remark 5.5—those remain open for future formalization.
+
+---
+
+## References
+
+> Wildberger, N. J. (2013). *Universal Hyperbolic Geometry I: Trigonometry.* Geometriae Dedicata, 163(1), 109–147. [arXiv:0909.1377](https://arxiv.org/abs/0909.1377)
+
+> Coady, J. D. (2025). *The Quadrea of a Projective Quadrangle Theorem in Universal Hyperbolic Geometry: Using Archimedes' Function and Deriving Projective Pythagoras in Degenerate Quadrangles.* Zenodo. [https://doi.org/10.5281/zenodo.17081213](https://doi.org/10.5281/zenodo.17081213)
+
+> Coady, J. D. (2026). *The Quadrea of a Projective Quadrangle: Archimedes' Function & Projective Pythagoras.* Blog post. [https://jcoady.github.io/blog/posts/quadrea-projective-quadrangle/](https://jcoady.github.io/blog/posts/quadrea-projective-quadrangle/)
+
+> Coady, J. D. (2026). *The Order-Preserving Cycle Quadrea of a Projective Pentagon in Universal Hyperbolic Geometry* (Version 2, with supplementary `UHG.lean`). Zenodo. [https://doi.org/10.5281/zenodo.25023770](https://doi.org/10.5281/zenodo.25023770)
+
+> Coady, J. D. (2026). *Standard Pentagon Quadrea & Degenerations in Universal Hyperbolic Geometry.* Interactive web application. [https://jcoady.github.io/sites/projective-pentagon/](https://jcoady.github.io/sites/projective-pentagon/)
