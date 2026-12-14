@@ -27,6 +27,7 @@
   {
     "listing": "/math.html",
     "items": [
+      "/posts/quadrume-projective-polyhedron/index.html",
       "/posts/quadrea-projective-pentagon/index.html",
       "/posts/bargmann-quaternion/index.html",
       "/posts/rotor-lattice-qed/index.html",
@@ -62,6 +63,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/quadrume-projective-polyhedron/index.html",
       "/posts/quadrea-projective-pentagon/index.html",
       "/posts/bargmann-quaternion/index.html",
       "/posts/rotor-lattice-qed/index.html",

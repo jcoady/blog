@@ -1,0 +1,134 @@
+---
+title: "Higher-Vertex Polyhedral Invariants in 3D Universal Hyperbolic Geometry"
+subtitle: "Apex-Projected n-Gons, Vertex-Link Symmetrization, and the Edge-Pair Quadrume"
+author: "John D. Coady"
+date: "2026-12-14"
+categories: [pure-math, universal-hyperbolic-geometry, projective-geometry, quadrea, quadrume, lean4]
+description: "Extending Universal Hyperbolic Geometry from tetrahedra and five-vertex polyhedra to general m-vertex configurations (m ≥ 6) in ℙ³, including an O(n³) apex-projected trace formula, degree-stratified vertex-link invariants, a restricted Sym₆ no-go theorem, the all-m telescoping edge-pair quadrume, and Lean 4 core verification."
+toc: true
+format:
+  html:
+    code-fold: false
+---
+
+::: {.callout-note}
+**Published Paper & Formal Artifacts**  
+Coady, J. D. (2026). *Higher-Vertex Polyhedral Invariants in Three-Dimensional Universal Hyperbolic Geometry: Apex-Projected n-Gons, Vertex-Link Symmetrization, and the Edge-Pair Quadrume*. Zenodo. [https://doi.org/10.5281/zenodo.25209483](https://doi.org/10.5281/zenodo.25209483)
+
+The Zenodo archive includes the paper PDF, LaTeX source (`main.tex`), the self-contained Lean 4 core formalization (`PolyQuadrume.lean`), and the SymPy verification script (`verification.py`).
+:::
+
+In two-dimensional Universal Hyperbolic Geometry (UHG), the triangle quadrea $\mathcal{A}$ extends naturally to the quadrangle quadrea $\mathcal{B}$ via Archimedes-compatible quadratic equations, and from there to the order-preserving pentagon quadrea $\mathcal{C}$ and general $n$-gon higher-cycle quadrea $\mathcal{Q}_n$. A central lesson of that progression is that for $n \ge 4$, $\mathcal{Q}_n$ is no longer a Euclidean area measure—instead, it is a purely rational, $\mathrm{Dih}_n$-invariant, $O(n^3)$-computable invariant that telescopes cleanly ($\mathcal{Q}_n \to \mathcal{Q}_{n-1}$) whenever two adjacent vertices coincide.
+
+Moving to three-dimensional projective space $\mathbb{P}^3$ (ambient vector space $\mathbb{V}^4$ over a field $\mathbb{F}$ with $\operatorname{char}(\mathbb{F}) \neq 2$), earlier work established the tetrahedral quadrume $\mathcal{V}_4$ and resolved five-vertex pyramids and bi-tetrahedra ($\mathcal{W}_A$ and $\mathcal{W}_{\mathrm{bi}}$). Crucially, trying to glue literal squared $3$-volumes across a shared face runs into a square-root obstruction whenever $Q(D)Q(C)$ is a non-square in $\mathbb{F}$.
+
+In this new paper, we show that extending UHG from $m = 5$ to $m \ge 6$ vertices in $\mathbb{P}^3$ splits naturally into **three complementary rational constructions**, each preserving a different balance of symmetry, flat-space scaling, and vertex-coincidence telescoping:
+
+| Invariant | Scope | Symmetry | Flat-Space Order ($\mathbb{R}$) | Adjacent Telescoping |
+| :--- | :--- | :--- | :--- | :--- |
+| $\widehat{\mathcal{W}}_A$ | Pyramids $(A; B_1,\dots,B_n)$ | $\mathrm{Dih}_n$ on base | $O(1)$ | Exact $1$-to-$1$ ($m \ge 5$) |
+| $\mathcal{W}_A$ | Pyramids $(A; B_1,\dots,B_n)$ | $\mathrm{Dih}_n$ on base | $O(\epsilon^{2n})$ | Factor $q(A, B_{n-1})$ ($m \ge 5$) |
+| $\mathcal{W}_{P,d}$ | Simplicial $P$, degree-$d$ vertices | $\operatorname{Aut}(P)$ | $O(\epsilon^{2d})$ | No (apex singularity) |
+| $\mathcal{V}_m^{\mathrm{edge}}$ | Cyclic $m$-tuples in $\mathbb{P}^3$ ($m \ge 4$) | $\mathrm{Dih}_m$ ($\mathrm{Sym}_5$ at $m=5$) | $O(\epsilon^6)$ | Exact $1$-to-$1$ (all $m \ge 5$) |
+
+---
+
+## 1. Apex-Projected $n$-Gonal Pyramids ($\widehat{\mathcal{W}}_A$ and $\mathcal{W}_A$)
+
+Take an $m$-vertex pyramid or coned configuration $(A; B_1, \dots, B_n)$ in $\mathbb{V}^4$ ($n = m - 1 \ge 3$), without assuming the base points $B_1,\dots,B_n$ are coplanar. Assuming $Q(A) \neq 0$ and the lateral lines $AB_i$ are non-null ($q(A, B_i) \neq 0$), we decompose $\mathbb{V}^4 = \operatorname{span}(A) \oplus A^\perp$ and project each base vector orthogonally onto the nondegenerate $3$-subspace $A^\perp$:
+
+$$B_{i,\perp} \equiv B_i - \frac{\langle A, B_i\rangle}{Q(A)} A \in A^\perp.$$
+
+Because $\mathbb{P}(A^\perp) \cong \mathbb{P}^2$, the projected points $(B_{1,\perp}, \dots, B_{n,\perp})$ form a projective $n$-gon in a projective plane. Evaluating the higher-cycle quadrea $\mathcal{Q}_n$ in $A^\perp$ gives two rational invariants:
+
+$$\widehat{\mathcal{W}}_A(B_1,\dots,B_n) \equiv \mathcal{Q}_n^{(A^\perp)}(B_{1,\perp},\dots,B_{n,\perp}), \qquad \mathcal{W}_A(B_1,\dots,B_n) \equiv \left(\prod_{i=1}^n q(A,B_i)\right)\widehat{\mathcal{W}}_A.$$
+
+**Key properties proved in Theorem 3.2:**
+
+- **Tetrahedron specialization:** For $m = 4$ ($n = 3$), $\mathcal{W}_A(B_1,B_2,B_3) = \mathcal{V}_{AB_1B_2B_3}$.
+- **Exact $O(n^3)$ trace formula:** Writing $T_{ij}^{(A^\perp)} \equiv \langle B_{i,\perp}, B_{j,\perp}\rangle / Q(B_{i,\perp})$ with strictly upper part $U$ and strictly lower part $T_{\mathrm{lower}}$,
+  $$\widehat{\mathcal{W}}_A = (n - 2) + \sum_{i=1}^n p_{i,i+1}^{(A^\perp)} + 2\operatorname{tr}\!\left(\bigl((I+U)^{-1}-I\bigr)T_{\mathrm{lower}}\right),$$
+  which computes $\widehat{\mathcal{W}}_A$ in $O(n^3)$ arithmetic operations over $\mathbb{F}$ without square roots.
+- **Exact base-coincidence telescoping:** For all $m \ge 5$, merging two adjacent base points ($B_n = B_{n-1}$) sends $\widehat{\mathcal{W}}_A \to \widehat{\mathcal{W}}_A|_{n-1}$ identically.
+- **Pentagonal pyramid perimeter-spread law ($m = 6$):** In $A^\perp$, the planar corner spreads coincide with the $3$-dimensional lateral dihedral spreads $\mathcal{E}_{AB_i}^{(AB_{i-1}B_iB_{i+1})}$, so $\widehat{\mathcal{W}}_A = \mathcal{C}^{(A^\perp)}$ satisfies the exact rational perimeter-spread identity (and its cleared-denominator polynomial form even when $\prod \pi_i = 0$).
+
+In a concrete Lorentzian coplanar-base pentagonal pyramid over $\mathbb{Q}$ (Example 3.3), both the cycle expansion and the $5 \times 5$ matrix trace give $\widehat{\mathcal{W}}_A = -\frac{115}{9}$ and $\mathcal{W}_A = -\frac{69}{20}$, collapsing at $B_5 = B_4$ to $\widehat{\mathcal{W}}_A = -\frac{26}{9}$ and $\mathcal{W}_A = -\frac{39}{50} = q(A,B_4)\,\mathcal{W}_A(B_1,B_2,B_3,B_4)$.
+
+---
+
+## 2. Degree-Stratified Simplicial Polyhedra ($\mathcal{W}_{P,d}$)
+
+For a triangulated polyhedral surface $P$ embedded in $\mathbb{P}^3$—such as an octahedron or icosahedron—there is no single distinguished apex. Instead, each vertex $v \in V(P)$ of degree $d \ge 3$ has a cyclically ordered ring of neighbors (its *vertex link* $L(v)$) induced by the surrounding triangular faces.
+
+Why not average $\mathcal{W}_v(L(v))$ across *all* vertices of $P$? Because in the flat-space limit over $\mathbb{R}$, $\mathcal{W}_v(L(v))$ scales as $O(\epsilon^{2d})$. Averaging a degree-$3$ vertex ($O(\epsilon^6)$) with a degree-$4$ vertex ($O(\epsilon^8)$) would mix incompatible scaling orders. Stratifying by vertex degree solves this cleanly:
+
+$$\mathcal{W}_{P,d} \equiv \frac{1}{|V_d(P)|}\sum_{v \in V_d(P)} \mathcal{W}_v\bigl(L(v)\bigr).$$
+
+This gives a purely rational, $\operatorname{Aut}(P)$-invariant metrical quantity of uniform order $O(\epsilon^{2d})$:
+- On a **tetrahedron** ($3$-regular), $\mathcal{W}_{P,3} = \mathcal{V}_4$.
+- On a **bi-tetrahedron** ($V_3 = \{D, C\}$, $V_4 = \{A, B, E\}$), $\mathcal{W}_{P,4}$ recovers the equator-symmetric invariant $\mathcal{W}_{\mathrm{bi}}$ ($\frac{4}{7}$ in the elliptic benchmark, while $\mathcal{W}_{P,3} = \frac{23}{56}$).
+- On a **projective octahedron** ($m = 6$, $4$-regular), every vertex link produces the same rational invariant by $O_h$-symmetry, giving $\mathcal{W}_{\mathrm{oct}} = \frac{206}{729}$ in Example 4.4.
+
+---
+
+## 3. Direct $O(\epsilon^6)$ Invariants: From the $\mathrm{Sym}_6$ No-Go Theorem to $\mathcal{V}_m^{\mathrm{edge}}$
+
+While $\widehat{\mathcal{W}}_A$ scales as $O(1)$ and $\mathcal{W}_{P,d}$ scales as $O(\epsilon^{2d})$, true $3$-dimensional squared volume scales as $O(\epsilon^6)$. Can we build a direct rational invariant in $\mathbb{V}^4$ that retains $O(\epsilon^6)$ volume-squared scaling for arbitrary $m \ge 4$ *and* telescopes $1$-to-$1$ down to $\mathcal{V}_4$?
+
+### At $m = 5$: A Fully $\mathrm{Sym}_5$-Symmetric Formula
+For five non-null points in $\mathbb{V}^4$, the vanishing $5 \times 5$ Gram determinant $D_5^{\mathrm{Gram}} = 0$ turns the cycle invariant
+
+$$\mathcal{V}_5^{\mathrm{cyc}}(a_1,a_2,a_3,a_4,a_5) \equiv 2 - \Sigma_2 + \Sigma_3 + \Sigma_{2,3} - \Sigma_5$$
+
+into the average of the five tetrahedral quadrumes:
+
+$$\mathcal{V}_5^{\mathrm{cyc}} = \frac{1}{2}\sum_{r=1}^5 \mathcal{V}_{\{1,2,3,4,5\}\setminus\{r\}}.$$
+
+It is $\mathrm{Sym}_5$-invariant, scales as $O(\epsilon^6)$, and collapses identically to $\mathcal{V}_4$ when any two vertices coincide.
+
+### At $m = 6$: The Restricted $\mathrm{Sym}_6$ No-Go Theorem
+One might hope to find an analogous $\mathrm{Sym}_6$-invariant polynomial in the $11$-dimensional span of disjoint-support cycle monomials of degree $\le 6$ that reduces to $\mathcal{V}_5^{\mathrm{cyc}}$ (modulo $D_5^{\mathrm{Gram}}$) under vertex coincidence $a_6 = a_5$. **Theorem 5.2 proves this is impossible:** setting double-$5$ coefficients to zero forces a linear dependency among the remaining $\mathrm{Sym}_4$-invariant sums that contradicts the target coefficients ($2s - s + \frac{1}{2}(1-2s) = \frac{1}{2} \neq 0$). An independent exact rank-$4$ evaluation matrix over $45$ configurations in SymPy confirms this inconsistency ($\operatorname{rank}(A) = 9 < 10 = \operatorname{rank}([A \mid b])$).
+
+### The Breakthrough: The Universal Edge-Pair Quadrume $\mathcal{V}_m^{\mathrm{edge}}$
+If we relax full permutation symmetry $\mathrm{Sym}_m$ to the **dihedral symmetry** $\mathrm{Dih}_m$ of a cyclically ordered $m$-tuple $(a_1,\dots,a_m)$ with cycle edges $E_m = \{\{i, i+1\} : i \in \mathbb{Z}/m\mathbb{Z}\}$, everything clicks into place for **every $m \ge 4$**:
+
+$$\mathcal{V}_m^{\mathrm{edge}}(a_1,\dots,a_m) \equiv \frac{1}{2}\sum_{\substack{\{e,f\} \subset E_m \\ e \cap f = \emptyset}} \mathcal{V}_{e \cup f}.$$
+
+Summed over the $\frac{m(m-3)}{2}$ pairs of vertex-disjoint edges around the $m$-cycle, $\mathcal{V}_m^{\mathrm{edge}}$ satisfies:
+
+1. **Exact low-$m$ matches:** $\mathcal{V}_4^{\mathrm{edge}} = \mathcal{V}_4$, $\mathcal{V}_5^{\mathrm{edge}} = \mathcal{V}_5^{\mathrm{cyc}}$, and at $m = 6$ it yields an explicit Gram-cycle polynomial over two $\mathrm{Dih}_6$-orbits (the $6$ consecutive $4$-tuples and the $3$ alternating $4$-tuples).
+2. **Volume-squared order:** Because every summand is a $4 \times 4$ normalized Gram determinant, $\mathcal{V}_m^{\mathrm{edge}} = O(\epsilon^6)$ over $\mathbb{R}$ for every $m \ge 4$.
+3. **Universal adjacent-coincidence telescoping (all $m \ge 5$):** Under $a_m = a_{m-1}$, every edge pair touching $\{m-1, m\}$ has $\det G_4 = 0$, while the remaining pairs map bijectively onto the disjoint edge pairs of the $(m-1)$-cycle, giving
+   $$\mathcal{V}_m^{\mathrm{edge}}(a_1,\dots,a_{m-1},a_{m-1}) = \mathcal{V}_{m-1}^{\mathrm{edge}}(a_1,\dots,a_{m-1}).$$
+   On the projective octahedron ordered cyclically, this yields the concrete collapse chain
+   $$-\frac{16}{27} \;\xrightarrow{\;a_6 = a_5\;}\; -\frac{32}{81} \;\xrightarrow{\;a_5 = a_4\;}\; -\frac{16}{81} = \mathcal{V}_4.$$
+4. **Uniqueness ($m \ge 6$):** Among $\mathrm{Dih}_m$-invariant formal linear combinations $\sum_{|S|=4} w_m(S)\mathcal{V}_S$ reducing to $\mathcal{V}_{m-1}^{\mathrm{edge}}$ under adjacent coincidence, $\mathcal{V}_m^{\mathrm{edge}}$ is **unique** for every $m \ge 6$ (proved analytically for $m \ge 9$ via a pigeonhole gap argument, and by exact rational Gaussian elimination for $m = 6, 7, 8$).
+
+The paper also pins down non-adjacent coincidence behavior: every coincidence telescopes at $m = 5$; the **antipodal** coincidence $a_6 = a_3$ still telescopes at $m = 6$, whereas distance-$2$ coincidences ($a_6 = a_2$, giving $2 \neq 1$ on the standard $5$-tuple `pFive`) and tested non-adjacent coincidences at $m = 7, 8$ fail in general.
+
+---
+
+## 4. Machine-Checked Verification in Lean 4 and SymPy
+
+All main algebraic claims and worked rational examples are backed by two independent verification artifacts included in the Zenodo repository:
+
+- **Lean 4 (`lean/PolyQuadrume.lean`, Lean `v4.36.0`):** Built using **Lean 4 core only** (without `Mathlib`, `sorry`, or `native_decide`) with self-contained `CommFieldOps` and `CommField` typeclasses. Across $40$ declarations verified by `#print axioms`:
+  - **$27$ symbolic theorems** over an arbitrary `[CommField K]` with diagonal bilinear form `sig` (using at most `propext` and `Quot.sound`—with `3` axiom-free theorems, `23` using `[propext]`, and `Vm_edge_telescoping` proving $\mathcal{V}_{m+1}^{\mathrm{edge}} \to \mathcal{V}_m^{\mathrm{edge}}$ for **all** $m \ge 4$ using `[propext, Quot.sound]`).
+  - **$13$ exact `Rat` benchmark theorems** proved via `decide +kernel` (using `[propext, Classical.choice, Quot.sound]`).
+- **Python / SymPy (`python/verification.py`, Python `3.13.18`, SymPy `1.14.0`):** Verifies the Leibniz expansions, $\mathcal{V}_6^{\mathrm{edge}}$ cycle expansion, Theorem 3.2(5) cleared-denominator polynomial identity (including $\Pi_\pi = 0$), the formal $\mathrm{Sym}_6$ system and $45$-configuration rank-$4$ certificate, unique telescoping weights for $m = 6,\dots,10$, adjacent telescoping for $m = 5,\dots,11$, non-adjacent checks for $m = 6,7,8$, flat-space scaling orders, and all rational benchmarks over $\mathbb{Q}$.
+
+---
+
+## Citation
+
+```bibtex
+@misc{Coady2026e,
+  author       = {Coady, John D.},
+  title        = {Higher-Vertex Polyhedral Invariants in Three-Dimensional Universal Hyperbolic Geometry: Apex-Projected $n$-Gons, Vertex-Link Symmetrization, and the Edge-Pair Quadrume},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25209483},
+  url          = {https://doi.org/10.5281/zenodo.25209483}
+}
+```
