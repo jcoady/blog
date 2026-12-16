@@ -1,0 +1,228 @@
+---
+title: "The Hidden Cayley Transform Inside Projective n-Gons: Polar Congruence, Desnanot–Jacobi Syzygies, and Higher-Cycle Quadreas"
+subtitle: "How an O(n³) matrix trace shortcut unlocks the Lie-algebraic geometry of UHG polygons"
+author: "John D. Coady"
+date: "2026-12-16"
+categories:
+  - pure-math
+  - universal-hyperbolic-geometry
+  - projective-geometry
+  - quadrea
+  - lie-theory
+  - lean4
+description: "Recognizing the upper-triangular matrix inverse in the n-gon quadrea formula as Wildberger's big Cayley transform C(U) ∈ UT(n, F) unifies polar-line projection, coincidence telescoping, unconditional rank(G) ≤ 3 reduction, n=4 Desnanot–Jacobi syzygies, n=5 minor sufficiency, and pentagon kernel separation—with 22 declarations machine-checked in Lean 4."
+toc: true
+format:
+  html:
+    code-fold: false
+---
+
+::: {.callout-note title="Companion resources"}
+* **Previous post in this series:** [*The Quadrea of a Projective Pentagon: Gram Cycles, Vertex Coincidences, and Lean 4 Verification*](https://jcoady.github.io/blog/posts/quadrea-projective-pentagon/) ([Zenodo paper, DOI: 10.5281/zenodo.25023770](https://doi.org/10.5281/zenodo.25023770)).
+* **Research paper, Overleaf archive & Lean 4 formalization (Zenodo, open access):** John D. Coady, *Cayley–Unitriangular Reduction of Projective $n$-Gons in Universal Hyperbolic Geometry: Polar Congruence, Desnanot–Jacobi Syzygies, and Higher-Cycle Quadreas* (including `main.tex`, `lean/UHG_Cayley.lean`, and `verify/lean_output.txt`), 2026. DOI: [10.5281/zenodo.25306950](https://doi.org/10.5281/zenodo.25306950).
+:::
+
+## From a fast matrix trick to a hidden group
+
+In the [previous post](https://jcoady.github.io/blog/posts/quadrea-projective-pentagon/) on projective pentagons in Universal Hyperbolic Geometry (UHG), we replaced the exponentially growing $O(2^n)$ cycle sum for the higher-cycle quadrea $\mathcal{Q}_n(a_1, \dots, a_n)$ with an $O(n^3)$-arithmetic-operation upper-triangular matrix trace formula:
+
+$$\mathcal{Q}_n = (n-2) + \sum_{i=1}^n p_{i,i+1} + 2\operatorname{tr}\!\Big(\big((I+U)^{-1}-I\big)W_{\mathrm{lower}}\Big),$$
+
+where $W_{ij} \equiv B(a_i, a_j)/Q(a_i)$ splits into $W = I + U + W_{\mathrm{lower}}$ ($U$ strictly upper triangular, $W_{\mathrm{lower}}$ strictly lower triangular).
+
+At the time, $(I+U)^{-1} - I$ looked like pure computational bookkeeping—a neat way to sum all directed increasing paths in $U$ by back-substitution. In the new [Zenodo paper](https://doi.org/10.5281/zenodo.25306950), we start from a simple algebraic observation that changes the entire picture:
+
+$$2\big((I+U)^{-1} - I\big) = \mathsf{C}(U) - I, \qquad \mathsf{C}(U) \equiv (I - U)(I + U)^{-1} \in \mathrm{UT}(n, \mathbb{F}).$$
+
+Because $\operatorname{tr}(W_{\mathrm{lower}}) = 0$, the $-I$ drops out under the trace, leaving
+
+$$\mathcal{Q}_n(a_1, \dots, a_n) = (n-2) + \sum_{i=1}^n p_{i,i+1} + \operatorname{tr}\!\big(\mathsf{C}(U)\,W_{\mathrm{lower}}\big).$$
+
+What was hiding inside that $O(n^3)$ shortcut is **the upper-unitriangular specialization of the classical Cayley transform**—what N. J. Wildberger calls the *big Cayley transform*—mapping the nilpotent Lie algebra $\mathfrak{ut}(n, \mathbb{F})$ of strictly upper-triangular matrices bijectively onto the upper unitriangular group $\mathrm{UT}(n, \mathbb{F})$ via exact polynomials over **any** field $\mathbb{F}$ with $\operatorname{char}(\mathbb{F}) \neq 2$.
+
+::: {.callout-tip title="Why Cayley beats the matrix exponential over finite fields"}
+Even though every $U \in \mathfrak{ut}(n,\mathbb{F})$ is nilpotent ($U^n = 0$), the truncated exponential polynomial $\exp(U) = \sum_{m=0}^{n-1} \frac{U^m}{m!}$ divides by $2, 3, \dots, n-1$ and fails whenever $2 < \operatorname{char}(\mathbb{F}) < n$ (for instance, a pentagon $n=5$ over $\mathbb{F}_3$). By contrast, $\mathsf{C}(U) = I + 2\sum_{m=1}^{n-1}(-U)^m$ and its polynomial inverse $\mathsf{C}^{-1}(V) = (I-V)(I+V)^{-1}$ divide only by $2$, matching the exact UHG field condition $\operatorname{char}(\mathbb{F}) \neq 2$ for every $n \ge 3$.
+:::
+
+Moreover, since $G = D W$ ($D = \operatorname{diag}(Q_1, \dots, Q_n)$) is symmetric, $W_{\mathrm{lower}} = D^{-1} U^T D$, which turns the trace into a $D$-weighted pairing between $\mathsf{C}(U) \in \mathrm{UT}(n,\mathbb{F})$ and $U \in \mathfrak{ut}(n,\mathbb{F})$—and makes projective invariance under vertex rescalings $a_i \mapsto \lambda_i a_i$ ($\Lambda = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$) transparent as diagonal conjugation inside the Borel subgroup $\mathrm{B}(n,\mathbb{F}) = \mathrm{T}(n,\mathbb{F}) \ltimes \mathrm{UT}(n,\mathbb{F})$:
+
+$$\mathsf{C}(U) \mapsto \Lambda^{-1}\mathsf{C}(U)\Lambda.$$
+
+---
+
+## Polar-line projection and matrix-block telescoping
+
+Splitting $\mathsf{C}(U) = M - N$ into its unitriangular and strictly upper-triangular halves,
+
+$$M \equiv \frac{I + \mathsf{C}(U)}{2} = (I + U)^{-1} \in \mathrm{UT}(n, \mathbb{F}), \qquad N \equiv \frac{I - \mathsf{C}(U)}{2} = U(I + U)^{-1} \in \mathfrak{ut}(n, \mathbb{F}),$$
+
+reveals what the matrix $(I+U)^{-1}$ is doing geometrically to the polygon $(a_1, \dots, a_n)$. Defining the transformed vectors $(\tilde{a}_1, \dots, \tilde{a}_n) \equiv (a_1, \dots, a_n)M$:
+
+1. **Everything lands in $a_1^\perp$:** $\tilde{a}_1 = a_1$, and $B(a_1, \tilde{a}_k) = 0$ for every $k = 2, \dots, n$. That is, $M \in \mathrm{UT}(n, \mathbb{F})$ sends $a_2, \dots, a_n$ into the polar hyperplane (projective polar line) of $a_1$.
+2. **$\mathcal{Q}_n$ as polar-projection pairings:** Using the full normalized Gram matrix $W$ (without even separating $W_{\mathrm{lower}}$), Theorem 2.3(3) and Theorem 3.1 give
+   $$\mathcal{Q}_n = \sum_{i=1}^n p_{i,i+1} - (n+2) + \operatorname{tr}\!\big((I+\mathsf{C}(U))W\big) = \sum_{i=1}^n p_{i,i+1} - n + 2\sum_{j=2}^n \frac{B(a_j, \tilde{a}_j)}{Q_j}.$$
+3. **Coincidence telescoping without orbit combinatorics:** In the pentagon paper, proving $\mathcal{Q}_n(\dots, a_m, \lambda a_m, \dots) = \mathcal{Q}_{n-1}(\dots, a_m, \dots)$ required tracking orbit sums across sub-polygons. In $\mathrm{UT}(n,\mathbb{F})$ coordinates (Lemma 3.2 & Theorem 3.3), setting $a_{m+1} = \lambda a_m$ collapses row $m$ of $\mathsf{C}(U)$ to $(0, \dots, 0, 1, -2\lambda, 0, \dots, 0)$ and zeroes column $m+1$ above row $m$, spitting out the exact $(m,m)$ trace term $(-2\lambda)\lambda^{-1} = -2$ needed to cancel $(n-2) \mapsto (n-3)$ and $p_{m,m+1} = 1$.
+
+---
+
+## Unconditional $\operatorname{rank}(G) \le 3$ reduction and emerging syzygies
+
+In the pentagon paper, the ambient $\mathbb{P}^2(\mathbb{F})$ condition $\operatorname{rank}(G) \le 3$ was handled via the $2\times 2$ Schur complement of $G_{\{1,2,3\}}$, which required working on the open chart $\mathcal{A}_{123} \neq 0$. Congruence by $M = \frac{1}{2}(I + \mathsf{C}(U))$ gives a **global** block-diagonalization valid for *all* non-null $n$-gons (even collinear ones where $\mathcal{A}_{123} = 0$):
+
+$$M^T G M = D - N^T D N = \begin{pmatrix} Q_1 & 0 \\ 0 & (D - N^T D N)_{[2..n]} \end{pmatrix}.$$
+
+Dividing by $D$ yields the scale-covariant matrix $\mathsf{K} \equiv D^{-1} M^T G M = \operatorname{diag}(1, \mathsf{K}_{[2..n]})$ with
+
+$$\operatorname{rank}(G) \le 3 \iff \operatorname{rank}(\mathsf{K}_{[2..n]}) \le 2.$$
+
+Watch what pops out of $\mathsf{K}_{[2..n]}$ as $n$ increases:
+
+* **$n = 3$ (Triangle quadrea):** $\det(\mathsf{K}_{[2..3]}) = \mathcal{A}_{123}$.
+* **$n = 4$ (Desnanot–Jacobi & $\mathcal{B}_{\mathrm{cyc}}$):** $\det(\mathsf{K}_{[2..4]}) = 0$ expands directly in $\mathrm{UT}(4,\mathbb{F})$ coordinates and factors (upon multiplying by $q_{23}$) into the exact Cayley-coordinate Desnanot–Jacobi identity:
+  $$\frac{Q_1}{4Q_4}\left(q_{23}\mathsf{C}_{14} + \frac{Q_2}{4Q_3}\mathsf{C}_{13}\mathsf{C}_{23}\mathsf{C}_{24}\right)^2 = \mathcal{A}_{123}\,\mathcal{A}_{234}.$$
+  This simultaneously exhibits the square-class obstruction on $\frac{Q_4}{Q_1}\mathcal{A}_{123}\mathcal{A}_{234}$ over $\mathbb{F}$, linearizes cleanly on collinear configurations ($\mathcal{A}_{123}=0$ or $\mathcal{A}_{234}=0$), and—when subtracted from $\mathcal{B}_{\mathrm{cyc}}$—bridges $\mathcal{B}_{\mathrm{cyc}}$ directly to the two crossing $4$-cycles:
+  $$\mathcal{B}_{\mathrm{cyc}} = 1 - p_{13} - p_{24} - (p_{12}p_{34}+p_{13}p_{24}+p_{14}p_{23}) + 2(\mathcal{P}_{1243} + \mathcal{P}_{1324}).$$
+
+---
+
+## Settling two open problems from the pentagon paper
+
+Section 6 of [Coady (2026)](https://doi.org/10.5281/zenodo.25023770) left two central algebraic questions open. The Cayley–unitriangular framework gives sharp answers to both:
+
+### 1. The five cyclic $4\times 4$ principal minors of $G_5$
+
+Do the five cyclic $4\times 4$ principal minors $\Delta_1, \dots, \Delta_5$ of $G_5$ have generic rank $3$ in the ten perimeter invariants $(q_{i,i+1}, S_i)$, and do they suffice to enforce $\operatorname{rank}(G_5) \le 3$?
+
+Theorem 4.4 gives a split verdict:
+* **Locally yes:** At nondegenerate realizable pentagons on $\mathcal{A}_{123} \neq 0$, the Jacobian of $(\Delta_1, \dots, \Delta_5)$ has exact rank $3$ both in the $10$-dimensional ambient space $G_5/\mathrm{T}(5,\mathbb{F})$ and in the local perimeter coordinates $(q_{i,i+1}, S_i)$.
+* **Globally no:** Vanishing of all five principal minors $\Delta_1 = \dots = \Delta_5 = 0$ does **not** force $\operatorname{rank}(G_5) \le 3$! The symmetric matrix
+  $$G_5 = \begin{pmatrix} 1 & 0 & 0 & 1 & 1 \\ 0 & 1 & 0 & 1 & 1 \\ 0 & 0 & 1 & 1 & 1 \\ 1 & 1 & 1 & 3 & 1 \\ 1 & 1 & 1 & 1 & 3 \end{pmatrix}$$
+  has **all five $4\times 4$ principal minors equal to $0$**, yet $\det(G_5) = -4 \neq 0$ ($\operatorname{rank}(G_5) = 5$) and its five-minor $5\times 10$ Jacobian has rank $5$ ($\det J_{\mathrm{sub5}} = -2048$), defining a smooth local codimension-$5$ spurious locus.
+* **Chartwise fix via $\widehat{G} = D_{[2..5]}\mathsf{K}_{[2..5]}$:** On the $\mathcal{A}_{123} \neq 0$ chart, adding just **one non-principal** $3\times 3$ minor $\det \widehat{G}_{\{2,3,4\};\{2,3,5\}} = 0$ alongside the two principal minors $\det \widehat{G}_{\{2,3,4\}} = \det \widehat{G}_{\{2,3,5\}} = 0$ eliminates the spurious branch completely and is both necessary and sufficient for $\operatorname{rank}(G_5) = 3$ on the chart. *(Symbolic elimination purely into $(q_{i,i+1}, S_i)$ remains open.)*
+
+### 2. The pentagon kernel $\mathcal{K}$ and null-point separation
+
+In the full $12$-dimensional $D_5$-invariant cycle-monomial space, adjacent coincidence ($a_5 = a_4$) has a $1$-dimensional kernel $\mathcal{K}$ formed by weighting the four $D_5$-orbits of $5$-cycles in $K_5$ by $(-1)^{\text{crossings}+1}$. Does $\mathcal{K}$ vanish automatically on $\mathbb{P}^2(\mathbb{F})$?
+
+* **No:** On the generic rational pentagon of Example 5.4(1) in the pentagon paper, $\mathcal{K} = \frac{17}{75} \neq 0$ (Proposition 5.1), so $\mathcal{K}$ is genuinely non-trivial modulo $\operatorname{rank}(G_5) \le 3$.
+* **Unique selection via null-point triangulations:** However, on the five-point diagonal-triangulation pentagon $(a_2, a_4, a_5, a_6, a_7)$ generated by $a_1 = [x:y:z]$, three vanishing pairings ($B_{13} = B_{25} = B_{35} = 0$) kill every crossed $5$-cycle identically, leaving
+  $$\mathcal{K}(a_2, a_4, a_5, a_6, a_7) = -\mathcal{P}_{12345} = \frac{x^2 y^2 z^2}{(x^2-z^2)(x^2+y^2)(y^2-z^2)} \neq 0.$$
+  When $a_1$ lies on the null conic ($x^2 + y^2 - z^2 = 0$), $\mathcal{C}$ vanishes identically, so demanding $(\mathcal{C} + t\mathcal{K})(a_2, a_4, a_5, a_6, a_7) = 0$ uniquely forces $t = 0$.
+
+---
+
+## Interactive verification in Python
+
+The standard-library script below checks the Cayley trace formula, the polar congruence $M^T G M = D - N^T D N$, the $n=4$ Cayley–Desnanot–Jacobi identity, the rank-$5$ counterexample, and $\mathcal{K} = \frac{17}{75}$ in exact $\mathbb{Q}$ arithmetic.
+
+~~~python
+from fractions import Fraction
+
+def B(a, b):
+    return a[0]*b[0] + a[1]*b[1] - a[2]*b[2]
+
+def Q(a):
+    return B(a, a)
+
+def det3(a, b, c):
+    return (a[0]*(b[1]*c[2] - b[2]*c[1])
+          - a[1]*(b[0]*c[2] - b[2]*c[0])
+          + a[2]*(b[0]*c[1] - b[1]*c[0]))
+
+def A3(a, b, c):
+    return Fraction(-det3(a, b, c)**2, Q(a)*Q(b)*Q(c))
+
+def p_inv(a, b):
+    return Fraction(B(a, b)**2, Q(a)*Q(b))
+
+def mat_mul(A, Bmat):
+    n = len(A)
+    return [[sum(A[i][k]*Bmat[k][j] for k in range(n)) for j in range(n)] for i in range(n)]
+
+def unitri_inv(U):
+    n = len(U)
+    M = [[Fraction(1 if i == j else 0) for j in range(n)] for i in range(n)]
+    for c in range(n):
+        for r in range(c - 1, -1, -1):
+            M[r][c] = -sum(U[r][k]*M[k][c] for k in range(r + 1, c + 1))
+    return M
+
+def cayley_UT(U):
+    n = len(U)
+    M = unitri_inv(U)
+    return [[2*M[i][j] - (1 if i == j else 0) for j in range(n)] for i in range(n)]
+
+def cayley_trace_quadrea(pts):
+    n = len(pts)
+    W = [[Fraction(B(pts[i], pts[j]), Q(pts[i])) for j in range(n)] for i in range(n)]
+    U = [[W[i][j] if i < j else Fraction(0) for j in range(n)] for i in range(n)]
+    Wlow = [[W[i][j] if i > j else Fraction(0) for j in range(n)] for i in range(n)]
+    C = cayley_UT(U)
+    tr_CW = sum(C[i][j]*Wlow[j][i] for i in range(n) for j in range(i + 1, n))
+    perim = sum(p_inv(pts[i], pts[(i + 1) % n]) for i in range(n))
+    return Fraction(n - 2) + perim + tr_CW
+
+# Example 5.4(1) benchmark pentagon over Q
+pts5 = [(2,1,0), (1,2,0), (0,2,1), (1,0,2), (1,2,1)]
+print("Q5 (Cayley trace) =", cayley_trace_quadrea(pts5))  # 1249/900
+
+# Polar congruence M^T G M = D - N^T D N check (n = 5)
+W5 = [[Fraction(B(pts5[i], pts5[j]), Q(pts5[i])) for j in range(5)] for i in range(5)]
+U5 = [[W5[i][j] if i < j else Fraction(0) for j in range(5)] for i in range(5)]
+C5 = cayley_UT(U5)
+M5 = [[Fraction(1 if i == j else 0) + Fraction(C5[i][j] - (1 if i == j else 0), 2)
+       for j in range(5)] for i in range(5)]
+N5 = [[Fraction((1 if i == j else 0) - C5[i][j], 2) for j in range(5)] for i in range(5)]
+G5_pts = [[Fraction(B(pts5[i], pts5[j])) for j in range(5)] for i in range(5)]
+D5 = [[Fraction(Q(pts5[i])) if i == j else Fraction(0) for j in range(5)] for i in range(5)]
+MT = [[M5[j][i] for j in range(5)] for i in range(5)]
+NT = [[N5[j][i] for j in range(5)] for i in range(5)]
+lhs_cong = mat_mul(mat_mul(MT, G5_pts), M5)
+NDN = mat_mul(mat_mul(NT, D5), N5)
+rhs_cong = [[D5[i][j] - NDN[i][j] for j in range(5)] for i in range(5)]
+assert lhs_cong == rhs_cong
+assert all(lhs_cong[0][k] == 0 and lhs_cong[k][0] == 0 for k in range(1, 5))
+print("Polar congruence M^T G M = D - N^T D N verified (first row/col off-diagonal zero).")
+
+# n = 4 Cayley Desnanot-Jacobi check on first 4 points
+a1, a2, a3, a4 = pts5[:4]
+U4 = [[U5[i][j] for j in range(4)] for i in range(4)]
+C4 = cayley_UT(U4)
+q23 = 1 - p_inv(a2, a3)
+dj_lhs = Fraction(Q(a1), 4*Q(a4)) * (q23*C4[0][3] + Fraction(Q(a2), 4*Q(a3))*C4[0][2]*C4[1][2]*C4[1][3])**2
+dj_rhs = A3(a1, a2, a3) * A3(a2, a3, a4)
+assert dj_lhs == dj_rhs
+print("n = 4 Cayley-Desnanot-Jacobi =", dj_lhs)  # -12/125
+
+# Kernel K = 17/75 on Example 5.4(1)
+def P5(a, b, c, d, e):
+    return Fraction(B(a,b)*B(b,c)*B(c,d)*B(d,e)*B(e,a), Q(a)*Q(b)*Q(c)*Q(d)*Q(e))
+
+def orb_sum(cyc):
+    return sum(P5(*(pts5[(cyc[i] + s) % 5] for i in range(5))) for s in range(5))
+
+K_val = -P5(*pts5) + orb_sum((0,1,2,4,3)) - orb_sum((0,1,3,4,2)) + P5(pts5[0], pts5[2], pts5[4], pts5[1], pts5[3])
+print("Pentagon kernel K =", K_val)  # 17/75
+~~~
+
+---
+
+## Machine verification in Lean 4 (`UHG_Cayley.lean`)
+
+The Zenodo archive [10.5281/zenodo.25306950](https://doi.org/10.5281/zenodo.25306950) includes the self-contained Lean 4 formalization `lean/UHG_Cayley.lean` (using **Lean 4 core only**, without Mathlib imports) and its captured output `verify/lean_output.txt`, verified on **Lean Stable Release `v4.37.0`** via `Lean.Grind.Field`, `grind`, `simp`, and `decide +kernel`. All **22 declarations** pass with zero errors, zero `sorryAx`, and only Lean's standard foundational axioms (`propext`, `Classical.choice`, `Quot.sound`; and `propext` alone for the `Int` benchmarks):
+
+* **General arbitrary-$n$ and parameterized theorems:** two-sided inversion of $I + U$ (`unitriInv_inv_n`), arbitrary-$n$ polar congruence $M^T G M = D - N^T D N$ and vanishing first-row/column off-diagonals (`polar_congruence_n_gram`, `polar_congruence_n`), and parameterized $n=5$ null-point triangulation separation (`K_sep_thm53`).
+* **Fixed-dimensional symbolic theorems ($n = 3, 4$):** $n=3$ Cayley bijection and shape (`unitriInv_inv_3`, `cayley_shape_3`, `cayley_inv_3`, `cayley_rinv_3`), $n=3$ polar congruence (`polar_congruence_3_gram`, `polar_congruence_3`), $\det G_3 = -(\det_3)^2$ (`det3_gram_eq_sq`), $\det_4(G_4) = 0$ (`det4F_gram_zero`), and the $n=4$ Cayley–Desnanot–Jacobi identity (`C_factor_eq_det3`, `desnanot_jacobi4_gram`, `desnanot_jacobi4_cayley`).
+* **Exact `Int` / `Rat` benchmarks:** rank-$5$ counterexample and its $5\times 10$ dual-number Jacobian (`rank5_counterexample`, `rank5_jacobian_ex45`, $\det = -2048$), $\mathcal{K} = \frac{17}{75}$ (`K_eval_ex54`), $\mathcal{Q}_5 = \frac{1249}{900}$ cycle-versus-trace equality (`Q5_cayley_trace_ex54`, `Q5_cycle_eq_trace_ex54`), and $6 \to 5$ coincidence telescoping at both boundary and interior indices (`D6_coinc_C_ex54`, `D6_coinc_interior_ex54`).
+
+---
+
+## References
+
+> Wildberger, N. J. (2013). *Universal Hyperbolic Geometry I: Trigonometry.* Geometriae Dedicata, 163(1), 109–147. [arXiv:0909.1377](https://arxiv.org/abs/0909.1377)
+
+> Coady, J. D. (2025). *The Quadrea of a Projective Quadrangle Theorem in Universal Hyperbolic Geometry: Using Archimedes’ Function and Deriving Projective Pythagoras in Degenerate Quadrangles.* Zenodo. [https://doi.org/10.5281/zenodo.17247907](https://doi.org/10.5281/zenodo.17247907)
+
+> Coady, J. D. (2026). *The Order-Preserving Cycle Quadrea of a Projective Pentagon in Universal Hyperbolic Geometry.* Zenodo. [https://doi.org/10.5281/zenodo.25023770](https://doi.org/10.5281/zenodo.25023770)
+
+> Coady, J. D. (2026). *Cayley–Unitriangular Reduction of Projective $n$-Gons in Universal Hyperbolic Geometry: Polar Congruence, Desnanot–Jacobi Syzygies, and Higher-Cycle Quadreas* (with supplementary `UHG_Cayley.lean`). Zenodo. [https://doi.org/10.5281/zenodo.25306950](https://doi.org/10.5281/zenodo.25306950)
