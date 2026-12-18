@@ -2,7 +2,7 @@
 title: "Points as Matrices: A Constructive sl(2) Dictionary for Null Quadrangles"
 author: "John D. Coady"
 date: 2026-09-06
-categories: [pure-math, geometry, hyperbolic-geometry, lie-theory]
+categories: [pure-math, mathematical-physics, geometry, hyperbolic-geometry, lie-theory]
 description: "Wildberger's identification of projective points with trace-zero sl(2) matrices turns UHG's join operation into the literal Lie bracket and its quadrance into the trace form -- verified as exact identities -- and shows the Jacobi identity is the reason three altitudes of a nil-triangle always meet."
 ---
 

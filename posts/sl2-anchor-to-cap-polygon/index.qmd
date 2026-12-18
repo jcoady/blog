@@ -3,7 +3,7 @@ title: "Points, Half-Turns, and Null Conics: An sl(2) Anchor-to-Cap Dictionary f
 subtitle: "Connecting Universal Hyperbolic Geometry, Wildberger's Rational Rotations, and UT(n) Polar Reduction"
 author: "John D. Coady"
 date: "2026-12-17"
-categories: [pure-math, geometry, hyperbolic-geometry, lie-theory]
+categories: [pure-math, mathematical-physics, geometry, hyperbolic-geometry, lie-theory]
 format:
   html:
     toc: true

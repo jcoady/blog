@@ -1,0 +1,129 @@
+---
+title: "Rational Lattice Gauge Theory in Universal Hyperbolic Geometry"
+author: "John D. Coady"
+date: "2026-12-18"
+categories: [pure-math, mathematical-physics, geometry, universal-hyperbolic-geometry, gauge-theory, lattice-gauge-theory, lie-theory, rational-trigonometry, formal-verification]
+description: "A projective and rational approach to discrete gauge connections, Wilson loops, flatness, and trace identities using the anchor-to-cap framework of Universal Hyperbolic Geometry."
+---
+
+## From projective geometry to a discrete gauge theory
+
+Gauge theory is often introduced through connections, parallel transport, curvature, and holonomy. These ideas can also be studied in a finite, algebraic setting: assign transport matrices to the edges of a graph, multiply them along paths, and examine the resulting transformations around closed loops.
+
+My paper, [*Rational Lattice Gauge Theory, Flatness, and Mandelstam Trace Identities in Universal Hyperbolic Geometry*](https://doi.org/10.5281/zenodo.25392873), develops such a framework using the algebraic methods of **Universal Hyperbolic Geometry (UHG)**. The aim is to formulate discrete gauge-theoretic constructions using rational matrix operations and exact identities, without relying on angles, transcendental functions, differential geometry, or limiting procedures.
+
+The paper builds on N. J. Wildberger's anchor-to-cap approach to $SL(2)$, together with earlier work connecting the $\mathfrak{sl}_2$ algebra, projective polygons, and Cayley-type matrix constructions.
+
+## The algebraic setting
+
+The underlying UHG geometry is based on the quadratic form
+
+$$
+Q(x,y,z)=x^2+y^2-z^2
+$$
+
+and its associated bilinear form
+
+$$
+B(u,v)=u_1v_1+u_2v_2-u_3v_3.
+$$
+
+These forms provide the metrical structure for projective three-component vectors. The paper represents such vectors by trace-zero $2\times2$ matrices, or **anchors**. A general $2\times2$ matrix can then be written as a scalar part plus an anchor part.
+
+This is useful because matrix multiplication has a direct geometric interpretation. The product of two dihedrons $xI+M(v)$ and $yI+M(u)$ can be expressed using only the field operations, the bilinear form, and the UHG join product. Its determinant gives a corresponding four-square identity for the signature $(+,+,-)$.
+
+The anchor-to-cap map turns an admissible anchor into an $SL(2)$ matrix. In particular, the half-trace of the resulting matrix determines the original anchor quadrance by a rational expression. Thus a geometric quantity can be recovered from a matrix trace without introducing trigonometric or hyperbolic functions.
+
+## Edge transports and local gauge symmetry
+
+The central change in this paper is from a single global coordinate frame to **independent local frames at the vertices of a graph**.
+
+Each oriented edge $i\to j$ is assigned an invertible $2\times2$ matrix, called a dihedron transport. Reversing an edge uses the inverse transport. A path is represented by the ordered product of its edge matrices, and a closed path gives a loop holonomy.
+
+A gauge transformation assigns an invertible matrix $g_i$ to each vertex and changes an edge transport by
+
+$$
+P_{ij}\longmapsto g_i^{-1}P_{ij}g_j.
+$$
+
+The matrices on individual edges therefore depend on the local choices of frame. However, the holonomy around a closed loop changes only by conjugation at its base vertex. Consequently, its trace and determinant are unchanged.
+
+For $SL(2)$ anchor-to-cap connections, the paper studies the rational spin-$\tfrac12$ Wilson loop
+
+$$
+\mathcal W(\gamma)=\frac12\operatorname{tr}(U_\gamma).
+$$
+
+It also considers the corresponding $SO(2,1)$ loop trace, half-spread, and spinor norm. These quantities are invariant under the local vertex gauge transformations described in the paper. Where the relevant denominator is nonzero, the loop anchor can be recovered from the loop holonomy, and its quadrance is determined rationally by the Wilson-loop half-trace.
+
+An important distinction is that **zero half-spread does not by itself imply trivial holonomy**. In this indefinite quadratic setting, a nonidentity unipotent (parabolic) holonomy can also have zero half-spread. The identity holonomy is the stronger condition of exact flatness around that loop.
+
+## Flatness, curvature, and Gram rank
+
+The paper next connects the edge-transport description to Gram matrices and the Cayley–unitriangular framework developed in my earlier work.
+
+For a complete graph $K_n$, it defines an edge-covariant Gram matrix whose entries combine the vertex anchors with the adjoint action of the edge transports. The construction is designed to be invariant under local changes of vertex frame.
+
+The main structural result is that **pure-gauge flatness imposes a rank restriction**: when the edge transports have the stated pure-gauge form, the connection Gram matrix has rank at most three. This recovers the corresponding low-rank condition associated with an embedding in the three-dimensional UHG setting. In the formulation used in the paper, it also gives a rank-at-most-two condition for the associated reduced Cayley–unitriangular matrix.
+
+Nontrivial plaquette curvature can take the connection Gram matrix outside this flat rank-three locus. The paper gives an explicit rational $K_4$ example with nontrivial curvature and
+
+$$
+\det G^{\mathrm{conn}}=-3.
+$$
+
+This example demonstrates that the rank restriction is a consequence of the flatness hypothesis, not a universal property of every connection. The paper also notes that curvature does not force high rank in every case: curved rank-one configurations can occur as well.
+
+## Mandelstam and Fricke–Klein trace identities
+
+A further part of the paper develops trace identities for $SL(2,\mathbb F)$ matrices over a field $\mathbb F$ of characteristic different from two.
+
+The two-loop Mandelstam skein identity is
+
+$$
+T(A_1A_2)+T(A_1A_2^{-1})
+=2T(A_1)T(A_2),
+\qquad
+T(A)=\frac12\operatorname{tr}(A).
+$$
+
+The paper also derives a four-anchor trace reduction: the half-trace of a product of four trace-zero anchor matrices reduces to a signed sum of products of pairwise bilinear forms.
+
+For three $SL(2)$ factors, the two cyclic orderings of the triple product give two loop half-traces. These are the roots of a Fricke–Klein quadratic. A key result identifies the discriminant of this quadratic with the determinant of the $3\times3$ UHG Gram matrix:
+
+$$
+(t-t')^2=-4\det G_3.
+$$
+
+Equivalently, it is four times the square of the scalar triple product of the three anchor vectors. When the factors are non-parabolic, this identity can also be expressed using the UHG triangle quadrea.
+
+The paper treats the parabolic case separately. For three null-conic anchors, the corresponding unipotent caps have a particularly simple exact loop-trace formula. Reversing the cyclic ordering changes the sign of the scalar-triple-product contribution. This gives an algebraic way to distinguish the two loop orientations even in the null setting.
+
+## Lean 4 formalization
+
+The paper is accompanied by a Lean 4 core formalization, `UHG_Wilson.lean`, written without Mathlib. It reports eleven designated machine-checked declarations, including the dihedron four-square identity, anchor quadrance recovery, selected local gauge and flatness identities, Mandelstam and Fricke–Klein identities, null-cap loop traces, and exact rational benchmarks.
+
+The formalization is deliberately scoped. For example, the Lean development checks the loop-conjugation result at a fixed loop length and the pure-gauge determinant result for $n=4$ with the specified scalar normalization. The arbitrary-loop-length and arbitrary-$n$ statements, as well as some of the quadrea conversions, are established analytically in the paper rather than claimed as fully formalized in Lean. The manuscript records these distinctions explicitly.
+
+## Why this algebraic viewpoint?
+
+The broader motivation is to investigate how far constructions usually associated with gauge theory can be expressed through projective geometry, matrix multiplication, and exact field arithmetic.
+
+The framework keeps several layers connected:
+
+- UHG supplies the quadratic and bilinear forms and their projective metrical interpretation.
+- The anchor-to-cap map connects trace-zero $2\times2$ matrices with $SL(2)$ transports.
+- Local vertex gauge transformations provide the discrete notion of changing frames.
+- Closed-loop products produce gauge-invariant trace data.
+- Flatness is reflected in Gram-matrix rank, while curvature can move the system beyond the flat embedding constraint.
+- Mandelstam and Fricke–Klein identities relate loop traces to the underlying anchor geometry.
+
+The result is an algebraic model of discrete gauge connections in which the principal constructions are rational and can be studied over general fields of characteristic not two, with exact rational examples over $\mathbb Q$.
+
+## Paper and source
+
+The complete paper, including proofs, examples, and the stated Lean 4 verification scope, is available from Zenodo:
+
+**Coady, J. D. (2026).** *Rational Lattice Gauge Theory, Flatness, and Mandelstam Trace Identities in Universal Hyperbolic Geometry.* Zenodo. [https://doi.org/10.5281/zenodo.25392873](https://doi.org/10.5281/zenodo.25392873)
+
+The work forms part of an ongoing program exploring rational metrical invariants, projective geometry, $\mathfrak{sl}_2$, and algebraic approaches to mathematical physics.

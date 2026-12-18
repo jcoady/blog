@@ -5,6 +5,7 @@ author: "John D. Coady"
 date: "2026-12-16"
 categories:
   - pure-math
+  - mathematical-physics
   - universal-hyperbolic-geometry
   - projective-geometry
   - quadrea
