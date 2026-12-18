@@ -1,0 +1,105 @@
+---
+title: "Points, Half-Turns, and Null Conics: An sl(2) Anchor-to-Cap Dictionary for Projective Polygons"
+subtitle: "Connecting Universal Hyperbolic Geometry, Wildberger's Rational Rotations, and UT(n) Polar Reduction"
+author: "John D. Coady"
+date: "2026-12-17"
+categories: [pure-math, geometry, hyperbolic-geometry, lie-theory]
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    html-math-method: mathjax
+---
+
+I am pleased to share a new paper published on Zenodo:
+
+> **The $\mathfrak{sl}_2$ Anchor-to-Cap Dictionary for Projective Polygons in Universal Hyperbolic Geometry: Half-Turn Compositions, Half-Spreads, and Null-Conic Parabolic Rotations**  
+> John D. Coady (December 17, 2026)  
+> DOI: [10.5281/zenodo.25362699](https://doi.org/10.5281/zenodo.25362699)
+
+This work builds on my earlier post, [*Points as Matrices: A Constructive $\mathfrak{sl}(2)$ Dictionary for Null Quadrangles*](https://jcoady.github.io/blog/posts/sl2-dictionary-null-quadrangles/), and serves as the ambient $2\times 2$ / $3\times 3$ Lie-algebraic companion to my recent $n\times n$ [*Cayley–Unitriangular Reduction*](https://doi.org/10.5281/zenodo.25306951) paper—all without square roots, real limits, or transcendental functions, over any field $\mathbb{F}$ with $\operatorname{char}(\mathbb{F}) \neq 2$.
+
+---
+
+## The Big Picture
+
+In [Universal Hyperbolic Geometry (UHG)](https://arxiv.org/abs/0909.1377), N. J. Wildberger formulates hyperbolic geometry purely algebraically in $\mathbb{P}^2(\mathbb{F})$ using the signature $(+,+,-)$ quadratic and bilinear forms
+$$Q(v) \equiv x^2 + y^2 - z^2, \qquad B(u,v) \equiv x_1 x_2 + y_1 y_2 - z_1 z_2.$$
+
+In two separate lines of work, Wildberger introduced:
+
+1. **The projective $\mathfrak{sl}_2$ formulation of UHG** ([UHG Lecture 19](https://www.youtube.com/watch?v=f68eYuDCsjw)), identifying projective points $v = [x:y:z]$ with trace-zero $2\times 2$ matrices $M(v) \in \mathfrak{sl}_2(\mathbb{F})$ so that the UHG join becomes the Lie bracket and orthocenter concurrence drops out of the Jacobi identity.
+2. **The rational anchor-to-cap theory** replacing $\exp : \mathfrak{sl}_2 \to \mathrm{SL}(2)$ and $\mathfrak{so}(1,2) \to \mathrm{SO}(1,2)$ by the algebraic Cayley-type map $\operatorname{ca}(A) = (I+A)(I-A)^{-1}$, organizing 3D Euclidean and relativistic rotations by *half-spreads* $p(\rho) = \frac{3-\operatorname{tr}\rho}{4}$, projective proportions $(x:v) \in \mathbb{P}^3(\mathbb{F})$, and spinor norms.
+
+Meanwhile, in the [pentagon](https://doi.org/10.5281/zenodo.25023770) and [Cayley–unitriangular](https://doi.org/10.5281/zenodo.25306951) papers, I applied the upper-unitriangular specialization $\mathsf{C}(U) = (I-U)(I+U)^{-1} \in \mathrm{UT}(n,\mathbb{F})$ at the $n\times n$ *polygon-index* level to study higher-cycle quadreas $\mathcal{Q}_n$ and $\operatorname{rank}(G) \le 3$ syzygies.
+
+The new paper unifies these two levels—showing how the $2\times 2$ ambient matrix algebra of polygon vertices governs half-turn compositions, null-conic shears, and the $\mathrm{UT}(n,\mathbb{F})$ polar-line projection itself.
+
+---
+
+## 1. The $\mathfrak{sl}_2(\mathbb{F})$ Dictionary in Signature $(+,+,-)$
+
+Translating Wildberger's relativistic $(+,-,-)$ anchor convention to UHG's $(+,+,-)$ signature via $(t,r,s) \leftrightarrow (z,y,x)$, each vector $v=(x,y,z)\in\mathbb{F}^3$ maps to
+$$M(v) \equiv \begin{pmatrix} x & y+z \\ y-z & -x \end{pmatrix} \in \mathfrak{sl}_2(\mathbb{F}).$$
+
+Under this linear bijection:
+
+- **Metric via determinant and trace:** $\det M(v) = -Q(v)$, $M(v)^2 = Q(v)I$, and $B(u,v) = \frac{1}{2}\operatorname{tr}\big(M(u)M(v)\big)$.
+- **UHG join via Lie bracket:** $[M(u), M(v)] = -2\,M(\operatorname{join}(u,v))$, giving the fundamental product rule
+  $$M(u)M(v) = B(u,v)\,I - M\big(\operatorname{join}(u,v)\big).$$
+- **Orthocenters via Jacobi:** Setting $h_u \equiv \operatorname{join}(u,\operatorname{join}(v,w))$ and cyclically $h_v, h_w$, the $\mathfrak{sl}_2$ Jacobi identity yields $h_u + h_v + h_w = 0$ immediately—showing that the three altitude lines $(h_u), (h_v), (h_w)$ of a triangle are concurrent (outside degenerate cases where an $h$-vector vanishes).
+
+---
+
+## 2. Half-Turns for Non-Null Vertices, Unipotent Shears for Null Vertices
+
+Every $P \in \mathrm{GL}(2,\mathbb{F})$ acts on $\mathfrak{sl}_2(\mathbb{F})$ by conjugation $X \mapsto P^{-1}XP$, inducing a right action $\operatorname{Ad}(P) \in \mathrm{SO}(2,1,\mathbb{F})$ with trace $\frac{(\operatorname{tr}P)^2}{\det P} - 1$.
+
+- **Non-null vertices ($Q_i \neq 0$):** Each vertex $a_i$ corresponds to an *anchor at infinity* $(0 : a_i) \in \mathbb{P}^3(\mathbb{F})$, whose induced rotation is the UHG half-turn $\rho_{[a_i]} = -\sigma_{a_i}$, acting by conjugation by $M(a_i)$:
+  $$M\big(v\,\rho_{[a_i]}\big) = M_i^{-1} M(v) M_i = -M(v) + \frac{2B(a_i,v)}{Q_i}M_i.$$
+- **Null vertices ($Q(\alpha) = 0$):** Reflection and half-turns do not exist on the null conic $x^2+y^2-z^2=0$ because $\det M_\alpha = 0$. Instead, $M_\alpha$ is nilpotent ($M_\alpha^2 = 0$), so Wildberger's anchor-to-cap map collapses *with no denominators at all* to an exact unipotent shear in $\mathrm{SL}(2,\mathbb{F})$:
+  $$\operatorname{ca}(tM_\alpha) = (I + tM_\alpha)(I - tM_\alpha)^{-1} = I + 2tM_\alpha \in \mathrm{SL}(2,\mathbb{F}).$$
+  For $t \neq 0$, this induces a nonidentity unipotent (parabolic) rotation fixing $[\alpha]$ with half-spread $p = 0$. Composing two null caps $\operatorname{ca}(M_{\alpha_i})\operatorname{ca}(M_{\alpha_j})$ gives half-trace $1 + 4B(\alpha_i,\alpha_j)$ and induced half-spread $1 - p = (1 + 4B(\alpha_i,\alpha_j))^2$, illustrated explicitly on the $\lambda$-parametrized null quadrangle and its diagonal Klein four-group.
+
+---
+
+## 3. Half-Turn Polygon Products $\mathcal{H}_k$ and the $\mathcal{B}_{\mathrm{cyc}} + \mathcal{H}_4$ Identity
+
+Multiplying the vertex matrices around a non-null $k$-gon produces a single $2\times 2$ dihedron:
+$$P_k \equiv M(a_1)M(a_2)\cdots M(a_k) = u_k\,I + M(w_k), \qquad u_k \equiv \frac{1}{2}\operatorname{tr}(P_k).$$
+Its associated half-turn composition $\rho_{1\cdots k} = \rho_{[a_1]}\cdots\rho_{[a_k]} = \operatorname{Ad}(P_k)$ defines a $D_k$-invariant half-spread quantity
+$$\mathcal{H}_k(a_1,\dots,a_k) \equiv 1 - p(\rho_{1\cdots k}) = \frac{u_k^2}{(-1)^k Q_1 Q_2 \cdots Q_k}.$$
+
+Unlike the cycle quadrea $\mathcal{Q}_n$—which telescopes by one step ($\mathcal{Q}_n \to \mathcal{Q}_{n-1}$) when adjacent vertices coincide—$\mathcal{H}_k$ telescopes by **two steps** ($\mathcal{H}_k \to \mathcal{H}_{k-2}$) because half-turns satisfy $\rho_{[a]}^2 = I$. Evaluating $P_k$ and $\mathcal{H}_k$ explicitly for $k=2,3,4,5$ reveals rich connections across UHG:
+
+- **$k = 2$ (Spread of normals):** $\mathcal{H}_2(a_1,a_2) = 1 - q(a_1,a_2) = p_{12}$.
+- **$k = 3$ (Triangle quadrea & spinor norm):** $\mathcal{H}_3(a_1,a_2,a_3) = \mathcal{A}(a_1,a_2,a_3)$ recovers Wildberger's triangle quadrea directly, with spinor norm $\chi(\rho_{123}) = [-Q_1 Q_2 Q_3] = [\mathcal{A}_{123}]$ for non-collinear vertices and $Q(w_3) = Q_1 Q_2 Q_3(1 - \mathcal{A}_{123})$. When $\mathcal{A}_{123} = 1$, $Q(w_3) = 0$ separates self-polar triangles ($w_3 = 0$, $\rho_{123} = I$) from nonidentity parabolic compositions ($w_3 \neq 0$).
+- **$k = 4$ (Pfaffian-trace invariant & complementary quadrangle law):** Here $u_4 = B_{12}B_{34} - B_{13}B_{24} + B_{14}B_{23}$ is the $4\times 4$ Pfaffian trace, giving the squared invariant $\mathcal{H}_4 = u_4^2/(Q_1 Q_2 Q_3 Q_4)$. When $u_4 \neq 0$, the big Cayley transform extracts the anchor $\operatorname{Anc}(\rho_{1234}) = \frac{1}{u_4}A_{w_4}$ directly; when $u_4 = 0$, $\rho_{1234}$ is the half-turn about $w_4$. Adding $\mathcal{H}_4$ to the quadrangle cycle quadrea $\mathcal{B}_{\mathrm{cyc}}$ cancels all degree-$4$ pair-product and crossing-cycle terms:
+  $$\mathcal{B}_{\mathrm{cyc}}(a_1,a_2,a_3,a_4) + \mathcal{H}_4(a_1,a_2,a_3,a_4) = 1 - p_{13} - p_{24} + 2\mathcal{P}_{1234}.$$
+  Moreover, $\operatorname{tr}(\rho_{1\cdots k}) = 4\mathcal{H}_k - 1$ interprets $\mathcal{H}_k$ as a global $\mathrm{SO}(2,1,\mathbb{F})$ Wilson-loop trace observable, with $u_4$ as its rational Mandelstam / Fricke–Klein reduction.
+- **$k = 5$ (Pentagon dihedron invariant):** Gives an explicit alternating determinant-pairing formula for $u_5$ and $\mathcal{H}_5 = -u_5^2/(Q_1 Q_2 Q_3 Q_4 Q_5)$.
+
+---
+
+## 4. The Bridge Back to $\mathrm{UT}(n,\mathbb{F})$ Polar Reduction
+
+In the [Cayley–unitriangular paper](https://doi.org/10.5281/zenodo.25306951), $\mathsf{M}_U = (I+U)^{-1} \in \mathrm{UT}(n,\mathbb{F})$ maps $(a_1,\dots,a_n)$ to $(\tilde{a}_1,\dots,\tilde{a}_n)$ inside the polar hyperplane $a_1^\perp$, reducing $\operatorname{rank}(G) \le 3$ globally to $\operatorname{rank}(\mathsf{K}_{[2..n]}) \le 2$.
+
+Theorem 5.1 of the new paper shows what this projection literally is inside $\mathfrak{sl}_2(\mathbb{F})$: for the first projected vertex $\tilde{a}_2 = a_2 - \frac{B_{12}}{Q_1}a_1$,
+$$M(\tilde{a}_2) = -\frac{1}{Q_1}\,M_1\,M(\operatorname{join}(a_1,a_2)) = \frac{1}{2Q_1}\,M_1\,[M_1,M_2] = \frac{1}{2}\Big(M_2 - M\big(a_2\rho_{[a_1]}\big)\Big),$$
+and every subsequent $M(\tilde{a}_k)$ lies in the $2$-dimensional subspace $M_1^\perp \subset \mathfrak{sl}_2(\mathbb{F})$ anticommuting with $M_1$, spanned by those commutator projections.
+
+---
+
+## 5. Lean 4 Core Formalization (`UHG_sl2.lean`)
+
+The Zenodo archive includes both the LaTeX source (`main.tex`) and a standalone Lean 4 core formalization (`lean/UHG_sl2.lean`, zero external imports / no Mathlib, using `Lean.Grind.Field`, `grind`, `simp`, and `decide +kernel`). Ten designated declarations—covering the $\mathfrak{sl}_2$ dictionary core, anchor-to-cap and null-cap laws, fixed-order $k\le 5$ telescoping, $\mathcal{B}_{\mathrm{cyc}} + \mathcal{H}_4$, the $k=2,3$ commutator bridge, and exact `Rat` benchmarks ($\mathcal{H}_4 = 49/50$ and the 5-point benchmark)—elaborate with zero `sorryAx` and depend solely on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+
+---
+
+## Resources & Previous Papers
+
+- **Paper PDF & Source/Lean Archive:** [https://doi.org/10.5281/zenodo.25362699](https://doi.org/10.5281/zenodo.25362699)
+- **Cayley–Unitriangular Reduction (2026):** [https://doi.org/10.5281/zenodo.25306951](https://doi.org/10.5281/zenodo.25306951)
+- **Projective Pentagon Cycle Quadrea (2026):** [https://doi.org/10.5281/zenodo.25023770](https://doi.org/10.5281/zenodo.25023770)
+- **Projective Quadrangle Quadrea (2025):** [https://doi.org/10.5281/zenodo.17247907](https://doi.org/10.5281/zenodo.17247907)
