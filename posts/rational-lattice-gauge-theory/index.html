@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.40">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="John D. Coady">
+<meta name="dcterms.date" content="2026-12-18">
+<meta name="description" content="A projective and rational approach to discrete gauge connections, Wilson loops, flatness, and trace identities using the anchor-to-cap framework of Universal Hyperbolic Geometry.">
+
+<title>Rational Lattice Gauge Theory in Universal Hyperbolic Geometry – John Coady’s Blog</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-fe7872a82928c9cb84149cb81cc2feaf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">John Coady’s Blog</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">All Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../math.html"> 
+<span class="menu-text">Pure Mathematics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../physics.html"> 
+<span class="menu-text">Math Physics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://orcid.org/0009-0008-6020-5733"> 
+<span class="menu-text"><img src="https://upload.wikimedia.org/wikipedia/commons/0/06/ORCID_iD.svg" alt="ORCID iD" style="height:20px; width:20px; vertical-align:-3px;"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://x.com/johndavidcoady"> <i class="bi bi-twitter-x" role="img" aria-label="X">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/jcoady"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Rational Lattice Gauge Theory in Universal Hyperbolic Geometry</h1>
+                  <div>
+        <div class="description">
+          A projective and rational approach to discrete gauge connections, Wilson loops, flatness, and trace identities using the anchor-to-cap framework of Universal Hyperbolic Geometry.
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">pure-math</div>
+                <div class="quarto-category">mathematical-physics</div>
+                <div class="quarto-category">geometry</div>
+                <div class="quarto-category">universal-hyperbolic-geometry</div>
+                <div class="quarto-category">gauge-theory</div>
+                <div class="quarto-category">lattice-gauge-theory</div>
+                <div class="quarto-category">lie-theory</div>
+                <div class="quarto-category">rational-trigonometry</div>
+                <div class="quarto-category">formal-verification</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>John D. Coady </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">December 18, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#from-projective-geometry-to-a-discrete-gauge-theory" id="toc-from-projective-geometry-to-a-discrete-gauge-theory" class="nav-link active" data-scroll-target="#from-projective-geometry-to-a-discrete-gauge-theory">From projective geometry to a discrete gauge theory</a></li>
+  <li><a href="#the-algebraic-setting" id="toc-the-algebraic-setting" class="nav-link" data-scroll-target="#the-algebraic-setting">The algebraic setting</a></li>
+  <li><a href="#edge-transports-and-local-gauge-symmetry" id="toc-edge-transports-and-local-gauge-symmetry" class="nav-link" data-scroll-target="#edge-transports-and-local-gauge-symmetry">Edge transports and local gauge symmetry</a></li>
+  <li><a href="#flatness-curvature-and-gram-rank" id="toc-flatness-curvature-and-gram-rank" class="nav-link" data-scroll-target="#flatness-curvature-and-gram-rank">Flatness, curvature, and Gram rank</a></li>
+  <li><a href="#mandelstam-and-frickeklein-trace-identities" id="toc-mandelstam-and-frickeklein-trace-identities" class="nav-link" data-scroll-target="#mandelstam-and-frickeklein-trace-identities">Mandelstam and Fricke–Klein trace identities</a></li>
+  <li><a href="#lean-4-formalization" id="toc-lean-4-formalization" class="nav-link" data-scroll-target="#lean-4-formalization">Lean 4 formalization</a></li>
+  <li><a href="#why-this-algebraic-viewpoint" id="toc-why-this-algebraic-viewpoint" class="nav-link" data-scroll-target="#why-this-algebraic-viewpoint">Why this algebraic viewpoint?</a></li>
+  <li><a href="#paper-and-source" id="toc-paper-and-source" class="nav-link" data-scroll-target="#paper-and-source">Paper and source</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<section id="from-projective-geometry-to-a-discrete-gauge-theory" class="level2">
+<h2 class="anchored" data-anchor-id="from-projective-geometry-to-a-discrete-gauge-theory">From projective geometry to a discrete gauge theory</h2>
+<p>Gauge theory is often introduced through connections, parallel transport, curvature, and holonomy. These ideas can also be studied in a finite, algebraic setting: assign transport matrices to the edges of a graph, multiply them along paths, and examine the resulting transformations around closed loops.</p>
+<p>My paper, <a href="https://doi.org/10.5281/zenodo.25392873"><em>Rational Lattice Gauge Theory, Flatness, and Mandelstam Trace Identities in Universal Hyperbolic Geometry</em></a>, develops such a framework using the algebraic methods of <strong>Universal Hyperbolic Geometry (UHG)</strong>. The aim is to formulate discrete gauge-theoretic constructions using rational matrix operations and exact identities, without relying on angles, transcendental functions, differential geometry, or limiting procedures.</p>
+<p>The paper builds on N. J. Wildberger’s anchor-to-cap approach to <span class="math inline">\(SL(2)\)</span>, together with earlier work connecting the <span class="math inline">\(\mathfrak{sl}_2\)</span> algebra, projective polygons, and Cayley-type matrix constructions.</p>
+</section>
+<section id="the-algebraic-setting" class="level2">
+<h2 class="anchored" data-anchor-id="the-algebraic-setting">The algebraic setting</h2>
+<p>The underlying UHG geometry is based on the quadratic form</p>
+<p><span class="math display">\[
+Q(x,y,z)=x^2+y^2-z^2
+\]</span></p>
+<p>and its associated bilinear form</p>
+<p><span class="math display">\[
+B(u,v)=u_1v_1+u_2v_2-u_3v_3.
+\]</span></p>
+<p>These forms provide the metrical structure for projective three-component vectors. The paper represents such vectors by trace-zero <span class="math inline">\(2\times2\)</span> matrices, or <strong>anchors</strong>. A general <span class="math inline">\(2\times2\)</span> matrix can then be written as a scalar part plus an anchor part.</p>
+<p>This is useful because matrix multiplication has a direct geometric interpretation. The product of two dihedrons <span class="math inline">\(xI+M(v)\)</span> and <span class="math inline">\(yI+M(u)\)</span> can be expressed using only the field operations, the bilinear form, and the UHG join product. Its determinant gives a corresponding four-square identity for the signature <span class="math inline">\((+,+,-)\)</span>.</p>
+<p>The anchor-to-cap map turns an admissible anchor into an <span class="math inline">\(SL(2)\)</span> matrix. In particular, the half-trace of the resulting matrix determines the original anchor quadrance by a rational expression. Thus a geometric quantity can be recovered from a matrix trace without introducing trigonometric or hyperbolic functions.</p>
+</section>
+<section id="edge-transports-and-local-gauge-symmetry" class="level2">
+<h2 class="anchored" data-anchor-id="edge-transports-and-local-gauge-symmetry">Edge transports and local gauge symmetry</h2>
+<p>The central change in this paper is from a single global coordinate frame to <strong>independent local frames at the vertices of a graph</strong>.</p>
+<p>Each oriented edge <span class="math inline">\(i\to j\)</span> is assigned an invertible <span class="math inline">\(2\times2\)</span> matrix, called a dihedron transport. Reversing an edge uses the inverse transport. A path is represented by the ordered product of its edge matrices, and a closed path gives a loop holonomy.</p>
+<p>A gauge transformation assigns an invertible matrix <span class="math inline">\(g_i\)</span> to each vertex and changes an edge transport by</p>
+<p><span class="math display">\[
+P_{ij}\longmapsto g_i^{-1}P_{ij}g_j.
+\]</span></p>
+<p>The matrices on individual edges therefore depend on the local choices of frame. However, the holonomy around a closed loop changes only by conjugation at its base vertex. Consequently, its trace and determinant are unchanged.</p>
+<p>For <span class="math inline">\(SL(2)\)</span> anchor-to-cap connections, the paper studies the rational spin-<span class="math inline">\(\tfrac12\)</span> Wilson loop</p>
+<p><span class="math display">\[
+\mathcal W(\gamma)=\frac12\operatorname{tr}(U_\gamma).
+\]</span></p>
+<p>It also considers the corresponding <span class="math inline">\(SO(2,1)\)</span> loop trace, half-spread, and spinor norm. These quantities are invariant under the local vertex gauge transformations described in the paper. Where the relevant denominator is nonzero, the loop anchor can be recovered from the loop holonomy, and its quadrance is determined rationally by the Wilson-loop half-trace.</p>
+<p>An important distinction is that <strong>zero half-spread does not by itself imply trivial holonomy</strong>. In this indefinite quadratic setting, a nonidentity unipotent (parabolic) holonomy can also have zero half-spread. The identity holonomy is the stronger condition of exact flatness around that loop.</p>
+</section>
+<section id="flatness-curvature-and-gram-rank" class="level2">
+<h2 class="anchored" data-anchor-id="flatness-curvature-and-gram-rank">Flatness, curvature, and Gram rank</h2>
+<p>The paper next connects the edge-transport description to Gram matrices and the Cayley–unitriangular framework developed in my earlier work.</p>
+<p>For a complete graph <span class="math inline">\(K_n\)</span>, it defines an edge-covariant Gram matrix whose entries combine the vertex anchors with the adjoint action of the edge transports. The construction is designed to be invariant under local changes of vertex frame.</p>
+<p>The main structural result is that <strong>pure-gauge flatness imposes a rank restriction</strong>: when the edge transports have the stated pure-gauge form, the connection Gram matrix has rank at most three. This recovers the corresponding low-rank condition associated with an embedding in the three-dimensional UHG setting. In the formulation used in the paper, it also gives a rank-at-most-two condition for the associated reduced Cayley–unitriangular matrix.</p>
+<p>Nontrivial plaquette curvature can take the connection Gram matrix outside this flat rank-three locus. The paper gives an explicit rational <span class="math inline">\(K_4\)</span> example with nontrivial curvature and</p>
+<p><span class="math display">\[
+\det G^{\mathrm{conn}}=-3.
+\]</span></p>
+<p>This example demonstrates that the rank restriction is a consequence of the flatness hypothesis, not a universal property of every connection. The paper also notes that curvature does not force high rank in every case: curved rank-one configurations can occur as well.</p>
+</section>
+<section id="mandelstam-and-frickeklein-trace-identities" class="level2">
+<h2 class="anchored" data-anchor-id="mandelstam-and-frickeklein-trace-identities">Mandelstam and Fricke–Klein trace identities</h2>
+<p>A further part of the paper develops trace identities for <span class="math inline">\(SL(2,\mathbb F)\)</span> matrices over a field <span class="math inline">\(\mathbb F\)</span> of characteristic different from two.</p>
+<p>The two-loop Mandelstam skein identity is</p>
+<p><span class="math display">\[
+T(A_1A_2)+T(A_1A_2^{-1})
+=2T(A_1)T(A_2),
+\qquad
+T(A)=\frac12\operatorname{tr}(A).
+\]</span></p>
+<p>The paper also derives a four-anchor trace reduction: the half-trace of a product of four trace-zero anchor matrices reduces to a signed sum of products of pairwise bilinear forms.</p>
+<p>For three <span class="math inline">\(SL(2)\)</span> factors, the two cyclic orderings of the triple product give two loop half-traces. These are the roots of a Fricke–Klein quadratic. A key result identifies the discriminant of this quadratic with the determinant of the <span class="math inline">\(3\times3\)</span> UHG Gram matrix:</p>
+<p><span class="math display">\[
+(t-t')^2=-4\det G_3.
+\]</span></p>
+<p>Equivalently, it is four times the square of the scalar triple product of the three anchor vectors. When the factors are non-parabolic, this identity can also be expressed using the UHG triangle quadrea.</p>
+<p>The paper treats the parabolic case separately. For three null-conic anchors, the corresponding unipotent caps have a particularly simple exact loop-trace formula. Reversing the cyclic ordering changes the sign of the scalar-triple-product contribution. This gives an algebraic way to distinguish the two loop orientations even in the null setting.</p>
+</section>
+<section id="lean-4-formalization" class="level2">
+<h2 class="anchored" data-anchor-id="lean-4-formalization">Lean 4 formalization</h2>
+<p>The paper is accompanied by a Lean 4 core formalization, <code>UHG_Wilson.lean</code>, written without Mathlib. It reports eleven designated machine-checked declarations, including the dihedron four-square identity, anchor quadrance recovery, selected local gauge and flatness identities, Mandelstam and Fricke–Klein identities, null-cap loop traces, and exact rational benchmarks.</p>
+<p>The formalization is deliberately scoped. For example, the Lean development checks the loop-conjugation result at a fixed loop length and the pure-gauge determinant result for <span class="math inline">\(n=4\)</span> with the specified scalar normalization. The arbitrary-loop-length and arbitrary-<span class="math inline">\(n\)</span> statements, as well as some of the quadrea conversions, are established analytically in the paper rather than claimed as fully formalized in Lean. The manuscript records these distinctions explicitly.</p>
+</section>
+<section id="why-this-algebraic-viewpoint" class="level2">
+<h2 class="anchored" data-anchor-id="why-this-algebraic-viewpoint">Why this algebraic viewpoint?</h2>
+<p>The broader motivation is to investigate how far constructions usually associated with gauge theory can be expressed through projective geometry, matrix multiplication, and exact field arithmetic.</p>
+<p>The framework keeps several layers connected:</p>
+<ul>
+<li>UHG supplies the quadratic and bilinear forms and their projective metrical interpretation.</li>
+<li>The anchor-to-cap map connects trace-zero <span class="math inline">\(2\times2\)</span> matrices with <span class="math inline">\(SL(2)\)</span> transports.</li>
+<li>Local vertex gauge transformations provide the discrete notion of changing frames.</li>
+<li>Closed-loop products produce gauge-invariant trace data.</li>
+<li>Flatness is reflected in Gram-matrix rank, while curvature can move the system beyond the flat embedding constraint.</li>
+<li>Mandelstam and Fricke–Klein identities relate loop traces to the underlying anchor geometry.</li>
+</ul>
+<p>The result is an algebraic model of discrete gauge connections in which the principal constructions are rational and can be studied over general fields of characteristic not two, with exact rational examples over <span class="math inline">\(\mathbb Q\)</span>.</p>
+</section>
+<section id="paper-and-source" class="level2">
+<h2 class="anchored" data-anchor-id="paper-and-source">Paper and source</h2>
+<p>The complete paper, including proofs, examples, and the stated Lean 4 verification scope, is available from Zenodo:</p>
+<p><strong>Coady, J. D. (2026).</strong> <em>Rational Lattice Gauge Theory, Flatness, and Mandelstam Trace Identities in Universal Hyperbolic Geometry.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.25392873">https://doi.org/10.5281/zenodo.25392873</a></p>
+<p>The work forms part of an ongoing program exploring rational metrical invariants, projective geometry, <span class="math inline">\(\mathfrak{sl}_2\)</span>, and algebraic approaches to mathematical physics.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/jcoady\.github\.io\/blog\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<script src="https://giscus.app/client.js" data-repo="jcoady/blog" data-repo-id="R_kgDOUEMSRA" data-category="General" data-category-id="DIC_kwDOUEMSRM4DEZKl" data-mapping="pathname" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="en" crossorigin="anonymous" async="">
+</script>
+<input type="hidden" id="giscus-base-theme" value="preferred_color_scheme">
+<input type="hidden" id="giscus-alt-theme" value="preferred_color_scheme">
+</div> <!-- /content -->
+
+
+
+
+</body></html>
