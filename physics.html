@@ -79,7 +79,8 @@ ul.task-list li input[type="checkbox"] {
 
     const options = {
       valueNames: ['listing-date','listing-title','listing-author','listing-subtitle','listing-image','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
-      
+      page: 25,
+    pagination: { item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" },
       searchColumns: ["listing-date","listing-title","listing-author","listing-subtitle","listing-image","listing-description"],
     };
 
@@ -223,7 +224,35 @@ window.Quarto = {
 
 <div class="quarto-listing quarto-listing-container-default" id="listing-listing">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="cHVyZS1tYXRoJTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkN1bml2ZXJzYWwtaHlwZXJib2xpYy1nZW9tZXRyeSUyQ3Byb2plY3RpdmUtZ2VvbWV0cnklMkNmaW5pdGUtZmllbGRzJTJDS3JlaW4lMjBTcGFjZSUyQ2dhdWdlLXRoZW9yeSUyQ3F1YW50dW0tZ3Jhdml0eSUyQ2Rpc2NyZXRlLW1hdGhlbWF0aWNzJTJDYWxnZWJyYQ==" data-listing-date-sort="1797638400000" data-listing-file-modified-sort="1797742040698" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2529">
+<div class="quarto-post image-right" data-index="0" data-categories="cHVyZS1tYXRoJTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkN1bml2ZXJzYWwtaHlwZXJib2xpYy1nZW9tZXRyeSUyQ3Byb2plY3RpdmUtZ2VvbWV0cnklMkNmaW5pdGUtZmllbGRzJTJDS3JlaW4lMjBTcGFjZSUyQ2dhdWdlLXRoZW9yeSUyQ3F1YW50dW0tZ3Jhdml0eSUyQ2Rpc2NyZXRlLW1hdGhlbWF0aWNzJTJDZm9ybWFsLXZlcmlmaWNhdGlvbg==" data-listing-date-sort="1797724800000" data-listing-file-modified-sort="1797791910587" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1270">
+<div class="thumbnail">
+<p><a href="./posts/finitist-krein-lean4-verification/index.html" class="no-external"></a></p><a href="./posts/finitist-krein-lean4-verification/index.html" class="no-external">
+<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
+</a><p><a href="./posts/finitist-krein-lean4-verification/index.html" class="no-external"></a></p>
+</div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/finitist-krein-lean4-verification/index.html" class="no-external">Putting the Pieces Together: What Lean 4 Proved (and Solved) in the Finitist Krein-Space Model</a>
+</h3>
+<div class="listing-subtitle">
+<a href="./posts/finitist-krein-lean4-verification/index.html" class="no-external">A high-level look at how our UHG ghost-parity model connects to rational lattice gauge theory—plus the mystery it solved and the fixes it caught</a>
+</div>
+<div class="listing-description">
+<a href="./posts/finitist-krein-lean4-verification/index.html" class="no-external">An accessible follow-up to the finitist UHG Krein-space model: the core algebra is now machine-verified in Lean 4, the 11% Cap-composition mystery is solved, lattice gauge theory adds new structure, and a quick audit caught a small erratum and pointed to clean next steps.</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/finitist-krein-lean4-verification/index.html" class="no-external">
+<div class="listing-date">
+Dec 20, 2026
+</div>
+<div class="listing-author">
+John D. Coady
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="1" data-categories="cHVyZS1tYXRoJTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkN1bml2ZXJzYWwtaHlwZXJib2xpYy1nZW9tZXRyeSUyQ3Byb2plY3RpdmUtZ2VvbWV0cnklMkNmaW5pdGUtZmllbGRzJTJDS3JlaW4lMjBTcGFjZSUyQ2dhdWdlLXRoZW9yeSUyQ3F1YW50dW0tZ3Jhdml0eSUyQ2Rpc2NyZXRlLW1hdGhlbWF0aWNzJTJDYWxnZWJyYQ==" data-listing-date-sort="1797638400000" data-listing-file-modified-sort="1797742040698" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2529">
 <div class="thumbnail">
 <p><a href="./posts/finitist-krein-ghost-parity/index.html" class="no-external"></a></p><a href="./posts/finitist-krein-ghost-parity/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -251,7 +280,7 @@ John D. Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="cHVyZS1tYXRoJTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNnZW9tZXRyeSUyQ3VuaXZlcnNhbC1oeXBlcmJvbGljLWdlb21ldHJ5JTJDZ2F1Z2UtdGhlb3J5JTJDbGF0dGljZS1nYXVnZS10aGVvcnklMkNsaWUtdGhlb3J5JTJDcmF0aW9uYWwtdHJpZ29ub21ldHJ5JTJDZm9ybWFsLXZlcmlmaWNhdGlvbg==" data-listing-date-sort="1797552000000" data-listing-file-modified-sort="1797630870870" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1374">
+<div class="quarto-post image-right" data-index="2" data-categories="cHVyZS1tYXRoJTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNnZW9tZXRyeSUyQ3VuaXZlcnNhbC1oeXBlcmJvbGljLWdlb21ldHJ5JTJDZ2F1Z2UtdGhlb3J5JTJDbGF0dGljZS1nYXVnZS10aGVvcnklMkNsaWUtdGhlb3J5JTJDcmF0aW9uYWwtdHJpZ29ub21ldHJ5JTJDZm9ybWFsLXZlcmlmaWNhdGlvbg==" data-listing-date-sort="1797552000000" data-listing-file-modified-sort="1797630870870" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1374">
 <div class="thumbnail">
 <p><a href="./posts/rational-lattice-gauge-theory/index.html" class="no-external"></a></p><a href="./posts/rational-lattice-gauge-theory/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -279,7 +308,7 @@ John D. Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="cHVyZS1tYXRoJTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNnZW9tZXRyeSUyQ2h5cGVyYm9saWMtZ2VvbWV0cnklMkNsaWUtdGhlb3J5" data-listing-date-sort="1797465600000" data-listing-file-modified-sort="1797615584980" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1084">
+<div class="quarto-post image-right" data-index="3" data-categories="cHVyZS1tYXRoJTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNnZW9tZXRyeSUyQ2h5cGVyYm9saWMtZ2VvbWV0cnklMkNsaWUtdGhlb3J5" data-listing-date-sort="1797465600000" data-listing-file-modified-sort="1797615584980" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1084">
 <div class="thumbnail">
 <p><a href="./posts/sl2-anchor-to-cap-polygon/index.html" class="no-external"></a></p><a href="./posts/sl2-anchor-to-cap-polygon/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -307,7 +336,7 @@ John D. Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="cHVyZS1tYXRoJTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkN1bml2ZXJzYWwtaHlwZXJib2xpYy1nZW9tZXRyeSUyQ3Byb2plY3RpdmUtZ2VvbWV0cnklMkNxdWFkcmVhJTJDbGllLXRoZW9yeSUyQ2xlYW40" data-listing-date-sort="1797379200000" data-listing-file-modified-sort="1797615715815" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2221">
+<div class="quarto-post image-right" data-index="4" data-categories="cHVyZS1tYXRoJTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkN1bml2ZXJzYWwtaHlwZXJib2xpYy1nZW9tZXRyeSUyQ3Byb2plY3RpdmUtZ2VvbWV0cnklMkNxdWFkcmVhJTJDbGllLXRoZW9yeSUyQ2xlYW40" data-listing-date-sort="1797379200000" data-listing-file-modified-sort="1797615715815" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2221">
 <div class="thumbnail">
 <p><a href="./posts/cayley-unitriangular-quadrea/index.html" class="no-external"></a></p><a href="./posts/cayley-unitriangular-quadrea/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -335,7 +364,7 @@ John D. Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-categories="cHVyZS1tYXRoJTJDZ2VvbWV0cnklMkNtYXRoZW1hdGljYWwtcGh5c2ljcyUyQ3F1YW50dW0lMjBtZWNoYW5pY3MlMkNxdWF0ZXJuaW9ucw==" data-listing-date-sort="1794614400000" data-listing-file-modified-sort="1794720562095" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2827">
+<div class="quarto-post image-right" data-index="5" data-categories="cHVyZS1tYXRoJTJDZ2VvbWV0cnklMkNtYXRoZW1hdGljYWwtcGh5c2ljcyUyQ3F1YW50dW0lMjBtZWNoYW5pY3MlMkNxdWF0ZXJuaW9ucw==" data-listing-date-sort="1794614400000" data-listing-file-modified-sort="1794720562095" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2827">
 <div class="thumbnail">
 <p><a href="./posts/bargmann-quaternion/index.html" class="no-external"></a></p><a href="./posts/bargmann-quaternion/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -363,7 +392,7 @@ John Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="5" data-categories="cHVyZS1tYXRoJTJDZ2VvbWV0cnklMkNtYXRoZW1hdGljYWwtcGh5c2ljcyUyQ2VsZWN0cm9tYWduZXRpc20lMkNsYXR0aWNlLXFlZCUyQ2dhdWdlLXRoZW9yeSUyQ3JhdGlvbmFsLXRyaWdvbm9tZXRyeQ==" data-listing-date-sort="1792800000000" data-listing-file-modified-sort="1792865222678" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2393">
+<div class="quarto-post image-right" data-index="6" data-categories="cHVyZS1tYXRoJTJDZ2VvbWV0cnklMkNtYXRoZW1hdGljYWwtcGh5c2ljcyUyQ2VsZWN0cm9tYWduZXRpc20lMkNsYXR0aWNlLXFlZCUyQ2dhdWdlLXRoZW9yeSUyQ3JhdGlvbmFsLXRyaWdvbm9tZXRyeQ==" data-listing-date-sort="1792800000000" data-listing-file-modified-sort="1792865222678" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2393">
 <div class="thumbnail">
 <p><a href="./posts/rotor-lattice-qed/index.html" class="no-external"></a></p><a href="./posts/rotor-lattice-qed/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -391,7 +420,7 @@ John D. Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="6" data-categories="bWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNlbGVjdHJvbWFnbmV0aXNtJTJDZ2F1Z2UtdGhlb3J5JTJDbnVtZXJpY2FsLW1ldGhvZHMlMkNsYXR0aWNlLWdhdWdlLXRoZW9yeSUyQ3JhdGlvbmFsLXRyaWdvbm9tZXRyeQ==" data-listing-date-sort="1792627200000" data-listing-file-modified-sort="1792612105731" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="51" data-listing-word-count-sort="10145">
+<div class="quarto-post image-right" data-index="7" data-categories="bWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNlbGVjdHJvbWFnbmV0aXNtJTJDZ2F1Z2UtdGhlb3J5JTJDbnVtZXJpY2FsLW1ldGhvZHMlMkNsYXR0aWNlLWdhdWdlLXRoZW9yeSUyQ3JhdGlvbmFsLXRyaWdvbm9tZXRyeQ==" data-listing-date-sort="1792627200000" data-listing-file-modified-sort="1792612105731" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="51" data-listing-word-count-sort="10145">
 <div class="thumbnail">
 <p><a href="./posts/rotor-math-electromagnetic-part9/index.html" class="no-external"></a></p><a href="./posts/rotor-math-electromagnetic-part9/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -419,7 +448,7 @@ John D. Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="7" data-categories="bWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNlbGVjdHJvbWFnbmV0aXNtJTJDZ2F1Z2UtdGhlb3J5JTJDbnVtZXJpY2FsLW1ldGhvZHMlMkNsYXR0aWNlLWdhdWdlLXRoZW9yeQ==" data-listing-date-sort="1792540800000" data-listing-file-modified-sort="1792586539706" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2868">
+<div class="quarto-post image-right" data-index="8" data-categories="bWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNlbGVjdHJvbWFnbmV0aXNtJTJDZ2F1Z2UtdGhlb3J5JTJDbnVtZXJpY2FsLW1ldGhvZHMlMkNsYXR0aWNlLWdhdWdlLXRoZW9yeQ==" data-listing-date-sort="1792540800000" data-listing-file-modified-sort="1792586539706" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2868">
 <div class="thumbnail">
 <p><a href="./posts/rotor-math-electromagnetic-part8/index.html" class="no-external"></a></p><a href="./posts/rotor-math-electromagnetic-part8/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -447,7 +476,7 @@ John D. Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="8" data-categories="cHVyZS1tYXRoJTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNlbGVjdHJvbWFnbmV0aXNtJTJDZ2F1Z2UtdGhlb3J5JTJDbGF0dGljZS1nYXVnZS10aGVvcnklMkNyYXRpb25hbC10cmlnb25vbWV0cnk=" data-listing-date-sort="1792454400000" data-listing-file-modified-sort="1792550562662" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="33" data-listing-word-count-sort="6417">
+<div class="quarto-post image-right" data-index="9" data-categories="cHVyZS1tYXRoJTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNlbGVjdHJvbWFnbmV0aXNtJTJDZ2F1Z2UtdGhlb3J5JTJDbGF0dGljZS1nYXVnZS10aGVvcnklMkNyYXRpb25hbC10cmlnb25vbWV0cnk=" data-listing-date-sort="1792454400000" data-listing-file-modified-sort="1792550562662" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="33" data-listing-word-count-sort="6417">
 <div class="thumbnail">
 <p><a href="./posts/rotor-math-electromagnetic-part7/index.html" class="no-external"></a></p><a href="./posts/rotor-math-electromagnetic-part7/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -475,7 +504,7 @@ John D. Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="9" data-categories="cHVyZS1tYXRoJTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNlbGVjdHJvbWFnbmV0aXNtJTJDZ2F1Z2UtdGhlb3J5JTJDbG9yZW50ei1ncm91cCUyQ3JhdGlvbmFsLXRyaWdvbm9tZXRyeQ==" data-listing-date-sort="1792195200000" data-listing-file-modified-sort="1792258349801" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2153">
+<div class="quarto-post image-right" data-index="10" data-categories="cHVyZS1tYXRoJTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNlbGVjdHJvbWFnbmV0aXNtJTJDZ2F1Z2UtdGhlb3J5JTJDbG9yZW50ei1ncm91cCUyQ3JhdGlvbmFsLXRyaWdvbm9tZXRyeQ==" data-listing-date-sort="1792195200000" data-listing-file-modified-sort="1792258349801" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2153">
 <div class="thumbnail">
 <p><a href="./posts/rotor-math-electromagnetic-part6/index.html" class="no-external"></a></p><a href="./posts/rotor-math-electromagnetic-part6/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -503,7 +532,7 @@ John D. Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="10" data-categories="cHVyZS1tYXRoJTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNlbGVjdHJvbWFnbmV0aXNtJTJDZ2F1Z2UtdGhlb3J5JTJDbG9yZW50ei1ncm91cCUyQ3JhdGlvbmFsLXRyaWdvbm9tZXRyeQ==" data-listing-date-sort="1792108800000" data-listing-file-modified-sort="1792255900203" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="51" data-listing-word-count-sort="10043">
+<div class="quarto-post image-right" data-index="11" data-categories="cHVyZS1tYXRoJTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNlbGVjdHJvbWFnbmV0aXNtJTJDZ2F1Z2UtdGhlb3J5JTJDbG9yZW50ei1ncm91cCUyQ3JhdGlvbmFsLXRyaWdvbm9tZXRyeQ==" data-listing-date-sort="1792108800000" data-listing-file-modified-sort="1792255900203" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="51" data-listing-word-count-sort="10043">
 <div class="thumbnail">
 <p><a href="./posts/rotor-math-electromagnetic-part5/index.html" class="no-external"></a></p><a href="./posts/rotor-math-electromagnetic-part5/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -531,7 +560,7 @@ John D. Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="11" data-categories="cHVyZS1tYXRoJTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNlbGVjdHJvbWFnbmV0aXNtJTJDZ2F1Z2UtdGhlb3J5JTJDbG9yZW50ei1ncm91cCUyQ3JhdGlvbmFsLXRyaWdvbm9tZXRyeQ==" data-listing-date-sort="1792108800000" data-listing-file-modified-sort="1792150983727" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="31" data-listing-word-count-sort="6019">
+<div class="quarto-post image-right" data-index="12" data-categories="cHVyZS1tYXRoJTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNlbGVjdHJvbWFnbmV0aXNtJTJDZ2F1Z2UtdGhlb3J5JTJDbG9yZW50ei1ncm91cCUyQ3JhdGlvbmFsLXRyaWdvbm9tZXRyeQ==" data-listing-date-sort="1792108800000" data-listing-file-modified-sort="1792150983727" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="31" data-listing-word-count-sort="6019">
 <div class="thumbnail">
 <p><a href="./posts/rotor-math-electromagnetic-part4/index.html" class="no-external"></a></p><a href="./posts/rotor-math-electromagnetic-part4/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -559,7 +588,7 @@ John D. Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="12" data-categories="cHVyZS1tYXRoJTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNlbGVjdHJvbWFnbmV0aXNtJTJDZ2F1Z2UtdGhlb3J5JTJDbGF0dGljZS1nYXVnZS10aGVvcnklMkNyYXRpb25hbC10cmlnb25vbWV0cnk=" data-listing-date-sort="1792022400000" data-listing-file-modified-sort="1792099867960" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="54" data-listing-word-count-sort="10605">
+<div class="quarto-post image-right" data-index="13" data-categories="cHVyZS1tYXRoJTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNlbGVjdHJvbWFnbmV0aXNtJTJDZ2F1Z2UtdGhlb3J5JTJDbGF0dGljZS1nYXVnZS10aGVvcnklMkNyYXRpb25hbC10cmlnb25vbWV0cnk=" data-listing-date-sort="1792022400000" data-listing-file-modified-sort="1792099867960" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="54" data-listing-word-count-sort="10605">
 <div class="thumbnail">
 <p><a href="./posts/rotor-math-electromagnetic-part3/index.html" class="no-external"></a></p><a href="./posts/rotor-math-electromagnetic-part3/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -587,7 +616,7 @@ John D. Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="13" data-categories="cHVyZS1tYXRoJTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNlbGVjdHJvbWFnbmV0aXNtJTJDZ2F1Z2UtdGhlb3J5JTJDbG9yZW50ei1ncm91cCUyQ3JhdGlvbmFsLXRyaWdvbm9tZXRyeQ==" data-listing-date-sort="1791936000000" data-listing-file-modified-sort="1792064790876" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="43" data-listing-word-count-sort="8561">
+<div class="quarto-post image-right" data-index="14" data-categories="cHVyZS1tYXRoJTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNlbGVjdHJvbWFnbmV0aXNtJTJDZ2F1Z2UtdGhlb3J5JTJDbG9yZW50ei1ncm91cCUyQ3JhdGlvbmFsLXRyaWdvbm9tZXRyeQ==" data-listing-date-sort="1791936000000" data-listing-file-modified-sort="1792064790876" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="43" data-listing-word-count-sort="8561">
 <div class="thumbnail">
 <p><a href="./posts/rotor-math-electromagnetic-part2/index.html" class="no-external"></a></p><a href="./posts/rotor-math-electromagnetic-part2/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -615,7 +644,7 @@ John D. Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="14" data-categories="cHVyZS1tYXRoJTJDZ2VvbWV0cnklMkNoeXBlcmJvbGljLWdlb21ldHJ5JTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNlbGVjdHJvbWFnbmV0aXNtJTJDbG9yZW50ei1ncm91cCUyQ3JhdGlvbmFsLXRyaWdvbm9tZXRyeQ==" data-listing-date-sort="1791763200000" data-listing-file-modified-sort="1791998704224" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="48" data-listing-word-count-sort="9472">
+<div class="quarto-post image-right" data-index="15" data-categories="cHVyZS1tYXRoJTJDZ2VvbWV0cnklMkNoeXBlcmJvbGljLWdlb21ldHJ5JTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNlbGVjdHJvbWFnbmV0aXNtJTJDbG9yZW50ei1ncm91cCUyQ3JhdGlvbmFsLXRyaWdvbm9tZXRyeQ==" data-listing-date-sort="1791763200000" data-listing-file-modified-sort="1791998704224" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="48" data-listing-word-count-sort="9472">
 <div class="thumbnail">
 <p><a href="./posts/rotor-math-electromagnetic-curvature/index.html" class="no-external"></a></p><a href="./posts/rotor-math-electromagnetic-curvature/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -643,7 +672,7 @@ John D. Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="15" data-categories="cHVyZS1tYXRoJTJDZ2VvbWV0cnklMkNoeXBlcmJvbGljLWdlb21ldHJ5JTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNhbGdlYnJh" data-listing-date-sort="1791331200000" data-listing-file-modified-sort="1791575928420" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1747">
+<div class="quarto-post image-right" data-index="16" data-categories="cHVyZS1tYXRoJTJDZ2VvbWV0cnklMkNoeXBlcmJvbGljLWdlb21ldHJ5JTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNhbGdlYnJh" data-listing-date-sort="1791331200000" data-listing-file-modified-sort="1791575928420" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1747">
 <div class="thumbnail">
 <p><a href="./posts/rational-lorentz-rotations/index.html" class="no-external"></a></p><a href="./posts/rational-lorentz-rotations/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -671,7 +700,7 @@ John D. Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="16" data-categories="cHVyZS1tYXRoJTJDZ2VvbWV0cnklMkNoeXBlcmJvbGljLWdlb21ldHJ5JTJDbWF0aGVtYXRpY2FsLXBoeXNpY3M=" data-listing-date-sort="1791244800000" data-listing-file-modified-sort="1791294581663" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2834">
+<div class="quarto-post image-right" data-index="17" data-categories="cHVyZS1tYXRoJTJDZ2VvbWV0cnklMkNoeXBlcmJvbGljLWdlb21ldHJ5JTJDbWF0aGVtYXRpY2FsLXBoeXNpY3M=" data-listing-date-sort="1791244800000" data-listing-file-modified-sort="1791294581663" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2834">
 <div class="thumbnail">
 <p><a href="./posts/From-Conic-Sections-to-Spacetime/index.html" class="no-external"></a></p><a href="./posts/From-Conic-Sections-to-Spacetime/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -699,7 +728,7 @@ John D. Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="17" data-categories="cHVyZS1tYXRoJTJDZ2VvbWV0cnklMkNoeXBlcmJvbGljLWdlb21ldHJ5JTJDbWF0aGVtYXRpY2FsLXBoeXNpY3M=" data-listing-date-sort="1791072000000" data-listing-file-modified-sort="1791138223263" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2138">
+<div class="quarto-post image-right" data-index="18" data-categories="cHVyZS1tYXRoJTJDZ2VvbWV0cnklMkNoeXBlcmJvbGljLWdlb21ldHJ5JTJDbWF0aGVtYXRpY2FsLXBoeXNpY3M=" data-listing-date-sort="1791072000000" data-listing-file-modified-sort="1791138223263" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2138">
 <div class="thumbnail">
 <p><a href="./posts/Spacetime-in-2×2-Matrices/index.html" class="no-external"></a></p><a href="./posts/Spacetime-in-2×2-Matrices/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -727,7 +756,7 @@ John D. Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="18" data-categories="cHVyZS1tYXRoJTJDZ2VvbWV0cnklMkNoeXBlcmJvbGljLWdlb21ldHJ5JTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNxdWFudHVtLWdyYXZpdHk=" data-listing-date-sort="1789603200000" data-listing-file-modified-sort="1789685989331" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2822">
+<div class="quarto-post image-right" data-index="19" data-categories="cHVyZS1tYXRoJTJDZ2VvbWV0cnklMkNoeXBlcmJvbGljLWdlb21ldHJ5JTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNxdWFudHVtLWdyYXZpdHk=" data-listing-date-sort="1789603200000" data-listing-file-modified-sort="1789685989331" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2822">
 <div class="thumbnail">
 <p><a href="./posts/finitist-quantum-gravity/index.html" class="no-external"></a></p><a href="./posts/finitist-quantum-gravity/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -755,7 +784,7 @@ John D. Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="19" data-categories="cHVyZS1tYXRoJTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNnZW9tZXRyeSUyQ2h5cGVyYm9saWMtZ2VvbWV0cnklMkNsaWUtdGhlb3J5" data-listing-date-sort="1788652800000" data-listing-file-modified-sort="1797615601905" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1361">
+<div class="quarto-post image-right" data-index="20" data-categories="cHVyZS1tYXRoJTJDbWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNnZW9tZXRyeSUyQ2h5cGVyYm9saWMtZ2VvbWV0cnklMkNsaWUtdGhlb3J5" data-listing-date-sort="1788652800000" data-listing-file-modified-sort="1797615601905" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1361">
 <div class="thumbnail">
 <p><a href="./posts/sl2-dictionary-null-quadrangles/index.html" class="no-external"></a></p><a href="./posts/sl2-dictionary-null-quadrangles/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -783,7 +812,7 @@ John D. Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="20" data-categories="cHVyZS1tYXRoJTJDZ2VvbWV0cnklMkNoeXBlcmJvbGljLWdlb21ldHJ5JTJDbWF0aGVtYXRpY2FsLXBoeXNpY3M=" data-listing-date-sort="1788652800000" data-listing-file-modified-sort="1789935331915" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1869">
+<div class="quarto-post image-right" data-index="21" data-categories="cHVyZS1tYXRoJTJDZ2VvbWV0cnklMkNoeXBlcmJvbGljLWdlb21ldHJ5JTJDbWF0aGVtYXRpY2FsLXBoeXNpY3M=" data-listing-date-sort="1788652800000" data-listing-file-modified-sort="1789935331915" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1869">
 <div class="thumbnail">
 <p><a href="./posts/trace-free-triples-to-A2-root-system/index.html" class="no-external"></a></p><a href="./posts/trace-free-triples-to-A2-root-system/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -811,7 +840,7 @@ John D. Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="21" data-categories="cHVyZS1tYXRoJTJDZ2VvbWV0cnklMkNoeXBlcmJvbGljLWdlb21ldHJ5JTJDbWF0aGVtYXRpY2FsLXBoeXNpY3M=" data-listing-date-sort="1788566400000" data-listing-file-modified-sort="1790004765724" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1648">
+<div class="quarto-post image-right" data-index="22" data-categories="cHVyZS1tYXRoJTJDZ2VvbWV0cnklMkNoeXBlcmJvbGljLWdlb21ldHJ5JTJDbWF0aGVtYXRpY2FsLXBoeXNpY3M=" data-listing-date-sort="1788566400000" data-listing-file-modified-sort="1790004765724" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1648">
 <div class="thumbnail">
 <p><a href="./posts/from-cross-ratio-orbits-to-su3-invariants/index.html" class="no-external"></a></p><a href="./posts/from-cross-ratio-orbits-to-su3-invariants/index.html" class="no-external">
 <p class="card-img-top"><img src="posts/from-cross-ratio-orbits-to-su3-invariants/diagonal-triangle-PRT.svg"  class="thumbnail-image card-img"/></p>
@@ -839,7 +868,7 @@ John D. Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="22" data-categories="bWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNRdWFudHVtJTIwRmllbGQlMjBUaGVvcnklMkNOb24tU3RhbmRhcmQlMjBBbmFseXNpcyUyQ0dhbG9pcyUyMEZpZWxkcyUyQ0tyZWluJTIwU3BhY2U=" data-listing-date-sort="1787961600000" data-listing-file-modified-sort="1788038706253" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2549">
+<div class="quarto-post image-right" data-index="23" data-categories="bWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNRdWFudHVtJTIwRmllbGQlMjBUaGVvcnklMkNOb24tU3RhbmRhcmQlMjBBbmFseXNpcyUyQ0dhbG9pcyUyMEZpZWxkcyUyQ0tyZWluJTIwU3BhY2U=" data-listing-date-sort="1787961600000" data-listing-file-modified-sort="1788038706253" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2549">
 <div class="thumbnail">
 <p><a href="./posts/from-galois-to-ghost-parity/index.html" class="no-external"></a></p><a href="./posts/from-galois-to-ghost-parity/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -867,7 +896,7 @@ John D. Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="23" data-categories="bWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNmaW5pdGUtZmllbGRzJTJDcXVhbnR1bS1ncmF2aXR5JTJDYWxnZWJyYSUyQ2Rpc2NyZXRlLW1hdGhlbWF0aWNz" data-listing-date-sort="1787616000000" data-listing-file-modified-sort="1787767280117" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3592">
+<div class="quarto-post image-right" data-index="24" data-categories="bWF0aGVtYXRpY2FsLXBoeXNpY3MlMkNmaW5pdGUtZmllbGRzJTJDcXVhbnR1bS1ncmF2aXR5JTJDYWxnZWJyYSUyQ2Rpc2NyZXRlLW1hdGhlbWF0aWNz" data-listing-date-sort="1787616000000" data-listing-file-modified-sort="1787767280117" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3592">
 <div class="thumbnail">
 <p><a href="./posts/no-infinities-allowed/index.html" class="no-external"></a></p><a href="./posts/no-infinities-allowed/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -895,7 +924,7 @@ John D. Coady
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="24" data-categories="cGFydGljbGUtcGh5c2ljcyUyQ3JhdGlvbmFsLXRyaWdvbm9tZXRyeSUyQ3VuaXZlcnNhbC1oeXBlcmJvbGljLWdlb21ldHJ5JTJDa29pZGUtZm9ybXVsYQ==" data-listing-date-sort="1761091200000" data-listing-file-modified-sort="1788039887751" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1939">
+<div class="quarto-post image-right" data-index="25" data-categories="cGFydGljbGUtcGh5c2ljcyUyQ3JhdGlvbmFsLXRyaWdvbm9tZXRyeSUyQ3VuaXZlcnNhbC1oeXBlcmJvbGljLWdlb21ldHJ5JTJDa29pZGUtZm9ybXVsYQ==" data-listing-date-sort="1761091200000" data-listing-file-modified-sort="1788039887751" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1939">
 <div class="thumbnail">
 <p><a href="./posts/koide-relativistic-archimedes/index.html" class="no-external"></a></p><a href="./posts/koide-relativistic-archimedes/index.html" class="no-external">
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
@@ -927,6 +956,9 @@ John D. Coady
 <div class="listing-no-matching d-none">
 No matching items
 </div>
+<nav id="listing-pagination" class="listing-pagination" aria-label="Page Navigation">
+  <ul class="pagination"></ul>
+</nav>
 </div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
 window.document.addEventListener("DOMContentLoaded", function (event) {
