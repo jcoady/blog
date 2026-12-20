@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.40">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="John D. Coady">
+<meta name="dcterms.date" content="2026-12-19">
+<meta name="description" content="An overview of a finitist, limit-free indefinite Hermitian (Krein-space) quantum framework built from Cyclic Oriented Polygonal Splines on P²(F_p) using Universal Hyperbolic Geometry and Wildberger’s rational Cap map, including exact N = 3, p = 7 benchmarks and open computational puzzles.">
+
+<title>Ghost Parity Without the Continuum: A Finitist Krein-Space Model in Universal Hyperbolic Geometry – John Coady’s Blog</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-fe7872a82928c9cb84149cb81cc2feaf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">John Coady’s Blog</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">All Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../math.html"> 
+<span class="menu-text">Pure Mathematics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../physics.html"> 
+<span class="menu-text">Math Physics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://orcid.org/0009-0008-6020-5733"> 
+<span class="menu-text"><img src="https://upload.wikimedia.org/wikipedia/commons/0/06/ORCID_iD.svg" alt="ORCID iD" style="height:20px; width:20px; vertical-align:-3px;"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://x.com/johndavidcoady"> <i class="bi bi-twitter-x" role="img" aria-label="X">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/jcoady"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Ghost Parity Without the Continuum: A Finitist Krein-Space Model in Universal Hyperbolic Geometry</h1>
+            <p class="subtitle lead">Building an indefinite Hermitian state space, rational Cap-map holonomies, and exact discrete path sums over F_p[δ]</p>
+                  <div>
+        <div class="description">
+          An overview of a finitist, limit-free indefinite Hermitian (Krein-space) quantum framework built from Cyclic Oriented Polygonal Splines on P²(F_p) using Universal Hyperbolic Geometry and Wildberger’s rational Cap map, including exact N = 3, p = 7 benchmarks and open computational puzzles.
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">pure-math</div>
+                <div class="quarto-category">mathematical-physics</div>
+                <div class="quarto-category">universal-hyperbolic-geometry</div>
+                <div class="quarto-category">projective-geometry</div>
+                <div class="quarto-category">finite-fields</div>
+                <div class="quarto-category">Krein Space</div>
+                <div class="quarto-category">gauge-theory</div>
+                <div class="quarto-category">quantum-gravity</div>
+                <div class="quarto-category">discrete-mathematics</div>
+                <div class="quarto-category">algebra</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>John D. Coady </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">December 19, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#structural-analogy-with-honest-caveats" id="toc-structural-analogy-with-honest-caveats" class="nav-link active" data-scroll-target="#structural-analogy-with-honest-caveats">1. Structural Analogy (With Honest Caveats)</a></li>
+  <li><a href="#the-finite-field-arena-mathbbf_pdelta-with-p-equiv-3-pmod-4" id="toc-the-finite-field-arena-mathbbf_pdelta-with-p-equiv-3-pmod-4" class="nav-link" data-scroll-target="#the-finite-field-arena-mathbbf_pdelta-with-p-equiv-3-pmod-4">2. The Finite-Field Arena: <span class="math inline">\(\mathbb{F}_p[\delta]\)</span> with <span class="math inline">\(p \equiv 3 \pmod 4\)</span></a></li>
+  <li><a href="#cops-configurations-and-the-indefinite-space-mathcalk" id="toc-cops-configurations-and-the-indefinite-space-mathcalk" class="nav-link" data-scroll-target="#cops-configurations-and-the-indefinite-space-mathcalk">3. COPS Configurations and the Indefinite Space <span class="math inline">\(\mathcal{K}\)</span></a>
+  <ul class="collapse">
+  <li><a href="#state-norm-weights-and-ghost-parity" id="toc-state-norm-weights-and-ghost-parity" class="nav-link" data-scroll-target="#state-norm-weights-and-ghost-parity">State Norm Weights and Ghost Parity</a></li>
+  </ul></li>
+  <li><a href="#rational-cap-map-holonomies" id="toc-rational-cap-map-holonomies" class="nav-link" data-scroll-target="#rational-cap-map-holonomies">4. Rational Cap-Map Holonomies</a></li>
+  <li><a href="#effective-hamiltonian-parityquadrea-sign-identity-and-propagation" id="toc-effective-hamiltonian-parityquadrea-sign-identity-and-propagation" class="nav-link" data-scroll-target="#effective-hamiltonian-parityquadrea-sign-identity-and-propagation">5. Effective Hamiltonian, Parity–Quadrea Sign Identity, and Propagation</a>
+  <ul class="collapse">
+  <li><a href="#exact-finite-path-expansion" id="toc-exact-finite-path-expansion" class="nav-link" data-scroll-target="#exact-finite-path-expansion">Exact Finite Path Expansion</a></li>
+  </ul></li>
+  <li><a href="#candidate-quantization-map-and-conjecture-1" id="toc-candidate-quantization-map-and-conjecture-1" class="nav-link" data-scroll-target="#candidate-quantization-map-and-conjecture-1">6. Candidate Quantization Map and Conjecture 1</a></li>
+  <li><a href="#inside-the-n-3-p-7-laboratory" id="toc-inside-the-n-3-p-7-laboratory" class="nav-link" data-scroll-target="#inside-the-n-3-p-7-laboratory">7. Inside the <span class="math inline">\(N = 3, p = 7\)</span> Laboratory</a></li>
+  <li><a href="#an-honest-negative-test-in-version-4-6.4" id="toc-an-honest-negative-test-in-version-4-6.4" class="nav-link" data-scroll-target="#an-honest-negative-test-in-version-4-6.4">8. An Honest Negative Test in Version 4 (§6.4)</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Paper:</strong> John D. Coady, <em>A Candidate Finitist Indefinite Hermitian Model with Ghost-Parity Symmetry</em> (Version 4, September 29, 2026), Zenodo: <a href="https://doi.org/10.5281/zenodo.21464405">https://doi.org/10.5281/zenodo.21464405</a>.<br>
+<em>A follow-on post covering the sequel paper (anchor-to-cap composition, piecewise edge transport, errata, and Lean 4 core verification at <a href="https://doi.org/10.5281/zenodo.25437058">10.5281/zenodo.25437058</a>) will appear next.</em></p>
+</div>
+</div>
+</div>
+<p>In modern theoretical physics, gravity (metrical geometry) and gauge forces (connections and holonomies) usually live on smooth manifolds inside infinite-dimensional Hilbert spaces—dragging in limits, square roots, transcendental exponentials, and regularization schemes. In June 2026, Neil Turok and Sam Bateman proposed a covariant quantization of higher-derivative quadratic gravity on an indefinite <strong>Krein space</strong>, preserving unitarity and positive transition probabilities through a discrete <span class="math inline">\(\mathbb{Z}_2\)</span> <strong>ghost-parity symmetry</strong> <span class="math inline">\(\mathcal{G} = \pm 1\)</span> (<a href="https://arxiv.org/abs/2607.00096">arXiv:2607.00096</a>).</p>
+<p>The paper summarized in this post asks a purely algebraic question: <em>can we build a finitist, limit-free analogue of an indefinite Hermitian (Krein-space) quantum system entirely from projective geometry over a finite field <span class="math inline">\(\mathbb{F}_p\)</span>?</em></p>
+<p>The answer uses two ingredients developed by N. J. Wildberger: <strong>Universal Hyperbolic Geometry (UHG)</strong> and the <strong>rational Cap map</strong> on <span class="math inline">\(2\times 2\)</span> dihedron matrices. Rather than treating the model as a finished physical theory, the paper constructs a concrete, checkable algebraic laboratory—complete with exact finite-field spectroscopy, a discrete path-sum identity, and honest reports of where naive analogies succeed and where they break down.</p>
+<hr>
+<section id="structural-analogy-with-honest-caveats" class="level2">
+<h2 class="anchored" data-anchor-id="structural-analogy-with-honest-caveats">1. Structural Analogy (With Honest Caveats)</h2>
+<p>To orient the reader immediately, the paper compares the continuum Bateman–Turok framework with the discrete UHG construction:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Physical Concept</th>
+<th style="text-align: left;">Bateman–Turok (Continuous QFT)</th>
+<th style="text-align: left;">Finitist Framework (UHG)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Spacetime Arena</td>
+<td style="text-align: left;">Minkowski spacetime <span class="math inline">\(M\)</span></td>
+<td style="text-align: left;">Projective plane <span class="math inline">\(P^2(\mathbb{F}_p)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Configurations</td>
+<td style="text-align: left;">Field operators <span class="math inline">\(\phi(x)\)</span></td>
+<td style="text-align: left;">COPS loops <span class="math inline">\(\gamma_k\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">State Space</td>
+<td style="text-align: left;">Infinite-dimensional Krein space</td>
+<td style="text-align: left;">Finite indefinite Hermitian space <span class="math inline">\(\mathcal{K}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fundamental Symmetry</td>
+<td style="text-align: left;">Ghost parity operator <span class="math inline">\(\kappa\)</span> (or <span class="math inline">\(\eta\)</span>)</td>
+<td style="text-align: left;">Metric-sign operator <span class="math inline">\(\mathcal{G}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Parity Grading</td>
+<td style="text-align: left;">Internal field symmetry <span class="math inline">\(\Omega \leftrightarrow \Upsilon\)</span></td>
+<td style="text-align: left;">Projective residue class <span class="math inline">\(\operatorname{sgn}_p(Q(v))\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Physical Dynamics</td>
+<td style="text-align: left;">Weak ghost symmetry <span class="math inline">\([H, \kappa] = 0\)</span></td>
+<td style="text-align: left;">Parity commutation <span class="math inline">\([H, \mathcal{G}] = 0\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">State Projections</td>
+<td style="text-align: left;">In/Out projectors <span class="math inline">\(P_{\mathrm{in}}, P_{\mathrm{out}}\)</span></td>
+<td style="text-align: left;">Even/odd parity projectors <span class="math inline">\(P_\pm\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Unitary Evolution</td>
+<td style="text-align: left;"><span class="math inline">\(S\)</span>-matrix (<span class="math inline">\(S^\dagger S = I\)</span>)</td>
+<td style="text-align: left;">Unitary propagator (<span class="math inline">\(U^\dagger U = I\)</span>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Path Representation</td>
+<td style="text-align: left;">Euclidean path integral <span class="math inline">\(\int \mathcal{D}\phi\, e^{-I_E}\)</span></td>
+<td style="text-align: left;">Exact finite path sum <span class="math inline">\(\sum_\Gamma \chi[\Gamma]\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">State Correspondence</td>
+<td style="text-align: left;">Algebra homomorphism <span class="math inline">\(R\)</span></td>
+<td style="text-align: left;">Candidate quantization map <span class="math inline">\(\hat{\mathcal{Q}}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>As flagged explicitly in <strong>Version 4</strong>, not every row in that table carries the same degree of rigor. The unitarity statements (<span class="math inline">\(S^\dagger S = I\)</span> vs.&nbsp;<span class="math inline">\(U^\dagger U = I\)</span>) are genuine algebraic counterparts, whereas the ghost-parity operator <span class="math inline">\(\mathcal{G}\)</span> here is <em>defined by hand</em> as a diagonal sign matrix and <span class="math inline">\([\mathcal{G}, H] = 0\)</span> holds <em>by construction</em> of the parity-preserving mutation graph—rather than being proved from a nontrivial interacting embedding as in Bateman–Turok.</p>
+<hr>
+</section>
+<section id="the-finite-field-arena-mathbbf_pdelta-with-p-equiv-3-pmod-4" class="level2">
+<h2 class="anchored" data-anchor-id="the-finite-field-arena-mathbbf_pdelta-with-p-equiv-3-pmod-4">2. The Finite-Field Arena: <span class="math inline">\(\mathbb{F}_p[\delta]\)</span> with <span class="math inline">\(p \equiv 3 \pmod 4\)</span></h2>
+<p>To keep everything exact without limits or real numbers, we work over a prime field <span class="math inline">\(\mathbb{F}_p\)</span> with <span class="math inline">\(p &gt; 5\)</span> and</p>
+<p><span class="math display">\[
+p \equiv 3 \pmod 4.
+\]</span></p>
+<p>Under this congruence, <span class="math inline">\(-1\)</span> is a quadratic non-residue in <span class="math inline">\(\mathbb{F}_p\)</span>. Adjoining <span class="math inline">\(\delta\)</span> with <span class="math inline">\(\delta^2 = -1\)</span> therefore yields a genuine degree-<span class="math inline">\(2\)</span> Galois field extension <span class="math inline">\(\mathbb{F}_p[\delta] \cong \mathbb{F}_{p^2}\)</span> whose conjugation <span class="math inline">\(\sigma(a + b\delta) = a - b\delta\)</span> agrees identically with the <strong>Frobenius automorphism</strong> <span class="math inline">\(\sigma(x) = x^p\)</span> (since <span class="math inline">\((p-1)/2\)</span> is odd, <span class="math inline">\(\delta^p = \delta(-1)^{(p-1)/2} = -\delta\)</span>).</p>
+<p>Every algebraic transition amplitude <span class="math inline">\(a \in \mathbb{F}_{p^2}\)</span> automatically carries a base-field norm weight</p>
+<p><span class="math display">\[
+N_{\mathbb{F}_{p^2}/\mathbb{F}_p}(a) \equiv a^\sigma a = a^{p+1} \in \mathbb{F}_p,
+\]</span></p>
+<p>and Galois-Hermitian unitarity (<span class="math inline">\(U^\dagger U = I\)</span>) conserves the sum of these weights over all final states:</p>
+<p><span class="math display">\[
+\sum_k N_{\mathbb{F}_{p^2}/\mathbb{F}_p}\bigl(K(\gamma_k, \gamma_i)\bigr) = 1 \in \mathbb{F}_p.
+\]</span></p>
+<p><em>(If desired, one can also map the cyclic group <span class="math inline">\(\mathbb{F}_{p^2}^\times\)</span> of order <span class="math inline">\(p^2 - 1\)</span> to complex roots of unity via a multiplicative character <span class="math inline">\(\chi(\omega^k) = e^{2\pi i k / (p^2 - 1)}\)</span>, without needing a ring-level embedding of <span class="math inline">\(\mathbb{F}_{p^2}\)</span> into <span class="math inline">\(\mathbb{C}\)</span>.)</em></p>
+<p>Crucially, <span class="math inline">\(p \equiv 3 \pmod 4\)</span> governs the <em>extension field</em>, <strong>not</strong> the edge quadrance condition: <span class="math inline">\(1 = 1^2\)</span> is a square in every field, so excluding perpendicular edges <span class="math inline">\(Q(L_{i,i+1}) = 1\)</span> is always an independent geometric filter.</p>
+<hr>
+</section>
+<section id="cops-configurations-and-the-indefinite-space-mathcalk" class="level2">
+<h2 class="anchored" data-anchor-id="cops-configurations-and-the-indefinite-space-mathcalk">3. COPS Configurations and the Indefinite Space <span class="math inline">\(\mathcal{K}\)</span></h2>
+<p>In UHG on <span class="math inline">\(P^2(\mathbb{F}_p)\)</span>, let <span class="math inline">\(C\)</span> be the absolute conic <span class="math inline">\(x^2 + y^2 - z^2 = 0\)</span>, and let <span class="math inline">\(Q(v) = x^2 + y^2 - z^2\)</span>.</p>
+<ol type="1">
+<li><strong>Generalized COPS vertices</strong> are any non-null projective points <span class="math inline">\(H_i \in P^2(\mathbb{F}_p)\setminus C\)</span> (orthic/exterior poles dual to secant lines, or internal/interior poles dual to external lines).</li>
+<li><strong>An orthic conic <span class="math inline">\(K\)</span></strong> is an auxiliary non-degenerate conic whose <span class="math inline">\(p + 1\)</span> points are all non-null with respect to <span class="math inline">\(C\)</span>.</li>
+<li><strong>A COPS (Cyclic Oriented Polygonal Spline)</strong> of length <span class="math inline">\(N\)</span> is a closed sequence <span class="math inline">\(\gamma = \langle H_1, \dots, H_N \rangle\)</span> of <span class="math inline">\(N\)</span> distinct points on <span class="math inline">\(K\)</span>, quotiented by the dihedral group <span class="math inline">\(D_N\)</span> to eliminate starting-point and loop-orientation degeneracies.</li>
+</ol>
+<p>Three nested edge-filtering regimes produce distinct state-space dimensions:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variant</th>
+<th style="text-align: center;">Tangents (<span class="math inline">\(Q(L) = 0\)</span>)</th>
+<th style="text-align: center;">Perpendiculars (<span class="math inline">\(Q(L) = 1\)</span>)</th>
+<th style="text-align: center;"><span class="math inline">\(p = 7, N = 3\)</span> Dimension (<span class="math inline">\(D\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Raw</strong> (<span class="math inline">\(\mathcal{C}_N^{\mathrm{raw}}/D_N\)</span>)</td>
+<td style="text-align: center;">Included</td>
+<td style="text-align: center;">Included</td>
+<td style="text-align: center;"><span class="math inline">\(56\)</span> (<span class="math inline">\(28_+ / 28_-\)</span>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Relaxed</strong> (<span class="math inline">\(\mathcal{C}_N^{\mathrm{relaxed}}/D_N\)</span>)</td>
+<td style="text-align: center;">Included</td>
+<td style="text-align: center;">Excluded</td>
+<td style="text-align: center;"><span class="math inline">\(40\)</span> (<span class="math inline">\(20_+ / 20_-\)</span>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Strict</strong> (<span class="math inline">\(\mathcal{C}_N^{\mathrm{strict}}/D_N\)</span>)</td>
+<td style="text-align: center;">Excluded</td>
+<td style="text-align: center;">Excluded</td>
+<td style="text-align: center;"><span class="math inline">\(29\)</span> (<span class="math inline">\(16_+ / 13_-\)</span>)</td>
+</tr>
+</tbody>
+</table>
+<p>Two unoriented COPS classes are connected in the <strong>mutation graph</strong> <span class="math inline">\(\mathcal{G}_{\mathrm{mut}}\)</span> whenever they differ by a single-vertex replacement <span class="math inline">\(H_r \to H_r'\)</span> on <span class="math inline">\(K\)</span> that preserves vertex parity (<span class="math inline">\(\operatorname{sgn}_p(Q(H_r')) = \operatorname{sgn}_p(Q(H_r))\)</span>), avoids vertex coincidence, and keeps both adjacent edge lines non-singular (<span class="math inline">\(Q(L) \neq 1\)</span>).</p>
+<section id="state-norm-weights-and-ghost-parity" class="level3">
+<h3 class="anchored" data-anchor-id="state-norm-weights-and-ghost-parity">State Norm Weights and Ghost Parity</h3>
+<p>On <span class="math inline">\(\mathcal{V} = \operatorname{Span}\{|\gamma_k\rangle\} \cong (\mathbb{F}_p[\delta])^D\)</span>, we define the Frobenius-Hermitian sesquilinear form</p>
+<p><span class="math display">\[
+\langle \gamma_j | \gamma_k \rangle = \delta_{jk}\, N_{\gamma_k}, \qquad N_{\gamma_k} \equiv \prod_{i=1}^N Q(H_i) \in \mathbb{F}_p^\times.
+\]</span></p>
+<p>Because <span class="math inline">\(N_{\gamma_k}\)</span> is a multiplicative degree-<span class="math inline">\(2N\)</span> invariant, rescaling any vertex <span class="math inline">\(H_i \mapsto c_i H_i\)</span> multiplies <span class="math inline">\(N_{\gamma_k}\)</span> by <span class="math inline">\((\prod c_i)^2\)</span>, leaving both its square class <span class="math inline">\([N_{\gamma_k}]\)</span> and Legendre symbol <span class="math inline">\(\operatorname{sgn}_p(N_{\gamma_k})\)</span> strictly projectively invariant. (Over a finite field, <span class="math inline">\(N_{\gamma_k} \neq 0\)</span> expresses <em>non-degeneracy</em>, not positivity.)</p>
+<p>Using the Legendre symbol <span class="math inline">\(\operatorname{sgn}_p(a) = \left(\frac{a}{p}\right) \in \{\pm 1, 0\}\)</span>, the <strong>ghost-parity operator</strong> acts diagonally by</p>
+<p><span class="math display">\[
+\mathcal{G}|\gamma_k\rangle = \varepsilon_k |\gamma_k\rangle, \qquad \varepsilon_k \equiv \prod_{i=1}^N \operatorname{sgn}_p(Q(H_i)) \in \{\pm 1\},
+\]</span></p>
+<p>defining the indefinite sesquilinear form <span class="math inline">\([\psi, \phi] \equiv \langle \psi | \mathcal{G} | \phi \rangle\)</span>. Because <span class="math inline">\(p &gt; 5\)</span>, <span class="math inline">\(2\)</span> is invertible and the orthogonal spectral projectors</p>
+<p><span class="math display">\[
+P_\pm \equiv \frac{1}{2}(I \pm \mathcal{G})
+\]</span></p>
+<p>yield the exact Krein-space decomposition <span class="math inline">\(\mathcal{K} \cong \mathcal{H}_+ \oplus \mathcal{H}_-\)</span> (<strong>Theorem 1</strong>). Notice that for triangles (<span class="math inline">\(N = 3\)</span>), even parity <span class="math inline">\(\varepsilon_k = +1\)</span> contains both <span class="math inline">\((+,+,+)\)</span> and <span class="math inline">\((+,-,-)\)</span> loops—it grades global loop parity rather than individual vertices.</p>
+<p>In Version 4, <strong>Remark 2</strong> also notes an independent motivation from Wildberger’s relativistic rotation theory: the quadrance-class homomorphism <span class="math inline">\(\chi : SO(1,2,F) \to F^\times/(F^\times)^2\)</span> reduces over <span class="math inline">\(\mathbb{F}_p\)</span> precisely to the Legendre symbol.</p>
+<hr>
+</section>
+</section>
+<section id="rational-cap-map-holonomies" class="level2">
+<h2 class="anchored" data-anchor-id="rational-cap-map-holonomies">4. Rational Cap-Map Holonomies</h2>
+<p>Each edge line <span class="math inline">\(L_{i,i+1} = (l : m : n)\)</span> maps to a trace-zero anchor matrix <span class="math inline">\(A_{i,i+1} \in \mathfrak{sl}_2(\mathbb{F}_p)\)</span> via the coordinate identification <span class="math inline">\((t, r, s) \leftrightarrow (L_z, L_x, L_y)\)</span> (so <span class="math inline">\(Q_{\mathrm{anchor}}(L) = -Q_{\mathrm{UHG}}(L)\)</span>). Instead of a transcendental matrix exponential, link parallel transports use Wildberger’s <strong>rational Cap map</strong>:</p>
+<p><span class="math display">\[
+U_{i,i+1} = \operatorname{ca}(A_{i,i+1}) \equiv (I + A_{i,i+1})(I - A_{i,i+1})^{-1} = \frac{1 + Q(L_{i,i+1})}{1 - Q(L_{i,i+1})} I + \frac{2}{1 - Q(L_{i,i+1})} A_{i,i+1} \in SL(2, \mathbb{F}_p).
+\]</span></p>
+<p>Viewed on the projective line <span class="math inline">\(\mathbb{P}^1_Q \to \mathbb{P}^1_T\)</span>, the Cap map exhibits a clean dual singularity structure (<strong>Proposition 2</strong>): - The <strong>forward</strong> map <span class="math inline">\(\operatorname{ca}\)</span> has a pole at <span class="math inline">\(Q(L_{i,i+1}) = 1\)</span> (mapping to <span class="math inline">\(T = \infty\)</span>), explaining the non-singularity filter <span class="math inline">\(Q(L) \neq 1\)</span>. - The <strong>inverse</strong> map <span class="math inline">\(\operatorname{invca}(U) = (U - wI)/(1 + w)\)</span> has a pole at half-trace <span class="math inline">\(w = -1\)</span> (mapping to <span class="math inline">\(Q = \infty\)</span>).</p>
+<p>For a closed loop <span class="math inline">\(\gamma\)</span>, the holonomy is <span class="math inline">\(\mathbf{H}(\gamma) = U_{12} U_{23} \cdots U_{N1} \in SL(2, \mathbb{F}_p)\)</span>, with half-trace <span class="math inline">\(w_\gamma = \frac{1}{2}\operatorname{tr}(\mathbf{H}(\gamma))\)</span> (computed rationally from unnormalized products without intermediate modular divisions!) and gauge-invariant <strong>loop-defect potential</strong></p>
+<p><span class="math display">\[
+\mathcal{S}(\gamma) \equiv (1 - w_\gamma)^2 \in \{0\} \cup (\mathbb{F}_p^\times)^2.
+\]</span></p>
+<p>In <strong>Remark 5</strong> (added in v4), the paper points out that Wildberger’s full <span class="math inline">\(SO(1,2,F)\)</span> theory repairs the excluded locus by passing from affine anchors <span class="math inline">\(v\)</span> to projective proportions <span class="math inline">\((x : v) \in \mathbb{P}^3(F)\)</span> minus a doubly ruled null quadric, suggesting a natural route toward relaxing the <span class="math inline">\(Q(L) \neq 1\)</span> filter in future work.</p>
+<hr>
+</section>
+<section id="effective-hamiltonian-parityquadrea-sign-identity-and-propagation" class="level2">
+<h2 class="anchored" data-anchor-id="effective-hamiltonian-parityquadrea-sign-identity-and-propagation">5. Effective Hamiltonian, Parity–Quadrea Sign Identity, and Propagation</h2>
+<p>We adopt the symmetric effective Hamiltonian</p>
+<p><span class="math display">\[
+H = -A + g\mathbf{W},
+\]</span></p>
+<p>where <span class="math inline">\(A\)</span> is the adjacency matrix of <span class="math inline">\(\mathcal{G}_{\mathrm{mut}}\)</span> and <span class="math inline">\(\mathbf{W}\)</span> is a diagonal potential in one of two regimes: 1. <strong>Gauge-Field Variant:</strong> <span class="math inline">\(\mathbf{W}_{kk} = \mathcal{S}(\gamma_k) = (1 - w_{\gamma_k})^2\)</span> (always a square in <span class="math inline">\(\mathbb{F}_p\)</span>). 2. <strong>Metrical Gravity Variant:</strong> <span class="math inline">\(\mathbf{W}_{kk} = \mathcal{A}(\gamma_k)\)</span>, the UHG projective quadrea of the triangle.</p>
+<p>For the metrical gravity variant, a remarkably clean identity ties triangle geometry directly to ghost parity:</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Theorem 2 (Parity–Quadrea Sign Identity)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For <span class="math inline">\(p \equiv 3 \pmod 4\)</span> and any non-degenerate, non-null COPS triangle <span class="math inline">\(\gamma_k\)</span>, <span class="math display">\[
+\operatorname{sgn}_p\bigl(\mathcal{A}(\gamma_k)\bigr) = -\varepsilon_k.
+\]</span> <em>Proof sketch:</em> <span class="math inline">\(\mathcal{A}(\gamma_k) = -\det(M_{\gamma_k})^2 / \bigl(Q(H_1)Q(H_2)Q(H_3)\bigr)\)</span>. Because <span class="math inline">\(\det(M_{\gamma_k}) \neq 0\)</span>, its square has Legendre symbol <span class="math inline">\(+1\)</span>; because <span class="math inline">\(p \equiv 3 \pmod 4\)</span>, <span class="math inline">\(-1\)</span> has Legendre symbol <span class="math inline">\(-1\)</span>; and the denominator carries symbol <span class="math inline">\(\varepsilon_k\)</span>.</p>
+</div>
+</div>
+<p>Physically (in the paper’s proposed interpretation), even-parity physical states (<span class="math inline">\(\varepsilon_k = +1\)</span>) carry negative quadrea character (<span class="math inline">\(-1\)</span>), while odd-parity ghost states (<span class="math inline">\(\varepsilon_k = -1\)</span>) carry positive character (<span class="math inline">\(+1\)</span>).</p>
+<p>Time evolution uses the <strong>Cayley-transformed propagator</strong></p>
+<p><span class="math display">\[
+U \equiv (I - \delta H)(I + \delta H)^{-1},
+\]</span></p>
+<p>which is well-defined for all but at most <span class="math inline">\(D\)</span> excluded couplings <span class="math inline">\(g \in \mathbb{F}_p\)</span> (<strong>Proposition 3</strong>). For the strict <span class="math inline">\(D = 29\)</span>, <span class="math inline">\(p = 7\)</span> model (<strong>Remark 7</strong>), <span class="math inline">\(\det(I + A^2) \equiv 2 \pmod 7\)</span> and <span class="math inline">\(\det(I + \delta H(g))\)</span> has no roots in <span class="math inline">\(\mathbb{F}_7\)</span>—so all <span class="math inline">\(7\)</span> couplings are admissible! Because <span class="math inline">\(H^T = H\)</span> and <span class="math inline">\([\mathcal{G}, H] = 0\)</span>, the propagator satisfies exact Galois-Hermitian unitarity and Krein isometry (<strong>Theorem 3</strong> &amp; <strong>Proposition 4</strong>):</p>
+<p><span class="math display">\[
+U^\dagger U = I, \qquad U^\dagger \mathcal{G} U = \mathcal{G} U^\dagger U = \mathcal{G},
+\]</span></p>
+<p>keeping the even and odd parity sectors strictly isolated.</p>
+<section id="exact-finite-path-expansion" class="level3">
+<h3 class="anchored" data-anchor-id="exact-finite-path-expansion">Exact Finite Path Expansion</h3>
+<p>Inserting <span class="math inline">\(t - 1\)</span> copies of the resolution of the identity <span class="math inline">\(I = \sum_k |\gamma_k\rangle\langle\gamma_k| / N_{\gamma_k}\)</span> turns matrix powers into an exact, divergence-free discrete path sum (<strong>Theorem 4</strong>):</p>
+<p><span class="math display">\[
+\langle \gamma_f | U^t | \gamma_i \rangle = N_{\gamma_i} \sum_{\Gamma : \gamma_i \to \gamma_f} \prod_{j=1}^t K_{\gamma_j \gamma_{j-1}}, \qquad K_{\gamma_j \gamma_{j-1}} \equiv \frac{1}{N_{\gamma_{j-1}}} \langle \gamma_j | U | \gamma_{j-1} \rangle.
+\]</span></p>
+<p>Moreover, the rational Cayley phase <span class="math inline">\(\mathcal{C}_\delta(s) = \frac{1 - s^2}{1 + s^2} + \delta\frac{2s}{1 + s^2}\)</span> has <strong>no poles anywhere on <span class="math inline">\(\mathbb{F}_p\)</span></strong> when <span class="math inline">\(p \equiv 3 \pmod 4\)</span>, because <span class="math inline">\(1 + s^2 = 0\)</span> has no solutions (<strong>Corollary 1</strong>).</p>
+<p><strong>Appendix A</strong> checks Theorem 4 by hand over <span class="math inline">\(\mathbb{F}_7\)</span> (<span class="math inline">\(D = 2, t = 2\)</span>, <span class="math inline">\(N_1 = 1, N_2 = 3\)</span>) with <span class="math inline">\(U = \begin{pmatrix}3 &amp; 5 \\ 3 &amp; 3\end{pmatrix}\)</span>: it satisfies <span class="math inline">\(U^T G U \equiv G = \operatorname{diag}(1,3)\)</span>, direct squaring gives <span class="math inline">\(U^2 \equiv \begin{pmatrix}3 &amp; 2 \\ 4 &amp; 3\end{pmatrix}\)</span> and amplitude <span class="math inline">\(4 \cdot 3 \equiv 5 \pmod 7\)</span>, and summing the two paths gives <span class="math inline">\(6 + 6 \equiv 5 \pmod 7\)</span>.</p>
+<hr>
+</section>
+</section>
+<section id="candidate-quantization-map-and-conjecture-1" class="level2">
+<h2 class="anchored" data-anchor-id="candidate-quantization-map-and-conjecture-1">6. Candidate Quantization Map and Conjecture 1</h2>
+<p>Extending COPS from <span class="math inline">\(K\)</span> to the full non-null plane <span class="math inline">\(\mathcal{C}_N^{\mathrm{ext}}\)</span> (retaining distinctness, parity, and <span class="math inline">\(Q(L) \neq 1\)</span>), Section 6 defines a finite-field candidate analogue of the Bateman–Turok quantization map:</p>
+<p><span class="math display">\[
+\hat{\mathcal{Q}}(v) \equiv P_{\operatorname{sgn}_p(Q(v))} \sum_{\gamma_k \ni v} |\gamma_k\rangle,
+\]</span></p>
+<p>which is equivariant under <span class="math inline">\(PGO(3, \mathbb{F}_p) \cong PGL(2, \mathbb{F}_p)\)</span> because any similitude multiplier <span class="math inline">\(\mu\)</span> in <span class="math inline">\(g^T B g = \mu B\)</span> satisfies <span class="math inline">\((\det g)^2 = \mu^3\)</span>, forcing <span class="math inline">\(\mu\)</span> to be a square (<strong>Proposition 5</strong>).</p>
+<p>This construction rests on <strong>Conjecture 1</strong>: for every non-null point <span class="math inline">\(v \in P^2(\mathbb{F}_p) \setminus C\)</span>, 1. <em>(Existence)</em> There exists a non-degenerate extended COPS <span class="math inline">\(\gamma \in \mathcal{C}_N^{\mathrm{ext}}\)</span> containing <span class="math inline">\(v\)</span> whose remaining vertices share the same residue sign as <span class="math inline">\(v\)</span>; and 2. <em>(Norm-Sign Compatibility)</em> <span class="math inline">\(\operatorname{sgn}_p(Q(v)) = \operatorname{sgn}_p[\hat{\mathcal{Q}}(v), \hat{\mathcal{Q}}(v)]_{\mathcal{K}}\)</span>.</p>
+<hr>
+</section>
+<section id="inside-the-n-3-p-7-laboratory" class="level2">
+<h2 class="anchored" data-anchor-id="inside-the-n-3-p-7-laboratory">7. Inside the <span class="math inline">\(N = 3, p = 7\)</span> Laboratory</h2>
+<p>As a concrete testbed, Appendix B evaluates the smallest admissible prime <span class="math inline">\(p = 7\)</span>:</p>
+<ul>
+<li><span class="math inline">\(P^2(\mathbb{F}_7)\)</span> has <span class="math inline">\(7^2 + 7 + 1 = 57\)</span> points: <strong><span class="math inline">\(8\)</span> null</strong>, <strong><span class="math inline">\(28\)</span> residue</strong> (<span class="math inline">\(Q \in \{1, 2, 4\}\)</span>), and <strong><span class="math inline">\(21\)</span> non-residue</strong> (<span class="math inline">\(Q \in \{3, 5, 6\}\)</span>).</li>
+<li>The orthic conic <span class="math inline">\(K : xy + xz + 2yz \equiv 0 \pmod 7\)</span> contains <strong><span class="math inline">\(8\)</span> non-null points</strong>, split evenly with <span class="math inline">\(n_+ = 4\)</span> residues and <span class="math inline">\(n_- = 4\)</span> non-residues.</li>
+<li>Out of <span class="math inline">\(\binom{8}{3} = 56\)</span> raw triangles (<span class="math inline">\(28_+ / 28_-\)</span>), excluding <span class="math inline">\(Q(L) = 1\)</span> gives <span class="math inline">\(D_{\mathrm{relaxed}} = 40\)</span> (<span class="math inline">\(20_+ / 20_-\)</span>; <span class="math inline">\(120\)</span> active edges with <span class="math inline">\(\det(\operatorname{ca}(A_L)) \equiv 1\)</span>), and also excluding <span class="math inline">\(Q(L) = 0\)</span> gives <span class="math inline">\(D_{\mathrm{strict}} = 29\)</span> (<span class="math inline">\(16_+ / 13_-\)</span>).</li>
+</ul>
+<p>Using SymPy over <span class="math inline">\(\mathbb{F}_7\)</span>, the paper factors the characteristic polynomials <span class="math inline">\(P_+(\lambda)\)</span> and <span class="math inline">\(P_-(\lambda)\)</span> of <span class="math inline">\(H = -A + 2\mathbf{W}\)</span> into irreducibles:</p>
+<ul>
+<li><strong>Relaxed (<span class="math inline">\(D = 40\)</span>):</strong>
+<ul>
+<li><span class="math inline">\(\mathcal{H}_+\)</span> (<span class="math inline">\(\dim 20\)</span>): linear roots <span class="math inline">\(0, 1, 2, 5 \in \mathbb{F}_7\)</span> (total multiplicity <span class="math inline">\(8\)</span>), plus irreducible factors of degrees <strong><span class="math inline">\(5\)</span></strong> and <strong><span class="math inline">\(7\)</span></strong> (splitting in <span class="math inline">\(\mathbb{F}_{7^5}\)</span> and <span class="math inline">\(\mathbb{F}_{7^7}\)</span>).</li>
+<li><span class="math inline">\(\mathcal{H}_-\)</span> (<span class="math inline">\(\dim 20\)</span>): linear roots <span class="math inline">\(0, 2, 3 \in \mathbb{F}_7\)</span> (total multiplicity <span class="math inline">\(4\)</span>), plus irreducible factors of degrees <strong><span class="math inline">\(2\)</span></strong>, <strong><span class="math inline">\(6\)</span></strong>, and <strong><span class="math inline">\(8\)</span></strong>.</li>
+</ul></li>
+<li><strong>Strict (<span class="math inline">\(D = 29\)</span>):</strong>
+<ul>
+<li><span class="math inline">\(\mathcal{H}_+\)</span> (<span class="math inline">\(\dim 16\)</span>): linear roots <span class="math inline">\(0, 1, 5 \in \mathbb{F}_7\)</span> (total multiplicity <span class="math inline">\(4\)</span>), plus irreducible factors of degrees <strong><span class="math inline">\(5\)</span></strong> and <strong><span class="math inline">\(7\)</span></strong>.</li>
+<li><span class="math inline">\(\mathcal{H}_-\)</span> (<span class="math inline">\(\dim 13\)</span>): linear roots <span class="math inline">\(0, 3 \in \mathbb{F}_7\)</span> (total multiplicity <span class="math inline">\(2\)</span>), plus irreducible factors of degrees <strong><span class="math inline">\(2\)</span></strong> and <strong><span class="math inline">\(9\)</span></strong>.</li>
+</ul></li>
+</ul>
+<p>The paper also lists the graded Krein-weighted traces <span class="math inline">\(\operatorname{Tr}_{\mathcal{G}}(\mathbf{W}) = \sum \epsilon_k \mathcal{S}(\gamma_k)\)</span> in Eqs. (54) and (57) (printing <span class="math inline">\(1\)</span> and <span class="math inline">\(5 \pmod 7\)</span>—see the <em>What’s Next</em> note below!).</p>
+<hr>
+</section>
+<section id="an-honest-negative-test-in-version-4-6.4" class="level2">
+<h2 class="anchored" data-anchor-id="an-honest-negative-test-in-version-4-6.4">8. An Honest Negative Test in Version 4 (§6.4)</h2>
+<p>One of the most instructive sections added in Version 4 is a direct computational test of a tempting shortcut: <em>could the <span class="math inline">\(2\times 2\)</span> <span class="math inline">\(SL(2, \mathbb{F}_p)\)</span> Cap-map holonomy <span class="math inline">\(\mathcal{S}(\gamma)\)</span> be replaced by Wildberger’s <span class="math inline">\(3\times 3\)</span> <span class="math inline">\(SO(1,2,F)\)</span> anchor-composition law <span class="math inline">\(v \star u\)</span>?</em></p>
+<p>Testing hundreds of random anchor pairs across <span class="math inline">\(p = 7, 11, 13, 17\)</span> showed that the naive substitution <strong>fails in general</strong>: - For <strong>proportional</strong> anchors, the two agreed every time (matching tangent addition). - For <strong>non-proportional</strong> anchors, the agreement rate was only <span class="math inline">\(\approx 11\%\)</span> (indistinguishable from chance), even after swapping composition orders. - Even applying the adjoint representation <span class="math inline">\(\Phi : SL(2, F) \to SO(1,2,F)\)</span> to <span class="math inline">\(\operatorname{ca}(A_v)\)</span> did <em>not</em> equal the single-anchor rotation <span class="math inline">\(\operatorname{ca}_3(A_v)\)</span> built directly from <span class="math inline">\(v\)</span>!</p>
+<p>Meanwhile, Wildberger’s existence criterion for a prescribed axis and half-spread (<span class="math inline">\(Q(v)p(1-p)\)</span> being a nonzero square) passed every single test across five primes with zero exceptions.</p>
+<hr>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Coming Up in the Follow-On Post
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>That exact <span class="math inline">\(\approx 11\%\)</span> puzzle in Section 6.4—along with the excluded <span class="math inline">\(Q(L) = 1\)</span> edges, a subtle <strong>representative-dependence</strong> issue in Listing 1, a <strong>termwise sign obstruction</strong> in Conjecture 1(2), and an <strong>erratum</strong> in Eqs. (54) and (57) (where the graded traces of Listing 1 are actually <strong><span class="math inline">\(6\)</span></strong> and <strong><span class="math inline">\(4 \pmod 7\)</span></strong>, not <span class="math inline">\(1\)</span> and <span class="math inline">\(5\)</span>!)—became the subject of a follow-on paper accompanied by a <strong>24-declaration Lean 4 core formalization</strong> (<code>UHG_Krein.lean</code>, zero imports, no Mathlib):</p>
+<ul>
+<li><strong>Sequel DOI:</strong> <a href="https://doi.org/10.5281/zenodo.25437058">https://doi.org/10.5281/zenodo.25437058</a></li>
+</ul>
+<p>In the next blog post, I’ll walk through how the squaring identity <span class="math inline">\(\operatorname{ca}(M_v) = (1 - Q(v))^{-1}(I + M_v)^2\)</span> completely resolves the Section 6.4 anomaly, what happens when we substitute piecewise edge transports on <span class="math inline">\(Q(L)=1\)</span>, and what Lean 4 confirmed (and caught!).</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ol type="1">
+<li>J. D. Coady, <em>A Candidate Finitist Indefinite Hermitian Model with Ghost-Parity Symmetry</em>, Zenodo, Version 4 (September 29, 2026). <a href="https://doi.org/10.5281/zenodo.21464405">https://doi.org/10.5281/zenodo.21464405</a></li>
+<li>S. Bateman and N. Turok, <em>Escape from Ostrogradsky via Hidden Ghost Parity</em>, <a href="https://arxiv.org/abs/2607.00096">arXiv:2607.00096</a> (2026).</li>
+<li>N. J. Wildberger, <em>Universal Hyperbolic Geometry I: Trigonometry</em>, <em>Geometriae Dedicata</em> <strong>163</strong> (2013), 215–274. <a href="https://doi.org/10.1007/s10711-012-9746-9">https://doi.org/10.1007/s10711-012-9746-9</a></li>
+<li>N. J. Wildberger, <em>Divine Proportions: Rational Trigonometry to Universal Geometry</em>, Wild Egg Books (2005).</li>
+<li>N. J. Wildberger, <em>The Anchor to Cap Map Replaces Exp for <span class="math inline">\(SL(2)\)</span></em> (draft manuscript / lecture, 2025) and <em>Rational Rotations of Three Dimensional Relativistic Space</em> (draft manuscript / lecture, 2026).</li>
+<li>J. D. Coady, <em>The Finitist UHG Krein-Space Model: Anchor-to-Cap Composition, Piecewise Edge Transport, Errata, and Lean 4 Verification</em>, Zenodo (December 19, 2026). <a href="https://doi.org/10.5281/zenodo.25437058">https://doi.org/10.5281/zenodo.25437058</a></li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/jcoady\.github\.io\/blog\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<script src="https://giscus.app/client.js" data-repo="jcoady/blog" data-repo-id="R_kgDOUEMSRA" data-category="General" data-category-id="DIC_kwDOUEMSRM4DEZKl" data-mapping="pathname" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="en" crossorigin="anonymous" async="">
+</script>
+<input type="hidden" id="giscus-base-theme" value="preferred_color_scheme">
+<input type="hidden" id="giscus-alt-theme" value="preferred_color_scheme">
+</div> <!-- /content -->
+
+
+
+
+</body></html>
