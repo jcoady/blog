@@ -1,0 +1,276 @@
+---
+title: "Ghost Parity Without the Continuum: A Finitist Krein-Space Model in Universal Hyperbolic Geometry"
+subtitle: "Building an indefinite Hermitian state space, rational Cap-map holonomies, and exact discrete path sums over F_p[δ]"
+author: "John D. Coady"
+date: "2026-12-19"
+categories:
+  - pure-math
+  - mathematical-physics
+  - universal-hyperbolic-geometry
+  - projective-geometry
+  - finite-fields
+  - Krein Space
+  - gauge-theory
+  - quantum-gravity
+  - discrete-mathematics
+  - algebra
+description: "An overview of a finitist, limit-free indefinite Hermitian (Krein-space) quantum framework built from Cyclic Oriented Polygonal Splines on P²(F_p) using Universal Hyperbolic Geometry and Wildberger's rational Cap map, including exact N = 3, p = 7 benchmarks and open computational puzzles."
+toc: true
+toc-depth: 3
+format:
+  html:
+    code-fold: false
+---
+
+::: {.callout-note appearance="minimal"}
+**Paper:** John D. Coady, *A Candidate Finitist Indefinite Hermitian Model with Ghost-Parity Symmetry* (Version 4, September 29, 2026), Zenodo: [https://doi.org/10.5281/zenodo.21464405](https://doi.org/10.5281/zenodo.21464405).  
+*A follow-on post covering the sequel paper (anchor-to-cap composition, piecewise edge transport, errata, and Lean 4 core verification at [10.5281/zenodo.25437058](https://doi.org/10.5281/zenodo.25437058)) will appear next.*
+:::
+
+In modern theoretical physics, gravity (metrical geometry) and gauge forces (connections and holonomies) usually live on smooth manifolds inside infinite-dimensional Hilbert spaces—dragging in limits, square roots, transcendental exponentials, and regularization schemes. In June 2026, Neil Turok and Sam Bateman proposed a covariant quantization of higher-derivative quadratic gravity on an indefinite **Krein space**, preserving unitarity and positive transition probabilities through a discrete $\mathbb{Z}_2$ **ghost-parity symmetry** $\mathcal{G} = \pm 1$ ([arXiv:2607.00096](https://arxiv.org/abs/2607.00096)).
+
+The paper summarized in this post asks a purely algebraic question: *can we build a finitist, limit-free analogue of an indefinite Hermitian (Krein-space) quantum system entirely from projective geometry over a finite field $\mathbb{F}_p$?*
+
+The answer uses two ingredients developed by N. J. Wildberger: **Universal Hyperbolic Geometry (UHG)** and the **rational Cap map** on $2\times 2$ dihedron matrices. Rather than treating the model as a finished physical theory, the paper constructs a concrete, checkable algebraic laboratory—complete with exact finite-field spectroscopy, a discrete path-sum identity, and honest reports of where naive analogies succeed and where they break down.
+
+---
+
+## 1. Structural Analogy (With Honest Caveats)
+
+To orient the reader immediately, the paper compares the continuum Bateman–Turok framework with the discrete UHG construction:
+
+| Physical Concept | Bateman–Turok (Continuous QFT) | Finitist Framework (UHG) |
+| :--- | :--- | :--- |
+| Spacetime Arena | Minkowski spacetime $M$ | Projective plane $P^2(\mathbb{F}_p)$ |
+| Configurations | Field operators $\phi(x)$ | COPS loops $\gamma_k$ |
+| State Space | Infinite-dimensional Krein space | Finite indefinite Hermitian space $\mathcal{K}$ |
+| Fundamental Symmetry | Ghost parity operator $\kappa$ (or $\eta$) | Metric-sign operator $\mathcal{G}$ |
+| Parity Grading | Internal field symmetry $\Omega \leftrightarrow \Upsilon$ | Projective residue class $\operatorname{sgn}_p(Q(v))$ |
+| Physical Dynamics | Weak ghost symmetry $[H, \kappa] = 0$ | Parity commutation $[H, \mathcal{G}] = 0$ |
+| State Projections | In/Out projectors $P_{\mathrm{in}}, P_{\mathrm{out}}$ | Even/odd parity projectors $P_\pm$ |
+| Unitary Evolution | $S$-matrix ($S^\dagger S = I$) | Unitary propagator ($U^\dagger U = I$) |
+| Path Representation | Euclidean path integral $\int \mathcal{D}\phi\, e^{-I_E}$ | Exact finite path sum $\sum_\Gamma \chi[\Gamma]$ |
+| State Correspondence | Algebra homomorphism $R$ | Candidate quantization map $\hat{\mathcal{Q}}$ |
+
+As flagged explicitly in **Version 4**, not every row in that table carries the same degree of rigor. The unitarity statements ($S^\dagger S = I$ vs. $U^\dagger U = I$) are genuine algebraic counterparts, whereas the ghost-parity operator $\mathcal{G}$ here is *defined by hand* as a diagonal sign matrix and $[\mathcal{G}, H] = 0$ holds *by construction* of the parity-preserving mutation graph—rather than being proved from a nontrivial interacting embedding as in Bateman–Turok.
+
+---
+
+## 2. The Finite-Field Arena: $\mathbb{F}_p[\delta]$ with $p \equiv 3 \pmod 4$
+
+To keep everything exact without limits or real numbers, we work over a prime field $\mathbb{F}_p$ with $p > 5$ and
+
+$$
+p \equiv 3 \pmod 4.
+$$
+
+Under this congruence, $-1$ is a quadratic non-residue in $\mathbb{F}_p$. Adjoining $\delta$ with $\delta^2 = -1$ therefore yields a genuine degree-$2$ Galois field extension $\mathbb{F}_p[\delta] \cong \mathbb{F}_{p^2}$ whose conjugation $\sigma(a + b\delta) = a - b\delta$ agrees identically with the **Frobenius automorphism** $\sigma(x) = x^p$ (since $(p-1)/2$ is odd, $\delta^p = \delta(-1)^{(p-1)/2} = -\delta$).
+
+Every algebraic transition amplitude $a \in \mathbb{F}_{p^2}$ automatically carries a base-field norm weight
+
+$$
+N_{\mathbb{F}_{p^2}/\mathbb{F}_p}(a) \equiv a^\sigma a = a^{p+1} \in \mathbb{F}_p,
+$$
+
+and Galois-Hermitian unitarity ($U^\dagger U = I$) conserves the sum of these weights over all final states:
+
+$$
+\sum_k N_{\mathbb{F}_{p^2}/\mathbb{F}_p}\bigl(K(\gamma_k, \gamma_i)\bigr) = 1 \in \mathbb{F}_p.
+$$
+
+*(If desired, one can also map the cyclic group $\mathbb{F}_{p^2}^\times$ of order $p^2 - 1$ to complex roots of unity via a multiplicative character $\chi(\omega^k) = e^{2\pi i k / (p^2 - 1)}$, without needing a ring-level embedding of $\mathbb{F}_{p^2}$ into $\mathbb{C}$.)*
+
+Crucially, $p \equiv 3 \pmod 4$ governs the *extension field*, **not** the edge quadrance condition: $1 = 1^2$ is a square in every field, so excluding perpendicular edges $Q(L_{i,i+1}) = 1$ is always an independent geometric filter.
+
+---
+
+## 3. COPS Configurations and the Indefinite Space $\mathcal{K}$
+
+In UHG on $P^2(\mathbb{F}_p)$, let $C$ be the absolute conic $x^2 + y^2 - z^2 = 0$, and let $Q(v) = x^2 + y^2 - z^2$.
+
+1. **Generalized COPS vertices** are any non-null projective points $H_i \in P^2(\mathbb{F}_p)\setminus C$ (orthic/exterior poles dual to secant lines, or internal/interior poles dual to external lines).
+2. **An orthic conic $K$** is an auxiliary non-degenerate conic whose $p + 1$ points are all non-null with respect to $C$.
+3. **A COPS (Cyclic Oriented Polygonal Spline)** of length $N$ is a closed sequence $\gamma = \langle H_1, \dots, H_N \rangle$ of $N$ distinct points on $K$, quotiented by the dihedral group $D_N$ to eliminate starting-point and loop-orientation degeneracies.
+
+Three nested edge-filtering regimes produce distinct state-space dimensions:
+
+| Variant | Tangents ($Q(L) = 0$) | Perpendiculars ($Q(L) = 1$) | $p = 7, N = 3$ Dimension ($D$) |
+| :--- | :---: | :---: | :---: |
+| **Raw** ($\mathcal{C}_N^{\mathrm{raw}}/D_N$) | Included | Included | $56$ ($28_+ / 28_-$) |
+| **Relaxed** ($\mathcal{C}_N^{\mathrm{relaxed}}/D_N$) | Included | Excluded | $40$ ($20_+ / 20_-$) |
+| **Strict** ($\mathcal{C}_N^{\mathrm{strict}}/D_N$) | Excluded | Excluded | $29$ ($16_+ / 13_-$) |
+
+Two unoriented COPS classes are connected in the **mutation graph** $\mathcal{G}_{\mathrm{mut}}$ whenever they differ by a single-vertex replacement $H_r \to H_r'$ on $K$ that preserves vertex parity ($\operatorname{sgn}_p(Q(H_r')) = \operatorname{sgn}_p(Q(H_r))$), avoids vertex coincidence, and keeps both adjacent edge lines non-singular ($Q(L) \neq 1$).
+
+### State Norm Weights and Ghost Parity
+
+On $\mathcal{V} = \operatorname{Span}\{|\gamma_k\rangle\} \cong (\mathbb{F}_p[\delta])^D$, we define the Frobenius-Hermitian sesquilinear form
+
+$$
+\langle \gamma_j | \gamma_k \rangle = \delta_{jk}\, N_{\gamma_k}, \qquad N_{\gamma_k} \equiv \prod_{i=1}^N Q(H_i) \in \mathbb{F}_p^\times.
+$$
+
+Because $N_{\gamma_k}$ is a multiplicative degree-$2N$ invariant, rescaling any vertex $H_i \mapsto c_i H_i$ multiplies $N_{\gamma_k}$ by $(\prod c_i)^2$, leaving both its square class $[N_{\gamma_k}]$ and Legendre symbol $\operatorname{sgn}_p(N_{\gamma_k})$ strictly projectively invariant. (Over a finite field, $N_{\gamma_k} \neq 0$ expresses *non-degeneracy*, not positivity.)
+
+Using the Legendre symbol $\operatorname{sgn}_p(a) = \left(\frac{a}{p}\right) \in \{\pm 1, 0\}$, the **ghost-parity operator** acts diagonally by
+
+$$
+\mathcal{G}|\gamma_k\rangle = \varepsilon_k |\gamma_k\rangle, \qquad \varepsilon_k \equiv \prod_{i=1}^N \operatorname{sgn}_p(Q(H_i)) \in \{\pm 1\},
+$$
+
+defining the indefinite sesquilinear form $[\psi, \phi] \equiv \langle \psi | \mathcal{G} | \phi \rangle$. Because $p > 5$, $2$ is invertible and the orthogonal spectral projectors
+
+$$
+P_\pm \equiv \frac{1}{2}(I \pm \mathcal{G})
+$$
+
+yield the exact Krein-space decomposition $\mathcal{K} \cong \mathcal{H}_+ \oplus \mathcal{H}_-$ (**Theorem 1**). Notice that for triangles ($N = 3$), even parity $\varepsilon_k = +1$ contains both $(+,+,+)$ and $(+,-,-)$ loops—it grades global loop parity rather than individual vertices.
+
+In Version 4, **Remark 2** also notes an independent motivation from Wildberger's relativistic rotation theory: the quadrance-class homomorphism $\chi : SO(1,2,F) \to F^\times/(F^\times)^2$ reduces over $\mathbb{F}_p$ precisely to the Legendre symbol.
+
+---
+
+## 4. Rational Cap-Map Holonomies
+
+Each edge line $L_{i,i+1} = (l : m : n)$ maps to a trace-zero anchor matrix $A_{i,i+1} \in \mathfrak{sl}_2(\mathbb{F}_p)$ via the coordinate identification $(t, r, s) \leftrightarrow (L_z, L_x, L_y)$ (so $Q_{\mathrm{anchor}}(L) = -Q_{\mathrm{UHG}}(L)$). Instead of a transcendental matrix exponential, link parallel transports use Wildberger's **rational Cap map**:
+
+$$
+U_{i,i+1} = \operatorname{ca}(A_{i,i+1}) \equiv (I + A_{i,i+1})(I - A_{i,i+1})^{-1} = \frac{1 + Q(L_{i,i+1})}{1 - Q(L_{i,i+1})} I + \frac{2}{1 - Q(L_{i,i+1})} A_{i,i+1} \in SL(2, \mathbb{F}_p).
+$$
+
+Viewed on the projective line $\mathbb{P}^1_Q \to \mathbb{P}^1_T$, the Cap map exhibits a clean dual singularity structure (**Proposition 2**):
+- The **forward** map $\operatorname{ca}$ has a pole at $Q(L_{i,i+1}) = 1$ (mapping to $T = \infty$), explaining the non-singularity filter $Q(L) \neq 1$.
+- The **inverse** map $\operatorname{invca}(U) = (U - wI)/(1 + w)$ has a pole at half-trace $w = -1$ (mapping to $Q = \infty$).
+
+For a closed loop $\gamma$, the holonomy is $\mathbf{H}(\gamma) = U_{12} U_{23} \cdots U_{N1} \in SL(2, \mathbb{F}_p)$, with half-trace $w_\gamma = \frac{1}{2}\operatorname{tr}(\mathbf{H}(\gamma))$ (computed rationally from unnormalized products without intermediate modular divisions!) and gauge-invariant **loop-defect potential**
+
+$$
+\mathcal{S}(\gamma) \equiv (1 - w_\gamma)^2 \in \{0\} \cup (\mathbb{F}_p^\times)^2.
+$$
+
+In **Remark 5** (added in v4), the paper points out that Wildberger's full $SO(1,2,F)$ theory repairs the excluded locus by passing from affine anchors $v$ to projective proportions $(x : v) \in \mathbb{P}^3(F)$ minus a doubly ruled null quadric, suggesting a natural route toward relaxing the $Q(L) \neq 1$ filter in future work.
+
+---
+
+## 5. Effective Hamiltonian, Parity–Quadrea Sign Identity, and Propagation
+
+We adopt the symmetric effective Hamiltonian
+
+$$
+H = -A + g\mathbf{W},
+$$
+
+where $A$ is the adjacency matrix of $\mathcal{G}_{\mathrm{mut}}$ and $\mathbf{W}$ is a diagonal potential in one of two regimes:
+1. **Gauge-Field Variant:** $\mathbf{W}_{kk} = \mathcal{S}(\gamma_k) = (1 - w_{\gamma_k})^2$ (always a square in $\mathbb{F}_p$).
+2. **Metrical Gravity Variant:** $\mathbf{W}_{kk} = \mathcal{A}(\gamma_k)$, the UHG projective quadrea of the triangle.
+
+For the metrical gravity variant, a remarkably clean identity ties triangle geometry directly to ghost parity:
+
+::: {.callout-important}
+### Theorem 2 (Parity–Quadrea Sign Identity)
+For $p \equiv 3 \pmod 4$ and any non-degenerate, non-null COPS triangle $\gamma_k$,
+$$
+\operatorname{sgn}_p\bigl(\mathcal{A}(\gamma_k)\bigr) = -\varepsilon_k.
+$$
+*Proof sketch:* $\mathcal{A}(\gamma_k) = -\det(M_{\gamma_k})^2 / \bigl(Q(H_1)Q(H_2)Q(H_3)\bigr)$. Because $\det(M_{\gamma_k}) \neq 0$, its square has Legendre symbol $+1$; because $p \equiv 3 \pmod 4$, $-1$ has Legendre symbol $-1$; and the denominator carries symbol $\varepsilon_k$.
+:::
+
+Physically (in the paper's proposed interpretation), even-parity physical states ($\varepsilon_k = +1$) carry negative quadrea character ($-1$), while odd-parity ghost states ($\varepsilon_k = -1$) carry positive character ($+1$).
+
+Time evolution uses the **Cayley-transformed propagator**
+
+$$
+U \equiv (I - \delta H)(I + \delta H)^{-1},
+$$
+
+which is well-defined for all but at most $D$ excluded couplings $g \in \mathbb{F}_p$ (**Proposition 3**). For the strict $D = 29$, $p = 7$ model (**Remark 7**), $\det(I + A^2) \equiv 2 \pmod 7$ and $\det(I + \delta H(g))$ has no roots in $\mathbb{F}_7$—so all $7$ couplings are admissible! Because $H^T = H$ and $[\mathcal{G}, H] = 0$, the propagator satisfies exact Galois-Hermitian unitarity and Krein isometry (**Theorem 3** & **Proposition 4**):
+
+$$
+U^\dagger U = I, \qquad U^\dagger \mathcal{G} U = \mathcal{G} U^\dagger U = \mathcal{G},
+$$
+
+keeping the even and odd parity sectors strictly isolated.
+
+### Exact Finite Path Expansion
+
+Inserting $t - 1$ copies of the resolution of the identity $I = \sum_k |\gamma_k\rangle\langle\gamma_k| / N_{\gamma_k}$ turns matrix powers into an exact, divergence-free discrete path sum (**Theorem 4**):
+
+$$
+\langle \gamma_f | U^t | \gamma_i \rangle = N_{\gamma_i} \sum_{\Gamma : \gamma_i \to \gamma_f} \prod_{j=1}^t K_{\gamma_j \gamma_{j-1}}, \qquad K_{\gamma_j \gamma_{j-1}} \equiv \frac{1}{N_{\gamma_{j-1}}} \langle \gamma_j | U | \gamma_{j-1} \rangle.
+$$
+
+Moreover, the rational Cayley phase $\mathcal{C}_\delta(s) = \frac{1 - s^2}{1 + s^2} + \delta\frac{2s}{1 + s^2}$ has **no poles anywhere on $\mathbb{F}_p$** when $p \equiv 3 \pmod 4$, because $1 + s^2 = 0$ has no solutions (**Corollary 1**).
+
+**Appendix A** checks Theorem 4 by hand over $\mathbb{F}_7$ ($D = 2, t = 2$, $N_1 = 1, N_2 = 3$) with $U = \begin{pmatrix}3 & 5 \\ 3 & 3\end{pmatrix}$: it satisfies $U^T G U \equiv G = \operatorname{diag}(1,3)$, direct squaring gives $U^2 \equiv \begin{pmatrix}3 & 2 \\ 4 & 3\end{pmatrix}$ and amplitude $4 \cdot 3 \equiv 5 \pmod 7$, and summing the two paths gives $6 + 6 \equiv 5 \pmod 7$.
+
+---
+
+## 6. Candidate Quantization Map and Conjecture 1
+
+Extending COPS from $K$ to the full non-null plane $\mathcal{C}_N^{\mathrm{ext}}$ (retaining distinctness, parity, and $Q(L) \neq 1$), Section 6 defines a finite-field candidate analogue of the Bateman–Turok quantization map:
+
+$$
+\hat{\mathcal{Q}}(v) \equiv P_{\operatorname{sgn}_p(Q(v))} \sum_{\gamma_k \ni v} |\gamma_k\rangle,
+$$
+
+which is equivariant under $PGO(3, \mathbb{F}_p) \cong PGL(2, \mathbb{F}_p)$ because any similitude multiplier $\mu$ in $g^T B g = \mu B$ satisfies $(\det g)^2 = \mu^3$, forcing $\mu$ to be a square (**Proposition 5**).
+
+This construction rests on **Conjecture 1**: for every non-null point $v \in P^2(\mathbb{F}_p) \setminus C$,
+1. *(Existence)* There exists a non-degenerate extended COPS $\gamma \in \mathcal{C}_N^{\mathrm{ext}}$ containing $v$ whose remaining vertices share the same residue sign as $v$; and
+2. *(Norm-Sign Compatibility)* $\operatorname{sgn}_p(Q(v)) = \operatorname{sgn}_p[\hat{\mathcal{Q}}(v), \hat{\mathcal{Q}}(v)]_{\mathcal{K}}$.
+
+---
+
+## 7. Inside the $N = 3, p = 7$ Laboratory
+
+As a concrete testbed, Appendix B evaluates the smallest admissible prime $p = 7$:
+
+- $P^2(\mathbb{F}_7)$ has $7^2 + 7 + 1 = 57$ points: **$8$ null**, **$28$ residue** ($Q \in \{1, 2, 4\}$), and **$21$ non-residue** ($Q \in \{3, 5, 6\}$).
+- The orthic conic $K : xy + xz + 2yz \equiv 0 \pmod 7$ contains **$8$ non-null points**, split evenly with $n_+ = 4$ residues and $n_- = 4$ non-residues.
+- Out of $\binom{8}{3} = 56$ raw triangles ($28_+ / 28_-$), excluding $Q(L) = 1$ gives $D_{\mathrm{relaxed}} = 40$ ($20_+ / 20_-$; $120$ active edges with $\det(\operatorname{ca}(A_L)) \equiv 1$), and also excluding $Q(L) = 0$ gives $D_{\mathrm{strict}} = 29$ ($16_+ / 13_-$).
+
+Using SymPy over $\mathbb{F}_7$, the paper factors the characteristic polynomials $P_+(\lambda)$ and $P_-(\lambda)$ of $H = -A + 2\mathbf{W}$ into irreducibles:
+
+- **Relaxed ($D = 40$):**
+  - $\mathcal{H}_+$ ($\dim 20$): linear roots $0, 1, 2, 5 \in \mathbb{F}_7$ (total multiplicity $8$), plus irreducible factors of degrees **$5$** and **$7$** (splitting in $\mathbb{F}_{7^5}$ and $\mathbb{F}_{7^7}$).
+  - $\mathcal{H}_-$ ($\dim 20$): linear roots $0, 2, 3 \in \mathbb{F}_7$ (total multiplicity $4$), plus irreducible factors of degrees **$2$**, **$6$**, and **$8$**.
+- **Strict ($D = 29$):**
+  - $\mathcal{H}_+$ ($\dim 16$): linear roots $0, 1, 5 \in \mathbb{F}_7$ (total multiplicity $4$), plus irreducible factors of degrees **$5$** and **$7$**.
+  - $\mathcal{H}_-$ ($\dim 13$): linear roots $0, 3 \in \mathbb{F}_7$ (total multiplicity $2$), plus irreducible factors of degrees **$2$** and **$9$**.
+
+The paper also lists the graded Krein-weighted traces $\operatorname{Tr}_{\mathcal{G}}(\mathbf{W}) = \sum \epsilon_k \mathcal{S}(\gamma_k)$ in Eqs. (54) and (57) (printing $1$ and $5 \pmod 7$—see the *What's Next* note below!).
+
+---
+
+## 8. An Honest Negative Test in Version 4 (§6.4)
+
+One of the most instructive sections added in Version 4 is a direct computational test of a tempting shortcut: *could the $2\times 2$ $SL(2, \mathbb{F}_p)$ Cap-map holonomy $\mathcal{S}(\gamma)$ be replaced by Wildberger's $3\times 3$ $SO(1,2,F)$ anchor-composition law $v \star u$?*
+
+Testing hundreds of random anchor pairs across $p = 7, 11, 13, 17$ showed that the naive substitution **fails in general**:
+- For **proportional** anchors, the two agreed every time (matching tangent addition).
+- For **non-proportional** anchors, the agreement rate was only $\approx 11\%$ (indistinguishable from chance), even after swapping composition orders.
+- Even applying the adjoint representation $\Phi : SL(2, F) \to SO(1,2,F)$ to $\operatorname{ca}(A_v)$ did *not* equal the single-anchor rotation $\operatorname{ca}_3(A_v)$ built directly from $v$!
+
+Meanwhile, Wildberger's existence criterion for a prescribed axis and half-spread ($Q(v)p(1-p)$ being a nonzero square) passed every single test across five primes with zero exceptions.
+
+---
+
+::: {.callout-tip}
+### Coming Up in the Follow-On Post
+That exact $\approx 11\%$ puzzle in Section 6.4—along with the excluded $Q(L) = 1$ edges, a subtle **representative-dependence** issue in Listing 1, a **termwise sign obstruction** in Conjecture 1(2), and an **erratum** in Eqs. (54) and (57) (where the graded traces of Listing 1 are actually **$6$** and **$4 \pmod 7$**, not $1$ and $5$!)—became the subject of a follow-on paper accompanied by a **24-declaration Lean 4 core formalization** (`UHG_Krein.lean`, zero imports, no Mathlib):
+
+- **Sequel DOI:** [https://doi.org/10.5281/zenodo.25437058](https://doi.org/10.5281/zenodo.25437058)
+
+In the next blog post, I'll walk through how the squaring identity $\operatorname{ca}(M_v) = (1 - Q(v))^{-1}(I + M_v)^2$ completely resolves the Section 6.4 anomaly, what happens when we substitute piecewise edge transports on $Q(L)=1$, and what Lean 4 confirmed (and caught!).
+:::
+
+---
+
+## References
+
+1. J. D. Coady, *A Candidate Finitist Indefinite Hermitian Model with Ghost-Parity Symmetry*, Zenodo, Version 4 (September 29, 2026). [https://doi.org/10.5281/zenodo.21464405](https://doi.org/10.5281/zenodo.21464405)
+2. S. Bateman and N. Turok, *Escape from Ostrogradsky via Hidden Ghost Parity*, [arXiv:2607.00096](https://arxiv.org/abs/2607.00096) (2026).
+3. N. J. Wildberger, *Universal Hyperbolic Geometry I: Trigonometry*, *Geometriae Dedicata* **163** (2013), 215–274. [https://doi.org/10.1007/s10711-012-9746-9](https://doi.org/10.1007/s10711-012-9746-9)
+4. N. J. Wildberger, *Divine Proportions: Rational Trigonometry to Universal Geometry*, Wild Egg Books (2005).
+5. N. J. Wildberger, *The Anchor to Cap Map Replaces Exp for $SL(2)$* (draft manuscript / lecture, 2025) and *Rational Rotations of Three Dimensional Relativistic Space* (draft manuscript / lecture, 2026).
+6. J. D. Coady, *The Finitist UHG Krein-Space Model: Anchor-to-Cap Composition, Piecewise Edge Transport, Errata, and Lean 4 Verification*, Zenodo (December 19, 2026). [https://doi.org/10.5281/zenodo.25437058](https://doi.org/10.5281/zenodo.25437058)
