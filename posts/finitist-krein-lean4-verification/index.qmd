@@ -1,0 +1,111 @@
+---
+title: "Putting the Pieces Together: What Lean 4 Proved (and Solved) in the Finitist Krein-Space Model"
+subtitle: "A high-level look at how our UHG ghost-parity model connects to rational lattice gauge theory—plus the mystery it solved and the fixes it caught"
+author: "John D. Coady"
+date: "2026-12-20"
+categories:
+  - pure-math
+  - mathematical-physics
+  - universal-hyperbolic-geometry
+  - projective-geometry
+  - finite-fields
+  - Krein Space
+  - gauge-theory
+  - quantum-gravity
+  - discrete-mathematics
+  - formal-verification
+description: "An accessible follow-up to the finitist UHG Krein-space model: the core algebra is now machine-verified in Lean 4, the 11% Cap-composition mystery is solved, lattice gauge theory adds new structure, and a quick audit caught a small erratum and pointed to clean next steps."
+toc: true
+toc-depth: 2
+format:
+  html:
+    code-fold: false
+---
+
+::: {.callout-note appearance="minimal"}
+**Paper:** John D. Coady, *The Finitist UHG Krein-Space Model: Anchor-to-Cap Composition, Piecewise Edge Transport, Errata, and Lean 4 Verification* (December 19, 2026), Zenodo: [https://doi.org/10.5281/zenodo.25437058](https://doi.org/10.5281/zenodo.25437058).  
+**Previous posts:** [*Ghost Parity Without the Continuum*](https://jcoady.github.io/blog/posts/finitist-krein-ghost-parity/) ([v4 paper](https://doi.org/10.5281/zenodo.21464405)) · [*Rational Lattice Gauge Theory in Universal Hyperbolic Geometry*](https://jcoady.github.io/blog/posts/rational-lattice-gauge-theory/) ([gauge-theory paper](https://doi.org/10.5281/zenodo.25392873)).
+:::
+
+In my last post on the [finitist UHG Krein-space model](https://jcoady.github.io/blog/posts/finitist-krein-ghost-parity/), we built a limit-free finite-field quantum framework over $\mathbb{F}_p[\delta]$ and ran into a few intriguing open questions—including a strange $\approx 11\%$ mismatch in Section 6.4.
+
+After connecting that paper to [*Rational Lattice Gauge Theory in Universal Hyperbolic Geometry*](https://jcoady.github.io/blog/posts/rational-lattice-gauge-theory/) and running the core algebra through **Lean 4** (zero external libraries, no Mathlib, zero `sorry`), the verdict is genuinely encouraging: **the core foundation held up completely.** Even better, the puzzle that looked like a snag turned out to be a clean piece of algebra in disguise.
+
+Here is the plain-English tour of what worked, what we discovered, and—at the end—what we fixed along the way. *(For every equation, counterexample, and formal hypothesis, see the [full paper on Zenodo](https://doi.org/10.5281/zenodo.25437058).)*
+
+---
+
+## 1. The Core Engine Works—and Is Now Machine-Verified
+
+Almost the entire algebraic heart of the original finitist Krein-space paper sailed through Lean 4 (`UHG_Krein.lean`, 24 declarations on `leanprover/lean4:v4.37.1`, with zero `sorryAx` and zero custom axioms):
+
+- **The $\mathbb{F}[\delta]$ Krein-space algebra:** The quadratic algebra with its canonical involution ($\delta^2 = -1$), the parity projectors $P_\pm = \frac{1}{2}(I \pm \mathcal{G})$, exact unitarity ($U^\dagger U = I$), Krein isometry ($U^\dagger \mathcal{G} U = \mathcal{G}$), and norm conservation all check out for arbitrary finite dimension $D$.
+- **Exact finite path sums and pole-free phases:** Turning matrix powers into a discrete sum over paths works exactly at every step count $t \ge 0$, and the rational Cayley phases have no poles anywhere on $\mathbb{F}_p$ when $p \equiv 3 \pmod 4$.
+- **Symmetry preservation:** $PGO(3, \mathbb{F})$ transformations preserve vertex parity automatically.
+- **The $p = 7$ testbed:** Every geometric count (`57 = 8 + 28 + 21` points, `8` non-null points on the orthic conic $K$ split `4/4`, and `56 / 40 / 29` triangles with splits `28/28`, `20/20`, `16/13`) and Appendix A's path sum (`5 mod 7`) verified cleanly inside Lean's kernel.
+- **Conjecture 1(1) for $p = 7, N_{\mathrm{len}} = 3$:** Lean exhaustively checked all **$49$ non-null points** of $\mathbb{P}^2(\mathbb{F}_7)$ and confirmed that every single one sits inside a non-degenerate, sign-compatible triangle—even under the *stricter* edge rules!
+
+That gives the whole project a rock-solid, computer-checked foundation to build on.
+
+---
+
+## 2. We Solved the 11% Mystery
+
+The biggest head-scratcher in Version 4 was Section 6.4: comparing a product of two rational Cap matrices $\operatorname{ca}(A_{v_1})\operatorname{ca}(A_{v_2})$ against Wildberger's anchor-composition law worked *every time* for parallel axes, but only about **11% of the time** off-axis.
+
+The follow-up paper found the exact reason—and it's wonderfully simple:
+
+$$
+\operatorname{ca}(M_v) = \frac{1}{1 - Q(v)}\,(I + M_v)^2.
+$$
+
+**The affine Cap map is actually a double step.** When it acts on $3$D hyperbolic space, it performs the single-anchor rotation *twice* ($\rho^2$), not once ($\rho$)!
+
+That single fact explains everything in one stroke:
+- It explains why applying the adjoint map to $\operatorname{ca}(A_v)$ didn't match a single rotation $\operatorname{ca}_3(A_v)$—it was giving the squared rotation!
+- It explains why **proportional** anchors always agreed: things that commute can be squared in any order, so tangent addition drops right out.
+- Best of all, off-axis products of two Cap matrices **still stay inside the image of $\operatorname{ca}$** (if and only if their half-trace isn't $-1$). Their true anchor just isn't the naive formula $v \otimes u$!
+- And if you want clean, single-step multiplication that works *everywhere* with no squaring, [*Rational Lattice Gauge Theory*](https://jcoady.github.io/blog/posts/rational-lattice-gauge-theory/) already gave us the exact right object: the full $2\times 2$ **dihedron** $xI + M(v)$.
+
+---
+
+## 3. Free Upgrades From Rational Lattice Gauge Theory
+
+Linking the Krein-space model with [*Rational Lattice Gauge Theory in Universal Hyperbolic Geometry*](https://jcoady.github.io/blog/posts/rational-lattice-gauge-theory/) brought three immediate bonuses—plus a clean sign-tracking bridge between the two papers' coordinate conventions ($(L_z, L_x, L_y)$ vs. $(z, y, x)$, which leaves all metric invariants unchanged and only flips the sign of $\det_3$ in triple traces):
+
+1. **Local gauge invariance:** The loop half-traces $w_\gamma$, defect potentials $\mathcal{S}(\gamma)$, determinants, and adjoint half-spreads aren't just globally symmetric—they are invariant under independent **local** $GL(2, \mathbb{F}_p)$ gauge transformations at every vertex (while loop anchors transform cleanly by conjugation).
+2. **Fricke–Klein geometry for loops:** Reversing a triangle's multiplication order (keeping the same caps) ties the trace difference directly to a $3\times 3$ Gram determinant and—when the traceless parts are non-null—to the UHG triangle quadrea.
+3. **Parity meets the spinor norm:** The Parity–Quadrea Sign Identity turns out to be the Legendre-symbol shadow of a clean square-class equality: the spinor norm of a triangle's three half-turns equals the square class of its quadrea, $\chi(\rho_{[H_1]}\rho_{[H_2]}\rho_{[H_3]}) = [\mathcal{A}(\gamma_k)]$.
+
+---
+
+## 4. What We Fixed (and What We Learned Along the Way)
+
+Putting a paper through Lean 4 and strict review is worth its weight in gold because it catches small bugs early and turns vague caveats into clear next steps. Here are the three fixes and lessons we documented:
+
+- **One real typo in v4's printed traces (Erratum):** Version 4 Eqs. (54) and (57) printed the Krein-weighted traces as $1$ and $5 \pmod 7$. Lean 4 caught that while v4's **own Listing 1 code and definitions** correctly compute the graded sum $\sum\epsilon_k\mathcal{S}(\gamma_k)$, its exact values for Listing 1's representatives are **$6 \pmod 7$ (relaxed, $D=40$)** and **$4 \pmod 7$ (strict, $D=29$)**. *(Interestingly, the ungraded sum without $\epsilon_k$ gives $1$ and $5$, which is a very plausible clue to how the stale numbers snuck into v4.)*
+- **A convention lesson on $Q(L) = 1$:** In projective geometry, scaling a point's coordinates leaves the point unchanged—but it *does* change the test $Q(L) = 1$ (unlike $Q(L) = 0$ or the projective quadrance $q(u,v)$). So the counts `40` and `29` belong specifically to Listing 1's canonical `(1,y,z), (0,1,z), (0,0,1)` representatives. We also showed how a piecewise dihedron transport $P(L)$ gives invertible matrices on all $56$ raw triangles—while noting honestly that it acts as a *piecewise substitution* (switching to $\rho$ instead of $\rho^2$ on non-excluded edges) rather than a smooth continuation of $\operatorname{ca}$. Next step: try a truly scale-invariant filter built purely from $q(H_i, H_{i+1})$!
+- **A helpful nudge for Conjecture 1(2):** Because each basis state's norm weight $N_{\gamma_k}$ already has the same quadratic character as its parity $\varepsilon_k$, multiplying them together in the Krein form cancels the sign to $\varepsilon_k^2 = +1$ on every individual state. That rules out a simple *term-by-term* sign proof under the current graded-norm definition—giving us a clear clue on how to refine the weight definition next.
+
+*(And for full transparency on formal verification: `UHG_Krein.lean` checks the algebraic core and exact $\mathbb{F}_7$ kernel benchmarks, leaving the `29×29` / `40×40` matrix spectra, `CommRing`/`Field` instances on `QuadExt`, and linking Module C's `sgn7` into Modules A–B for future work.)*
+
+---
+
+## The Bottom Line
+
+Rather than tearing down the first paper, this follow-up **verified its foundation, solved its biggest puzzle, caught one real typo, and mapped out the cleanest path forward.** Everything is now clearer, sharper, and backed by machine-checked code.
+
+---
+
+## Paper, Code, and Related Posts
+
+- **This paper & Lean 4 archive (PDF, LaTeX, `UHG_Krein.lean`, `#print axioms` transcript):**  
+  J. D. Coady, *The Finitist UHG Krein-Space Model: Anchor-to-Cap Composition, Piecewise Edge Transport, Errata, and Lean 4 Verification*, Zenodo (December 19, 2026). [https://doi.org/10.5281/zenodo.25437058](https://doi.org/10.5281/zenodo.25437058)
+- **Previous paper & post:**  
+  *A Candidate Finitist Indefinite Hermitian Model with Ghost-Parity Symmetry* (v4, September 29, 2026), [https://doi.org/10.5281/zenodo.21464405](https://doi.org/10.5281/zenodo.21464405) · [Blog post](https://jcoady.github.io/blog/posts/finitist-krein-ghost-parity/)
+- **Companion lattice gauge theory paper & post:**  
+  *Rational Lattice Gauge Theory, Flatness, and Mandelstam Trace Identities in Universal Hyperbolic Geometry* (December 18, 2026), [https://doi.org/10.5281/zenodo.25392873](https://doi.org/10.5281/zenodo.25392873) · [Blog post](https://jcoady.github.io/blog/posts/rational-lattice-gauge-theory/)
+- **Companion $\mathfrak{sl}_2$ dictionary paper:**  
+  *The $\mathfrak{sl}_2$ Anchor-to-Cap Dictionary for Projective Polygons in Universal Hyperbolic Geometry* (2026), [https://doi.org/10.5281/zenodo.25362699](https://doi.org/10.5281/zenodo.25362699)
+- **Background:**  
+  N. J. Wildberger, *Universal Hyperbolic Geometry I: Trigonometry*, *Geometriae Dedicata* **163** (2013), 215–274. [https://doi.org/10.1007/s10711-012-9746-9](https://doi.org/10.1007/s10711-012-9746-9)
