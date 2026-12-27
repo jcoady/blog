@@ -1,0 +1,127 @@
+---
+title: "What Comes Next? A Roadmap for Exact UHG Gauge Theory, Krein Spaces, and Physics"
+subtitle: "Now that the algebraic core is machine-checked in Lean 4, here is where the program can go—and what actually connects to physics"
+author: "John D. Coady"
+date: "2026-12-20"
+categories:
+  - pure-math
+  - mathematical-physics
+  - universal-hyperbolic-geometry
+  - projective-geometry
+  - finite-fields
+  - Krein Space
+  - gauge-theory
+  - quantum-gravity
+  - discrete-mathematics
+  - formal-verification
+  - roadmap
+description: "A working record of the next four research directions for the finitist UHG Krein-space and rational lattice gauge theory program—ordered by dependency—along with an honest look at direct physics connections versus exploratory analogies."
+toc: true
+toc-depth: 2
+format:
+  html:
+    code-fold: false
+---
+
+::: {.callout-note appearance="minimal"}
+**Series checkpoint (December 2026):** This post serves as a working roadmap from the current state of the series:
+
+- [*Ghost Parity Without the Continuum*](https://jcoady.github.io/blog/posts/finitist-krein-ghost-parity/) — finitist UHG Krein-space model v4 ([10.5281/zenodo.21464405](https://doi.org/10.5281/zenodo.21464405))
+- [*Rational Lattice Gauge Theory in Universal Hyperbolic Geometry*](https://jcoady.github.io/blog/posts/rational-lattice-gauge-theory/) — projective dihedrons, flatness, Mandelstam & Fricke–Klein identities ([10.5281/zenodo.25392873](https://doi.org/10.5281/zenodo.25392873))
+- *The Finitist UHG Krein-Space Model: Anchor-to-Cap Composition, Piecewise Edge Transport, Errata, and Lean 4 Verification* — Cap squaring resolution, v4 erratum, and 24-declaration Lean 4 core check ([10.5281/zenodo.25437058](https://doi.org/10.5281/zenodo.25437058))
+:::
+
+With the algebraic foundations cleaned up, the Section 6.4 Cap-composition mystery solved, one erratum caught and corrected, and four standalone core-only Lean 4 artifacts in place (`UHG_Cayley`, `UHG_sl2`, `UHG_Wilson`, and `UHG_Krein`), this is a good moment to pause and ask two big questions:
+
+1. **What should we build next—and in what order?**
+2. **Where does all of this genuinely connect to physics (and where is it still a toy model)?**
+
+This post captures the answers as a clear record to guide the next phase of work.
+
+---
+
+## 1. The Four Next Steps (In Recommended Order)
+
+There is a natural dependency order here: **1 → 2 → 3 → 4**. Doing them in this sequence locks in the cleanest definitions first so we don't end up scaling up or formally verifying superseded ones.
+
+### Step 1: Build Version 2 of the Krein-Space Model (Foundations First)
+Our audit showed *exactly* which three upgrades turn the Krein-space model into a cleaner, fully intrinsic construction:
+
+- **Replace the lift-dependent `Q(L) = 1` edge filter** with a truly projective condition built solely from the pair quadrance $q(H_i, H_{i+1})$, so the active state-space dimensions never depend on coordinate scaling.
+- **Replace affine `ca(A)` links with full projective dihedrons** $d(x,v) = xI + M(v) \in GL(2, \mathbb{F})$—eliminating both the $\rho^2$ squaring effect and the excluded pole at $Q(L) = 1$ in one stroke.
+- **Redesign the state norm weight** in Conjecture 1(2) (for example, testing the ungraded form $\langle\cdot|\cdot\rangle$ or normalizing $N_{\gamma_k}$ to a quadratic residue) so that ghost parity $\mathcal{G}$ produces a genuine indefinite grading instead of cancelling to $\varepsilon_k^2 = +1$ on individual basis states.
+
+*Why first?* Everything downstream—networks, surfaces, and final Lean spectral proofs—benefits from starting with scale-invariant, pole-free definitions.
+
+### Step 2: Scale Up to Curved Networks and Triangulated Surfaces
+With clean projective dihedron links in place, we can move beyond single triangles ($N = 3$) and put the lattice gauge theory toolkit to work:
+
+- **Test discrete curvature on $K_4, K_5$, and small 2-complexes:** Track how nontrivial plaquette holonomies break the flat $\operatorname{rank}(G^{\mathrm{conn}}) \le 3$ condition—and test whether curved $K_5$ gauge connections realize the spurious rank-$5$ locus found in the Cayley–unitriangular paper.
+- **Explore rational Fock–Goncharov / Penner shear coordinates:** The null-conic parabolic shear matrices $I + 2t_e M_{\alpha_e}$ ($Q(\alpha_e) = 0$) are exact rational building blocks for ideal triangulations of hyperbolic surfaces—with no logarithms, exponentials, or floating-point drift.
+
+*Why second?* This gives the fastest geometric and physics payoff once the edge transport and filtering rules are stabilized.
+
+### Step 3: Unify the Lean 4 Codebase and Formalize the Final Spectra
+Lightweight Lean checks should continue alongside Steps 1 and 2, while saving the heavier consolidation for once the Version 2 definitions settle:
+
+- **Bridge `Module C` ($\mathbb{F}_7$) into `Modules A–B`** by adding a `Lean.Grind.Field` instance on $\mathbb{F}_7$ and checking that `sgn7` satisfies the abstract character axioms.
+- **Certify the final spectra** using certificate-verified characteristic polynomials in Lean 4 (avoiding doing that heavy work twice on the old lift-dependent $D = 29$ and $D = 40$ matrices).
+- **Consolidate** `UHG_Cayley`, `UHG_sl2`, `UHG_Wilson`, and `UHG_Krein` into a single cohesive Lean 4 library of algebraic UHG and $SL(2)$ gauge theory.
+
+### Step 4: Step Up to $(3+1)$D Spacetime via $SL(2, \mathbb{F}_p[\delta])$
+Everything so far lives in **$(2+1)$D** spacetime ($SO(2,1)$ / $SL(2, \mathbb{F})$). Because $\mathbb{F}_p[\delta]$ ($p \equiv 3 \pmod 4$) plays the exact algebraic role of the complex numbers $\mathbb{C}$, the group **$SL(2, \mathbb{F}_p[\delta])$** is the finite-field analogue of **$SL(2, \mathbb{C})$**—the spin double cover of the full **$(3+1)$D Lorentz group**!
+
+*Why fourth?* Moving to $(3+1)$D requires encoding Minkowski vectors as $2\times 2$ $\sigma$-Hermitian matrices (distinguishing conjugation from transpose). Having a battle-tested $(2+1)$D dihedron gauge-theory blueprint and unified Lean toolkit first makes that leap much cleaner.
+
+| Priority | Direction | Key Goal |
+| :---: | :--- | :--- |
+| **1** | **Krein Model v2** | Scale-invariant $q(H_i,H_{i+1})$ filter, dihedron links, refined norm weight |
+| **2** | **Curved Networks & Surfaces** | $K_4$/$K_5$ curvature tests & rational parabolic shear coordinates |
+| **3** | **Unified Lean 4 Library** | $\mathbb{F}_7$ `Field` bridge, certified final spectra, consolidated package |
+| **4** | **$(3+1)$D Lorentz Step** | Extend dihedron / Cayley machinery to $SL(2, \mathbb{F}_p[\delta])$ |
+
+---
+
+## 2. Is There a Real Connection to Physics?
+
+Yes—and keeping the boundary crystal clear makes the program much stronger. It helps to split the physics into **direct, established connections** versus **exploratory analogies**.
+
+### Direct, Established Physics (Already True Today)
+
+1. **$(2+1)$D Special Relativity and Spin:**  
+   Signature $(+,+,-)$ *is* $(2+1)$D Minkowski spacetime (two space dimensions, one time dimension). Wildberger's dihedrons and anchor-to-cap map give an exact, rational representation of $(2+1)$D Lorentz transformations—boosts, spatial rotations, lightlike (parabolic) rotations, Einstein velocity addition, and Wigner rotation. Over ordered fields like $\mathbb{Q}$, **ray proportions** capture the exact $2$-to-$1$ spin double cover, and $\chi(\operatorname{Ad}(P)) = [\det P]$ is literally the classical **spinor norm**.
+
+2. **$(2+1)$D Lattice Gauge Theory and Discrete Gravity:**  
+   In $(2+1)$D, General Relativity is itself a topological gauge theory (equivalent to Chern–Simons theory with $SL(2,\mathbb{R})$-type connections). Assigning $SL(2,\mathbb{F})$ holonomies to edges of a graph, tracking **flatness** via triangle loops, and reducing Wilson-loop traces via **Mandelstam skein** and **Fricke–Klein** identities is *exactly* the algebra of $(2+1)$D lattice gauge theory, spin networks, and hyperbolic surface holonomies—done purely rationally with zero transcendental approximations.
+
+3. **Exact Unitary Quantum Evolution (Cayley / Crank–Nicolson):**  
+   The propagator $U = (I - \delta H)(I + \delta H)^{-1}$ is the algebraic twin of the **Cayley transform** (Padé $(1,1)$ / Crank–Nicolson integrator) used throughout computational quantum mechanics because it preserves unitarity *exactly* without a power series for $e^{-iHt}$. Over $\mathbb{F}_p[\delta]$, it sits directly in the tradition of Schwinger and Wootters finite-state quantum mechanics, with exact discrete path sums and zero rounding error.
+
+### Exploratory Analogies (Open, Speculative Directions)
+
+To stay grounded, it is equally important to note what the framework has *not* yet achieved as physics:
+
+- **Ghost parity and quadratic gravity (Bateman–Turok):** Right now, the Krein-space model is a finite *toy model* of a $\mathbb{Z}_2$-graded indefinite-metric space. In Bateman–Turok's continuum theory, ghost parity emerges dynamically from an interacting $O(1,1)$-symmetric Lagrangian; here, $\mathcal{G}$ is defined by hand and commutes with $H$ by construction of the mutation graph.
+- **Probabilities and the Born rule:** Finite fields $\mathbb{F}_p$ have no ordering ("positive" vs. "negative"), so genuine positive transition probabilities require either working over an ordered field like $\mathbb{Q}$ or mapping amplitudes into $\mathbb{C}$ via a multiplicative character.
+- **$(3+1)$D dynamics and gauge–gravity unification:** Scaling patterns like $\mathcal{S}_{\mathrm{gauge}} \sim \mathcal{A}^4$ vs. $\mathcal{S}_{\mathrm{grav}} \sim \mathcal{A}^2$ and the Parity–Quadrea Sign Identity are intriguing algebraic features inside the toy model—not yet physical predictions about our $(3+1)$D universe.
+
+---
+
+## The Big Picture
+
+It helps to think of this work in two complementary layers:
+
+- **Layer 1 (Solid math and physics):** An exact, rational, Lean-4-backed algebraic engine for **$(2+1)$D Lorentz kinematics, discrete $SL(2)$ lattice gauge theory, Wilson-loop trace identities, and exact unitary finite-state evolution**.
+- **Layer 2 (Research sandbox):** A clean, limit-free testbed for exploring finitist approaches to ghost-parity quantization and discrete gravity—now far clearer because the early bugs and hidden conventions are out of the way.
+
+Up next on the workbench: **Step 1**—rebuilding the Krein-space model cleanly on projective dihedrons and a scale-invariant quadrance filter!
+
+---
+
+## References & Related Posts
+
+- J. D. Coady, *The Finitist UHG Krein-Space Model: Anchor-to-Cap Composition, Piecewise Edge Transport, Errata, and Lean 4 Verification*, Zenodo (December 19, 2026). [https://doi.org/10.5281/zenodo.25437058](https://doi.org/10.5281/zenodo.25437058)
+- J. D. Coady, *Rational Lattice Gauge Theory, Flatness, and Mandelstam Trace Identities in Universal Hyperbolic Geometry*, Zenodo (December 18, 2026). [https://doi.org/10.5281/zenodo.25392873](https://doi.org/10.5281/zenodo.25392873) · [Blog post](https://jcoady.github.io/blog/posts/rational-lattice-gauge-theory/)
+- J. D. Coady, *A Candidate Finitist Indefinite Hermitian Model with Ghost-Parity Symmetry* (v4, September 29, 2026). [https://doi.org/10.5281/zenodo.21464405](https://doi.org/10.5281/zenodo.21464405) · [Blog post](https://jcoady.github.io/blog/posts/finitist-krein-ghost-parity/)
+- J. D. Coady, *The $\mathfrak{sl}_2$ Anchor-to-Cap Dictionary for Projective Polygons in Universal Hyperbolic Geometry*, Zenodo (2026). [https://doi.org/10.5281/zenodo.25362699](https://doi.org/10.5281/zenodo.25362699)
+- N. J. Wildberger, *Universal Hyperbolic Geometry I: Trigonometry*, *Geometriae Dedicata* **163** (2013), 215–274. [https://doi.org/10.1007/s10711-012-9746-9](https://doi.org/10.1007/s10711-012-9746-9)

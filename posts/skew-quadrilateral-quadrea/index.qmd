@@ -1,0 +1,253 @@
+---
+title: "The Quadrangle Quadrea Works in 3D: Skew Quadrilaterals, Reflections, and Skew Quadrance in UHG"
+description: "Why the 2025 projective quadrangle quadrea equations hold for skew quadrilaterals in 3D space—plus four-reflection traces, the dual quadrume, projective skew quadrance, and Lean 4 verification."
+author: "John D. Coady"
+date: "2026-12-27"
+categories:
+  - universal-hyperbolic-geometry
+  - projective-geometry
+  - rational-trigonometry
+  - pure-math
+  - lean4
+toc: true
+toc-depth: 3
+format:
+  html:
+    math: mathjax
+    code-fold: false
+---
+
+::: {.callout-note}
+**Published paper:** *Skew Quadrilaterals, Tetrahedral Reflections, and Projective Skew Quadrance in Universal Hyperbolic Geometry*, Zenodo, December 26, 2026.  
+**DOI:** [https://doi.org/10.5281/zenodo.25697229](https://doi.org/10.5281/zenodo.25697229)  
+**Companion artifacts (in the Zenodo archive):** `lean/UHG_SkewQuad.lean` and `verify/lean_output.txt` (Lean 4 core `v4.37.1`, no Mathlib, zero `sorryAx`).
+:::
+
+When I first proved the *Quadrea of a Projective Quadrangle Theorem* in September 2025 ([doi:10.5281/zenodo.17247907](https://doi.org/10.5281/zenodo.17247907); concept DOI [10.5281/zenodo.17081213](https://doi.org/10.5281/zenodo.17081213)), I thought of it strictly as a **2D planar theorem**. The setup lived in $\mathbb{P}^2$, the verification plugged homogeneous plane coordinates into Mathematica, and the two quadratic equations looked unmistakably tied to triangulating a flat quadrangle along its diagonals.
+
+It turns out the theorem never cared that the four points lay in a plane.
+
+If you fold a square of paper along a diagonal so that the fourth vertex lifts straight out of the plane—creating a **skew quadrilateral** in projective 3D space $\mathbb{P}^3$ whose vertices span a tetrahedron—the **exact same pair of quadratic equations still holds**, unchanged, with the exact same rational solution $\mathcal{B}_{\mathrm{cyc}}$.
+
+That is the headline result of my new paper, alongside four companion results that tie together projective quadrilaterals, reflections in $\mathbb{V}^4$, the dual of the projective quadrume, and skew quadrance between opposite edges of a tetrahedron.
+
+---
+
+## 1. The Headline Result: The Quadrea Theorem Extends to Skew Quadrilaterals
+
+Work over an arbitrary field $\mathbb{F}$ with $\operatorname{char}(\mathbb{F}) \neq 2$ and a non-degenerate symmetric bilinear form $B$ on $\mathbb{V}^n$ (so $n \ge 3$ for planar quadrilaterals, and $n \ge 4$ for skew quadrilaterals in $\mathbb{P}^3$ and higher).
+
+Given four non-null vectors $a_1, a_2, a_3, a_4$ with $B_{ij} = B(a_i, a_j)$ and $Q_i = B(a_i, a_i) \neq 0$, write $\Pi_Q = Q_1Q_2Q_3Q_4$ and recall the projectively invariant Gram cycle quantities:
+
+$$p_{ij} = \frac{B_{ij}^2}{Q_i Q_j}, \qquad q_{ij} = 1 - p_{ij}, \qquad \mathcal{P}_{i_1\cdots i_r} = \frac{B_{i_1 i_2} B_{i_2 i_3} \cdots B_{i_r i_1}}{Q_{i_1} Q_{i_2} \cdots Q_{i_r}}.$$
+
+Each triangle face has normalized Gram quadrea
+
+$$A_{ijk} = \frac{\det G_3(a_i, a_j, a_k)}{Q_i Q_j Q_k} = 1 - (p_{ij} + p_{jk} + p_{ki}) + 2\mathcal{P}_{ijk},$$
+
+and the order-preserving cycle quadrea of the cyclic quadruple $(a_1, a_2, a_3, a_4)$ is
+
+$$\mathcal{B}_{\mathrm{cyc}} = 2 - \sum_{i=1}^4 p_{i,i+1} - 2(p_{13} + p_{24}) + 2\sum_{1 \le i < j < k \le 4} \mathcal{P}_{ijk} - 2\mathcal{P}_{1234}.$$
+
+Define $T_i = Q_i B_{i-1,i+1} - B_{i,i-1} B_{i,i+1}$ (indices modulo $4$), along with the two diagonal-split face sums
+
+$$J_1 = A_{123} + A_{341}, \qquad J_2 = A_{412} + A_{234}.$$
+
+::: {.callout-important}
+### Theorem 3.1 (General and Skew Projective Quadrilaterals)
+Let $a_1, a_2, a_3, a_4 \in \mathbb{V}^n$ be non-null vectors ($Q_i \neq 0$).
+
+1. **Rational splitting (no non-null-side assumption):**
+   $$\mathcal{B}_{\mathrm{cyc}} = J_1 - \frac{2T_1 T_3}{\Pi_Q} = J_2 - \frac{2T_2 T_4}{\Pi_Q}.$$
+
+2. **Both 2025 quadratic equations (assuming non-null consecutive sides $q_{i,i+1} \neq 0$):** With the intrinsic face spread $S_i$ at vertex $a_i$ in $\operatorname{span}(a_{i-1}, a_i, a_{i+1})$ given by
+   $$1 - S_i = \frac{T_i^2}{Q_i^2 Q_{i-1} Q_{i+1} q_{i-1,i} q_{i,i+1}},$$
+   and $K_1 = 4q_{12}q_{23}q_{34}q_{41}(1 - S_1)(1 - S_3)$, $K_2 = 4q_{12}q_{23}q_{34}q_{41}(1 - S_2)(1 - S_4)$, the polynomial $\mathcal{B}_{\mathrm{cyc}}$ is a common root over $\mathbb{F}$ of
+   $$(\mathcal{B} - J_1)^2 = K_1, \qquad (\mathcal{B} - J_2)^2 = K_2,$$
+   so Archimedes' compatibility condition $A_{\mathrm{Arch}}(K_1, K_2, (J_1 - J_2)^2) = 0$ holds identically.
+
+3. **Uniqueness:** When $J_1 \neq J_2$, $\mathcal{B}_{\mathrm{cyc}}$ is the unique common root and matches the closed-form formula from the 2025 paper. When $K_1 = K_2 = 0$, the common root $\mathcal{B}_{\mathrm{cyc}}$ forces $J_1 = J_2 = \mathcal{B}_{\mathrm{cyc}}$ as a unique double root (even though the 2025 quotient has $0/0$ denominator there).
+:::
+
+### Why does it work in 3D (and higher)?
+
+The earlier coordinate proof hid what was actually happening. When you expand $K_1$ using the intrinsic face spread $S_i$ (defined by projecting $a_{i-1}$ and $a_{i+1}$ onto $a_i^\perp$), all four side quadrances cancel immediately:
+
+$$K_1 = 4q_{12}q_{23}q_{34}q_{41} \cdot \frac{T_1^2}{Q_1^2 Q_2 Q_4 q_{12} q_{41}} \cdot \frac{T_3^2}{Q_3^2 Q_2 Q_4 q_{23} q_{34}} = \left(\frac{2T_1 T_3}{\Pi_Q}\right)^2.$$
+
+Meanwhile,
+
+$$\frac{T_1 T_3}{\Pi_Q} = p_{24} - \mathcal{P}_{234} - \mathcal{P}_{124} + \mathcal{P}_{1234},$$
+
+and subtracting twice that from $J_1 = 2 - \sum_{i=1}^4 p_{i,i+1} - 2p_{13} + 2\mathcal{P}_{123} + 2\mathcal{P}_{134}$ reproduces $\mathcal{B}_{\mathrm{cyc}}$ line for line. By cyclic symmetry, the same argument gives $J_2 - 2T_2T_4/\Pi_Q = \mathcal{B}_{\mathrm{cyc}}$.
+
+Nowhere does the proof touch $\det G_4 = 0$. The coplanarity condition is simply not used. As a bonus:
+
+- The two triangles $a_1a_2a_3$ and $a_3a_4a_1$ don't need to share a plane—each spread $S_i$ lives in its own face $\operatorname{span}(a_{i-1}, a_i, a_{i+1})$ (and agrees with the line-based projective spread whenever that face lies in a non-degenerate $3$-subspace).
+- The rational splitting identity $\mathcal{B}_{\mathrm{cyc}} = J_1 - 2T_1T_3/\Pi_Q$ only divides by the vertex quadrances $Q_i$, so it even extends algebraically across **null consecutive side lines**.
+- If any vertex is right ($S_1 = 1$, say), then $K_1 = 0$ and $\mathcal{B}_{\mathrm{cyc}} = A_{123} + A_{341}$ as an exact field identity—extending the right-quadrangle Pythagorean sum to skew quadrilaterals.
+
+---
+
+## 2. Three Exact Special Cases
+
+Because $\mathcal{B}_{\mathrm{cyc}}$ is given explicitly by $J_1 - 2T_1T_3/\Pi_Q$, classical special cases drop out in a few lines—even when the two quadratics fail to distinguish their roots.
+
+### Cyclic squares
+
+Suppose $Q_1 = Q_2 = Q_3 = Q_4 = Q \neq 0$, all four adjacent pairings equal $b$, and both diagonal pairings equal $d$, with $q = 1 - b^2/Q^2 \neq 0$. Then all four face spreads coincide ($S_1 = S_2 = S_3 = S_4 = S$), and the two quadratics coincide with candidate roots $2q^2$ and $4q^2S - 2q^2$ (merging only when $S = 1$). The two quadratics alone cannot pick between them, but the polynomial selects
+
+$$\mathcal{B}_{\mathrm{cyc}} = 4q^2S - 2q^2$$
+
+identically over every field with $\operatorname{char}(\mathbb{F}) \neq 2$, with no positivity or ordering assumptions.
+
+### Four collinear points on $\mathbb{P}^1(\mathbb{F})$
+
+For four non-null points $a_i = [x_i : y_i]$ on a projective line with non-degenerate binary form $F = (d : e : f)$ ($\Delta_F = df - e^2 \neq 0$) and $\det_{ij} = x_i y_j - x_j y_i$, all face quadreas vanish ($J_1 = 0$) and the splitting identity yields
+
+$$\mathcal{B}_{\mathrm{cyc}} = -\frac{2\Delta_F^2 \det_{12} \det_{23} \det_{34} \det_{41}}{Q_1 Q_2 Q_3 Q_4}.$$
+
+This requires **no distinctness and no non-null-side assumptions**, is manifestly $D_4$-invariant, and gives an explicit signed representative of
+
+$$\mathcal{B}_{\mathrm{cyc}}^2 = 4 q_{12} q_{23} q_{34} q_{41}$$
+
+(cf. Wildberger's projective quadruple quad relation in *One Dimensional Metrical Geometry*, Theorems 9–10). On Wildberger's §3.3 rational example $[1:0], [2:3], [4:-1], [3:5]$ with Euclidean form $x^2 + y^2$, it gives $\mathcal{B}_{\mathrm{cyc}} = -4830/3757$.
+
+### Lambert quadrilaterals
+
+For a planar quadrilateral $\overline{uvwz}$ with three right vertices $S_1 = S_2 = S_3 = 1$, edge quadrances $q(u,v) = q$ and $q(v,w) = p$, and $p, q, 1-p, 1-q, 1-pq \neq 0$, Wildberger's Lambert quadrilateral theorem gives $K_1 = K_2 = 0$, and both diagonal splittings agree on
+
+$$\mathcal{B}_{\mathrm{cyc}}(u, v, w, z) = \frac{pq(2 - p - q)}{1 - pq}.$$
+
+---
+
+## 3. What the $u_4$ Term Means: Reflections in $\mathbb{V}^4$
+
+In my recent $\mathfrak{sl}_2$, Krein-space, and $(3+1)$D Lorentz papers, the Pfaffian-type contraction
+
+$$u_4 = B_{12}B_{34} - B_{13}B_{24} + B_{14}B_{23}$$
+
+kept showing up in complementary identities with $\mathcal{B}_{\mathrm{cyc}}$. In 4D ambient space $\mathbb{V}^4$, it gets a direct geometric meaning in terms of orthogonal reflections.
+
+For each non-null vertex $a_i$, let $R_i(x) = x - \frac{2B(x, a_i)}{Q_i} a_i$ be the reflection negating $a_i$ and fixing $a_i^\perp$. Expanding $\operatorname{tr}(R_1 R_2 R_3 R_4)$ and comparing with the Leibniz expansion of the projective quadrume $\mathcal{V} = (\det G_4)/\Pi_Q$ gives the signature-independent identity:
+
+$$\frac{u_4^2}{Q_1 Q_2 Q_3 Q_4} = \frac{1}{4}\operatorname{tr}(R_1 R_2 R_3 R_4) + \mathcal{V},$$
+
+together with the complementary identity
+
+$$\mathcal{B}_{\mathrm{cyc}} + \frac{1}{4}\operatorname{tr}(R_1 R_2 R_3 R_4) = 1 - p_{13} - p_{24} + 2\mathcal{P}_{1234}.$$
+
+A few nice consequences fall straight out of this:
+
+- **Ordered pairing vs. unordered tetrahedron:** $u_4^2/\Pi_Q$ is projectively invariant, but depends on the chosen cyclic pairing of the four vertices; the three pairings need not give the same value on a tetrahedron.
+- **Unifying the planar and $(3+1)$D Lorentz identities:** When the points are coplanar, $\mathcal{V} = 0$ and this reduces to the planar complementary identity. In $(3+1)$D Lorentzian signature $(1,3)$ ([doi:10.5281/zenodo.25611713](https://doi.org/10.5281/zenodo.25611713)), $\mathcal{V} = -\det_4^2/\Pi_Q$, so
+  $$\mathcal{H}_4^{(3+1)} = \frac{u_4^2 + \det_4^2}{\Pi_Q} = \frac{u_4^2}{\Pi_Q} - \mathcal{V} = \frac{1}{4}\operatorname{tr}(R_1 R_2 R_3 R_4).$$
+  Over $\mathbb{R}$, when $\Pi_Q > 0$ (so the composite is orthochronous) and non-parabolic, the spinor product $P_4$ represents a screw motion of boost rapidity $L$ and rotation angle $\theta$ with $T(P_4)/\sqrt{\Pi_Q} = \pm \cosh\!\big((L + \delta\theta)/2\big)$.
+- **Self-polar diagonals:** If $a_1 \perp a_3$ and $a_2 \perp a_4$ ($p_{13} = p_{24} = 0$), the $2\mathcal{P}_{1234}$ term cancels completely, leaving $\mathcal{B}_{\mathrm{cyc}} = 1 - p_{12}p_{34} - p_{14}p_{23} + \mathcal{V}$.
+- **Sanity check on the standard $(1,3)$ Lorentzian frame:** For $Q = (1, -1, -1, -1)$ and orthogonal basis vectors, $R_0R_1R_2R_3 = -I_4$ gives $\frac{1}{4}\operatorname{tr} = -1$, while $\mathcal{V} = (-1)/(-1) = 1$, $u_4 = 0$, and $\mathcal{B}_{\mathrm{cyc}} = 2$, matching $2 + (-1) = 1$ and $0 = -1 + 1$.
+
+---
+
+## 4. The Dual Quadrume and the Richardson Constant
+
+If $u_4^2/\Pi_Q$ belongs to the ordered skew quadrilateral, what is the true 3D analogue of Wildberger's planar quadreal $\mathcal{L} = \mathcal{A}^2/(q_1 q_2 q_3)$? It is the **dual quadrume** $\mathcal{V}^*$.
+
+Assume the four vertices are non-null ($\Pi_Q \neq 0$), the tetrahedron is non-degenerate ($\det G_4 \neq 0$, hence $\mathcal{V} \neq 0$), and all four triangular faces are non-degenerate (all principal $3 \times 3$ minors $C_{ii} \neq 0$, so $A_i = C_{ii}/\prod_{j \neq i} Q_j \neq 0$). Letting $V$ be the matrix with rows $a_i$ and $B_0$ the matrix of the ambient bilinear form, the canonical dual face normals are the rows of
+
+$$N_{\mathrm{dual}} = (\det G_4)\, V^{-T} B_0^{-1},$$
+
+which satisfy $B(n_i, a_j) = (\det G_4)\delta_{ij}$ and have dual Gram matrix $G_4^* = (\det G_4)\operatorname{adj}(G_4)$. Taking the normalized determinant gives
+
+$$\mathcal{V}^* = \frac{\mathcal{V}^3}{A_1 A_2 A_3 A_4}.$$
+
+(Notice the clean distinction: the exact pairing normalization applies to the canonical representatives $n_i$, while the projective dual quadrume $\mathcal{V}^*$ is invariant under independent non-zero rescalings of them.)
+
+Assuming also $q_{ij} \neq 0$ for all $i < j$, and setting $E_{kl} = q_{kl}\mathcal{V}/(A_i A_j)$ (the projective dihedral spread), we immediately obtain
+
+$$\frac{E_{12}E_{34}}{q_{12}q_{34}} = \frac{E_{13}E_{24}}{q_{13}q_{24}} = \frac{E_{14}E_{23}}{q_{14}q_{23}} = \frac{\mathcal{V}^2}{A_1 A_2 A_3 A_4} = \frac{\mathcal{V}^*}{\mathcal{V}}.$$
+
+In the real flat-space scaling $a_i(\epsilon) = [\epsilon \vec{x}_i : 1]$ in signature $(+,+,+,-)$, we have $q_{ij} \sim -\epsilon^2 Q_{ij}$ (where $Q_{ij} = \|\vec{x}_i - \vec{x}_j\|^2$ is the affine Euclidean squared distance), $A_k \sim \frac{1}{4}\epsilon^4 \mathcal{A}_k$, and $\mathcal{V} \sim -\frac{1}{4}\epsilon^6 \mathcal{V}_{\mathrm{aff}}$, so
+
+$$\frac{\mathcal{V}^*}{\mathcal{V}} \sim \epsilon^{-4}\,\frac{16\mathcal{V}_{\mathrm{aff}}^2}{\mathcal{A}_1 \mathcal{A}_2 \mathcal{A}_3 \mathcal{A}_4} = \epsilon^{-4}\,\mathcal{R}.$$
+
+The leading flat-limit coefficient of $\mathcal{V}^*/\mathcal{V}$ is precisely the **Richardson constant** $\mathcal{R}$ from Notowidigdo and Wildberger's affine tetrahedron paper ([arXiv:1909.08814](https://arxiv.org/abs/1909.08814)). On the Lorentzian tetrahedron `STH1` from my July 2026 tetrahedron paper, $\mathcal{V} = -\frac{1445}{36}$ and $\mathcal{V}^2/(A_1A_2A_3A_4) = \frac{21675}{4241996}$, giving
+
+$$\mathcal{V}^* = -\frac{10440125}{50903952}.$$
+
+---
+
+## 5. Projective Skew Quadrance and Two Ways to Factor $\mathcal{V}$
+
+Take two opposite diagonal lines $L = \operatorname{span}(a_1, a_3)$ and $M = \operatorname{span}(a_2, a_4)$, assumed non-degenerate ($q_{13}, q_{24} \neq 0$). Writing $G_L = G_{\{1,3\}}$, $G_M = G_{\{2,4\}}$, and $C_{LR} = \begin{pmatrix} B_{12} & B_{14} \\ B_{32} & B_{34} \end{pmatrix}$, define
+
+$$N_{\mathrm{cross}} = G_L^{-1} C_{LR} G_M^{-1} C_{LR}^T, \qquad c = \frac{1}{2}\operatorname{tr} N_{\mathrm{cross}}, \qquad d_{\mathrm{cross}} = \det N_{\mathrm{cross}}.$$
+
+Then $N_{\mathrm{cross}}$ is similar to Wildberger's subspace cross matrix $C(L, M)$ (*KoG* 21, 2017), $I_2 - N_{\mathrm{cross}}$ is similar to $C(L, M^\perp)$, and the Schur complement of $G_M$ in $G_4$ gives
+
+$$\mathcal{V} = q_{13} q_{24} (1 - 2c + d_{\mathrm{cross}}) = q_{13} q_{24}\, d(L, M^\perp) = r_1 r_2\, q_{13} q_{24},$$
+
+where $r_1, r_2$ are the roots (in an algebraic closure of $\mathbb{F}$, or in $\mathbb{F}$ when the discriminant is a square) of
+
+$$t^2 - (1 + R_{\mathrm{skew}} - \kappa^2)t + R_{\mathrm{skew}} = 0,$$
+
+with $R_{\mathrm{skew}} = \mathcal{V}/(q_{13}q_{24})$ and
+
+$$\kappa^2 = d(L, M) = \frac{(B_{12}B_{34} - B_{14}B_{23})^2}{\Pi_Q\, q_{13} q_{24}}.$$
+
+*(Watch the sign: $\det C_{LR} = B_{12}B_{34} - B_{14}B_{23}$ flips the sign on $B_{14}B_{23}$ compared to $u_4$.)* Vieta's formulas give $(1 - r_1)(1 - r_2) = \kappa^2$ and $(r_1 + r_2)/2 = s(L, M) = 1 - c(L, M)$.
+
+### Common perpendiculars—and a subtle indefinite-signature trap
+
+When a root $r_k \in \mathbb{F}$ corresponds to an eigenvector of $C(P_L, P_M)$ with eigenvalue $\rho = 1 - r_k$ yielding a non-null $u \in L$, let $w = \Pi_M(u) \in M$. Then $u - w \perp M$, $w - \rho u \perp L$, $Q(w) = B(u, w) = \rho Q(u)$, and $Q(u - w) = r_k Q(u)$:
+
+- **If $r_k \neq 0$ and $\rho \neq 0$:** $[u] \in L$ and $[w] \in M$ are distinct non-null points spanning a non-degenerate common-perpendicular line with projective quadrance $q(u, w) = r_k$.
+- **If $\rho = 0$ ($r_k = 1$):** We get $Q(w) = 0$ and $B(u, w) = 0$. Over an indefinite form, that does **not** force $w = 0$! You can have a *non-zero null* vector $w \in L^\perp$ (we give an explicit counterexample in $\mathbb{R}^{2,2}$), and in either case $\det G_2(u, w) = 0$, so $\operatorname{span}(u, w)$ is degenerate.
+- **If $r_k = 0$ ($\rho = 1$):** $Q(u - w) = 0$ and $u - w \perp L + M$, so either the lines meet ($[u] = [w]$) or $u - w$ is a non-zero null radical vector.
+
+In the real flat-space limit (assuming the affine denominator $4Q_{13}Q_{24} - (Q_{12} + Q_{34} - Q_{14} - Q_{23})^2$ is non-zero), the small root recovers Notowidigdo and Wildberger's affine skew quadrance: $r_1 \sim -\epsilon^2 R_{13;24}$.
+
+### Two ways to factor the same quadrume
+
+Combining the skew-quadrance factorization with the face–altitude factorization $\mathcal{V} = A_k h_k$ (for any non-degenerate face $F_k = \operatorname{span}\{a_j : j \neq k\}$ with normal $n_k$ and altitude quadrance $h_k = 1 - q(a_k, n_k) = B(a_k, n_k)^2/(Q_k Q(n_k))$, which equals $q(a_k, \Pi_{F_k}(a_k))$ whenever $\Pi_{F_k}(a_k)$ is non-null) yields **Corollary 7.3**:
+
+$$A_k h_k = \mathcal{V} = r_1 r_2\, q_{13} q_{24}.$$
+
+The same invariant splits in two completely different ways:
+
+- **Face and height:** one triangle quadrea $A_k$, times the altitude quadrance $h_k$ from the opposite vertex.
+- **Two skew lines:** the opposite edge quadrances $q_{13}$ and $q_{24}$, times the two roots $r_1$ and $r_2$ (which are common-perpendicular quadrances under the conditions above).
+
+---
+
+## 6. Lean 4 Verification and Scope
+
+The Zenodo archive ships with a standalone, zero-import, Mathlib-free Lean 4 file (`lean/UHG_SkewQuad.lean`, compiled on `leanprover/lean4:v4.37.1`) and its captured output log (`verify/lean_output.txt`). All **20** audited declarations—16 general-field algebraic theorems over `Lean.Grind.Field` plus 4 exact `Rat` `decide +kernel` benchmarks—compile with zero errors, zero warnings, zero `sorryAx`, and depend only on Lean's standard axioms `[propext, Classical.choice, Quot.sound]`.
+
+As usual, the paper carefully separates what is formalized from what remains a paper proof. Most notably:
+
+- `skew_quad_Bcyc_splits_poly`, `skew_quad_Bcyc_splits`, `skew_quad_compat`, `skew_quad_unique_of_J_ne`, and `skew_quad_unique_of_K_zero` formalize Theorem 3.1 in full Gram generality (no $\det G_4 = 0$!).
+- `refl4_trace_u4_V` multiplies out the actual $4 \times 4$ reflection matrices for any diagonal bilinear form `sig`.
+- `dual_gram_eq_det_adj` and `dual_quadrume_eq_V3_div_As` verify the dual-normal and dual-quadrume algebra from supplied inverse/adjugate data; the dihedral-ratio identity and Corollary 7.3 ($A_k h_k = \mathcal{V} = r_1 r_2\, q_{13} q_{24}$) remain paper proofs.
+- `skew_quadrance_detcross` works directly on the Gram-coordinate matrix $N_{\mathrm{cross}}$, and `common_perp_of_skew_eig` is a conditional metric lemma (with an exact Euclidean $\mathbb{Q}^4$ witness in `bench_common_perp_witness`) rather than a formalization of the eigenvector-to-projection construction.
+
+---
+
+## 7. Errata Caught Along the Way
+
+While unifying these threads, we also documented three small errata from earlier papers:
+
+1. **2025 quadrangle paper** ([doi:10.5281/zenodo.17247907](https://doi.org/10.5281/zenodo.17247907)): Figures 2 and 4 omit the factor of $4$ on the right-hand side of the quadratic equations (the main text theorems are right).
+2. **July 2026 tetrahedron paper** ([doi:10.5281/zenodo.23270622](https://doi.org/10.5281/zenodo.23270622)): Section 2 defines non-degeneracy as "no non-zero isotropic vectors" (it should be $U \cap U^\perp = \{0\}$), Appendix A only checks the Gram factorization, and Notowidigdo–Wildberger (2021) should be cited.
+3. **Notowidigdo–Wildberger (2021)** ([arXiv:1909.08814v3](https://arxiv.org/abs/1909.08814)): Theorem 24 (p. 19) repeats the denominator of $R_{02;13}$ for $R_{03;12}$, and p. 22 prints a stray numerator factor $S_3$ in $s_{1;02}$ (it simplifies to $K_2/(K_1 + K_2)$ by their Theorem 11).
+
+---
+
+## Links & Related Posts
+
+- **This paper (Zenodo):** [https://doi.org/10.5281/zenodo.25697229](https://doi.org/10.5281/zenodo.25697229)
+- **Original 2025 quadrangle theorem (v5):** [doi:10.5281/zenodo.17247907](https://doi.org/10.5281/zenodo.17247907) (concept DOI: [10.5281/zenodo.17081213](https://doi.org/10.5281/zenodo.17081213))
+- **Projective quadrume & simplices:** [doi:10.5281/zenodo.21523417](https://doi.org/10.5281/zenodo.21523417)
+- **Projective trigonometry of the tetrahedron:** [doi:10.5281/zenodo.23270622](https://doi.org/10.5281/zenodo.23270622)
+- **Order-preserving pentagon quadrea:** [doi:10.5281/zenodo.25023770](https://doi.org/10.5281/zenodo.25023770)
+- **Cayley–unitriangular reduction:** [doi:10.5281/zenodo.25306951](https://doi.org/10.5281/zenodo.25306951)
+- **$(3+1)$D discrete Lorentz geometry:** [doi:10.5281/zenodo.25611713](https://doi.org/10.5281/zenodo.25611713)
