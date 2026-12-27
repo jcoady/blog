@@ -3,6 +3,7 @@
     "listing": "/physics.html",
     "items": [
       "/posts/finitist-krein-lean4-verification/index.html",
+      "/posts/uhg-roadmap-and-physics-connections/index.html",
       "/posts/finitist-krein-ghost-parity/index.html",
       "/posts/rational-lattice-gauge-theory/index.html",
       "/posts/sl2-anchor-to-cap-polygon/index.html",
@@ -33,7 +34,9 @@
   {
     "listing": "/math.html",
     "items": [
+      "/posts/skew-quadrilateral-quadrea/index.html",
       "/posts/finitist-krein-lean4-verification/index.html",
+      "/posts/uhg-roadmap-and-physics-connections/index.html",
       "/posts/finitist-krein-ghost-parity/index.html",
       "/posts/rational-lattice-gauge-theory/index.html",
       "/posts/sl2-anchor-to-cap-polygon/index.html",
@@ -74,7 +77,9 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/skew-quadrilateral-quadrea/index.html",
       "/posts/finitist-krein-lean4-verification/index.html",
+      "/posts/uhg-roadmap-and-physics-connections/index.html",
       "/posts/finitist-krein-ghost-parity/index.html",
       "/posts/rational-lattice-gauge-theory/index.html",
       "/posts/sl2-anchor-to-cap-polygon/index.html",
