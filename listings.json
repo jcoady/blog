@@ -34,6 +34,7 @@
   {
     "listing": "/math.html",
     "items": [
+      "/posts/3D-UHG-Tetrahedron/index.html",
       "/posts/skew-quadrilateral-quadrea/index.html",
       "/posts/finitist-krein-lean4-verification/index.html",
       "/posts/uhg-roadmap-and-physics-connections/index.html",
@@ -77,6 +78,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/3D-UHG-Tetrahedron/index.html",
       "/posts/skew-quadrilateral-quadrea/index.html",
       "/posts/finitist-krein-lean4-verification/index.html",
       "/posts/uhg-roadmap-and-physics-connections/index.html",
