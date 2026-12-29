@@ -1,0 +1,65 @@
+---
+title: "3D Universal Hyperbolic Geometry I: Tetrahedron Duality, Main Laws, and Congruence"
+author: "John D. Coady"
+date: "2026-12-28"
+categories: [universal-hyperbolic-geometry, rational-trigonometry, projective-geometry, lean4]
+description: "A new paper establishing the primal–dual dictionary, main laws, projective de Gua and tri-rectangular theorems, degree-16 coplanarity polynomial, and universal congruence criterion for projective tetrahedra over general fields."
+---
+
+I have just published **3D Universal Hyperbolic Geometry I: Tetrahedron Duality, Main Laws, and Congruence** on Zenodo:
+
+- **Paper & Lean 4 Archive:** [https://doi.org/10.5281/zenodo.25737199](https://doi.org/10.5281/zenodo.25737199)
+
+Two-dimensional Universal Hyperbolic Geometry (UHG) replaces distances, angles, and real-number limits with rational *quadrances* and *spreads* governed by point–line duality over an arbitrary field $\mathbb{F}$ with $\operatorname{char}(\mathbb{F}) \neq 2$. This paper extends that algebraic foundation to projective tetrahedra in $\mathbb{P}^3(\mathbb{F})$ equipped with a non-degenerate symmetric bilinear form $B$ on $\mathbb{V}^4$—synthesizing and completing earlier work on the [projective quadrume](https://doi.org/10.5281/zenodo.21523417), [tetrahedral trigonometry](https://doi.org/10.5281/zenodo.23270622), and [skew quadrilaterals and dual quadrumes](https://doi.org/10.5281/zenodo.25697229).
+
+## Highlights
+
+### 1. A Primal–Dual Dictionary and Unexpected Self-Dualities
+For a non-null, non-degenerate tetrahedron with non-degenerate faces, point–plane polarity ($a_k \leftrightarrow F_k^*$, $a_ia_j \leftrightarrow (a_ia_j)^\perp$) pairs the fundamental invariants cleanly:
+
+- Face quadrea $\leftrightarrow$ dual solid spread: $A_k^* = \mathcal{D}_k = \mathcal{V}^2 / \prod_{j \neq k} A_j$
+- Edge quadrance $\leftrightarrow$ opposite dihedral spread: $q_{ij}^* = E_{k\ell}$
+- Vertex solid spread $\leftrightarrow$ face quadreal: $\mathcal{S}_k^* = \mathcal{L}(F_k)$
+- Face spreads swap vertex and omitted-face indices: $S_{i;j\ell}^* = S_{k;j\ell}$
+
+Two packages turn out to be strictly **self-dual**: the altitude quadrances $h_k = \mathcal{V}/A_k = h_k^*$, and the entire skew-quadrance package $(c, s, \kappa^2, R_{\mathrm{skew}}, \{r_1, r_2\})$ for any chosen pair of non-degenerate opposite lines $(L, M)$ and their duals $(L^\perp, M^\perp)$.
+
+### 2. Main Laws in Three Dimensions
+The 2D Spread, Cross, and Dual Cross laws lift to both face planes and vertex links (with separate coplanar Triple Spread reductions), alongside the genuinely 3D laws: the dihedral ratio law, $\mathcal{D}_k/A_k = \mathcal{V}^*/\mathcal{V}$, the solid-spread ratio laws, the self-dual alternating-spreads law, and the self-dual two-way quadrume factorization
+
+$$A_k h_k = \mathcal{V} = r_1 r_2\, q_{13} q_{24}.$$
+
+The paper also notes a useful indefinite-signature subtlety in Wildberger's 2-line diagonal rule: stating the hypothesis as $M = L^\perp$ yields a one-line trace proof valid for every non-degenerate form $B$, whereas $c(L,M) = 0$ alone fails in Lorentzian $\mathbb{Q}^{3,1}$ (with an explicit counterexample giving $c(L,T)+c(M,T) = \tfrac{9}{5} \neq 1$).
+
+### 3. Projective de Gua and Tri-Rectangular Laws
+For a tetrahedron tri-rectangular at $a_4$ with leg quadrances $K_i = q_{4i}$ (elementary symmetric polynomials $\sigma_1, \sigma_2, \sigma_3$), the affine theorems of Notowidigdo and Wildberger deform cleanly without square roots:
+
+$$A_4 = A_1 + A_2 + A_3 - 2\mathcal{V}, \qquad E_{12} + E_{13} + E_{23} = 2 + h_4,$$
+
+$$\mathcal{D}_1 + \mathcal{D}_2 + \mathcal{D}_3 = 1 + 2h_4, \qquad \mathcal{D}_1 = E_{12} + E_{13} - 1,$$
+
+and the root-free solid-spread law
+
+$$1 - \mathcal{S}_1 - \mathcal{S}_2 - \mathcal{S}_3 = \frac{\mathcal{V}}{q_{12}q_{13}q_{23}}(2 - 3\sigma_1 + 2\sigma_2 - \sigma_3),$$
+
+along with their exact duals for tetrahedra having a self-polar orthogonal base face.
+
+### 4. Three Tiers of Projective Coplanarity
+In 3D UHG, coplanarity breaks naturally into three levels: the exact law $\mathcal{V} = 0$, the necessary (but not sufficient) vertex-link relation $A_{\mathrm{Arch}}(q_{41}A_1, q_{42}A_2, q_{43}A_3) = 4A_1A_2A_3$, and an explicit degree-16 sign-free necessary polynomial $\Phi_{\mathrm{copl}}(q_{12},\dots,q_{34}) = 0$. In the equilateral case this factors as $q^9(9q-8)(5q-4)^6 = 0$, catching the tetrahedral spread $q = \tfrac{8}{9}$ directly.
+
+### 5. Universal Congruence and the $C_4$ Surprise
+Indexing by the non-perpendicular edge graph $\Gamma_p$ (edges with $p_{ij} = 1 - q_{ij} \neq 0$) gives a constructive $\mathrm{O}(\mathbb{V}^4, B)$-congruence criterion across all 11 isomorphism classes of $\Gamma_p$ on four vertices—isolating a global square-class similitude obstruction that persists even for connected $\Gamma_p$ over $\mathbb{Q}$ and $\mathbb{F}_q$.
+
+One striking degeneracy is the $C_4$ self-polar-diagonal case ($p_{13} = p_{24} = 0$), where all four 3-cycles vanish so neither the six $q_{ij}$ nor the four $A_k$ can tell a flat square ($\mathcal{V} = 0$, $\mathcal{B}_{\mathrm{cyc}} = \tfrac{7}{8}$) from a non-degenerate skew tetrahedron ($\mathcal{V} = \tfrac{1}{4}$, $\mathcal{B}_{\mathrm{cyc}} = \tfrac{9}{8}$). A single 4-cycle invariant ($\mathcal{P}_{1234}$, $\mathcal{V}$, $\mathcal{B}_{\mathrm{cyc}}$, or the four-reflection trace) resolves the ambiguity.
+
+## Lean 4 Verification
+
+The Zenodo archive includes the full Overleaf source (`main.tex`, `README.md`), the standalone Lean 4 core formalization (`lean/UHG_3D_I.lean`), and the captured verification log (`verify/lean_output.txt`). On `leanprover/lean4:v4.37.1` with zero explicit imports, no Mathlib, zero `sorryAx`, and zero linter warnings, all **32 public declarations** (28 general-field theorems over `Lean.Grind.Field` and 4 exact `Rat` benchmarks via `decide +kernel`) depend solely on Lean's standard axioms `[propext, Classical.choice, Quot.sound]`. Exact scope boundaries separating machine-checked theorems from paper-level proofs are documented in Section 8 of the paper and in `README.md`.
+
+## Next Steps
+
+Two natural sequels follow directly: developing the theory of **ideal tetrahedra and 3D null trigonometry** on the celestial sphere $\mathbb{P}^1(\mathbb{F}[\delta])$ built in the [$(3+1)$D discrete Lorentz paper](https://doi.org/10.5281/zenodo.25611713) (including chiral $\mathbb{P}^1(\mathbb{F}_{p^2})$ Krein-space models starting at $p = 11$), and completing the interior/exterior classification and remaining Lean 4 bridges for all 11 graph classes of $\Gamma_p$.
+
+---
+
+**Citation:** John D. Coady, *3D Universal Hyperbolic Geometry I: Tetrahedron Duality, Main Laws, and Congruence*, Zenodo, December 28, 2026. [https://doi.org/10.5281/zenodo.25737199](https://doi.org/10.5281/zenodo.25737199).
