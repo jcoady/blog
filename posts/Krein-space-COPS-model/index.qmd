@@ -1,0 +1,102 @@
+---
+title: "Scale-Invariant Krein-Space Models in Universal Hyperbolic Geometry"
+subtitle: "Vertex half-turn products, closed-form triangle counts, and zero-Mathlib Lean 4 verification"
+author: "John D. Coady"
+date: "2026-12-29"
+categories: [pure-math, mathematical-physics, universal-hyperbolic-geometry, projective-geometry, finite-fields, Krein Space, lean-4]
+description: "An overview of Version 2 of the finitist Krein-space COPS model in Universal Hyperbolic Geometry—making every filter, observable, and inner product strictly projective, proving exact closed-form raw triangle counts, and verifying 29 theorems in Lean 4 core."
+format:
+  html:
+    toc: true
+    math: mathjax
+---
+
+I have published a new paper on Zenodo: **[*Scale-Invariant Finitist Krein-Space Models in Universal Hyperbolic Geometry: Vertex Half-Turn Products, Closed-Form Triangle Counts, and Lean 4 Verification*](https://doi.org/10.5281/zenodo.25464402)** (dated December 20, 2026).
+
+This work presents **Version 2** of the finitist indefinite Hermitian (Krein-space) Cyclic Oriented Polygonal Splines (COPS) model introduced in **Version 1**—see the previous blog post [*Ghost Parity Without the Continuum: A Finitist Krein-Space Model in Universal Hyperbolic Geometry*](https://jcoady.github.io/blog/posts/finitist-krein-ghost-parity/) and its associated Zenodo paper [*A Candidate Finitist Indefinite Hermitian Model with Ghost-Parity Symmetry*](https://doi.org/10.5281/zenodo.21464405) [1]. Both versions are built on N. J. Wildberger's **Universal Hyperbolic Geometry (UHG)** [3] as the underlying projective geometric framework over fields $\mathbb{F}$ of characteristic $\neq 2$ (primarily $\mathbb{F}_p$ with $p > 5$ and $p \equiv 3 \pmod 4$). Building directly on the audit of Version 1 [2], Version 2 removes every lift-dependent and pole-bearing component so that the entire model is strictly projective.
+
+
+## Three Upgrades Over Version 1
+
+Version 1 [1] established COPS states on a null-free orthic conic $K \subset \mathbb{P}^2(\mathbb{F}_p)$, a ghost-parity operator $\mathcal{G}$, and a Cayley-transformed propagator $U = (I - \delta H)(I + \delta H)^{-1}$ over the quadratic extension $\mathbb{F}_p[\delta] \cong \mathbb{F}_{p^2}$ ($\delta^2 = -1$). Version 2 resolves its three structural bottlenecks at the definition level:
+
+1. **Projective edge filters.** Instead of testing $Q(L_{i,i+1}) = 1$ on raw cross-product joins (which rescales as $\lambda^2$ under vertex lifts), all edge filters use the UHG **pair quadrance**
+   $$q(u,v) = 1 - \frac{B(u,v)^2}{Q(u)Q(v)},$$
+   where $Q(x,y,z) = x^2 + y^2 - z^2$ and $B(u,v) = u_1v_1 + u_2v_2 - u_3v_3$. We take the unfiltered `raw` model as primary, alongside optional projective filters `q != 0`, `q != 1`, and `q not in {0, 1}`.
+
+2. **Vertex half-turn products.** Replacing Wildberger's affine Cap map used in Version 1 [1] (which had a pole at $Q(L) = 1$ and induced squared rotations $\rho^2$ [2]), each polygon $\gamma = \langle H_1, \dots, H_N \rangle$ is assigned its ordered anchor-matrix product
+   $$P_\gamma = M(H_1) M(H_2) \cdots M(H_N), \qquad M(x,y,z) = \begin{pmatrix} x & y+z \\ y-z & -x \end{pmatrix} \in \mathfrak{sl}_2(\mathbb{F}),$$
+   with half-spread invariant
+   $$\mathcal{H}_N(\gamma) = 1 - p(\operatorname{Ad}(P_\gamma)) = \frac{T(P_\gamma)^2}{\det P_\gamma}, \qquad T(X) = \tfrac{1}{2}\operatorname{tr}(X).$$
+   For non-null vertices, $\det P_\gamma = (-1)^N \prod Q(H_i) \neq 0$, so there are no poles and no $\rho^2$ squaring. Even better:
+   - For **triangles ($N = 3$)**, $\mathcal{H}_3(a,b,c) = \mathcal{A}(a,b,c)$—unifying Version 1's previously separate gauge and gravity potentials into the UHG triangle quadrea.
+   - For **quadrangles ($N = 4$)**, $\mathcal{H}_4(a,b,c,d) = \dfrac{u_4^2}{Q(a)Q(b)Q(c)Q(d)}$, a $D_4$-invariant Pfaffian formula with $u_4 = B(a,b)B(c,d) - B(a,c)B(b,d) + B(a,d)B(b,c)$.
+
+3. **Standard textbook Krein inner product.** Defining $\langle \gamma_j | \gamma_k \rangle = \delta_{jk}$ and $[\gamma_j, \gamma_k]_{\mathcal{K}} = \langle \gamma_j | \mathcal{G} | \gamma_k \rangle = \varepsilon_k \delta_{jk}$ (with parity $\varepsilon_k = \prod \operatorname{sgn}_p(Q(H_i))$) eliminates both lift dependence and the termwise $\varepsilon_k^2 = +1$ cancellation present in Version 1's weighted form [1, 2]. All nontrivial triangle geometry now lives in the potential $\mathbf{W}_{kk} = \mathcal{H}_3(\gamma_k) = \mathcal{A}(\gamma_k)$.
+
+The dynamical backbone carries over cleanly: the propagator satisfies $[G, U] = 0$, $U^\dagger U = U U^\dagger = I$, $U^\dagger G U = G$, column norm-weight conservation, exact recursive path-amplitude expansion for all $t \ge 0$, and globally well-defined unit-norm rational Cayley phases whenever $-1$ is a non-square.
+
+## Closed-Form Triangle Counts and Conjecture 1
+
+Using $\mathrm{PGO}(3, \mathbb{F}_p)$ transitivity on each sign class in $\mathbb{P}^2(\mathbb{F}_p) \setminus C$ and counting collinear triples along polar-indexed lines through canonical representatives $[1:0:0]$ and $[0:0:1]$, the paper proves exact closed-form counts for the unfiltered (`raw`) model for **every prime $p \equiv 3 \pmod 4$** (including $p = 3$).
+
+For any non-null point $v$ of sign $s = \operatorname{sgn}_p(Q(v)) \in \{\pm 1\}$:
+$$\begin{aligned}
+c_p^{\mathrm{same}}(s)   &= \frac{(p-s)\bigl(p^3+(3s-1)p^2-4sp-1\bigr)}{8}, \\
+c_p^{\mathrm{mixed}}(s)  &= \frac{(p-s)\bigl(p^3-(s+1)p^2-1\bigr)}{8}, \\
+c_p^{\mathrm{parity}}(s) &= \frac{(p^2-1)(p^2-p-s)}{4}.
+\end{aligned}$$
+
+Three immediate consequences fall out:
+
+- **Conjecture 1(1) holds unconditionally** for the `raw` model across all $p \equiv 3 \pmod 4$: both $c_p^{\mathrm{same}}(s) > 0$ and $c_p^{\mathrm{parity}}(s) > 0$.
+- **Universal mod-$p$ residues:**
+  $$s\,c_p^{\mathrm{parity}}(s) \equiv \frac{1}{4} \pmod p, \qquad s\,c_p^{\mathrm{same}}(s) \equiv s\,c_p^{\mathrm{mixed}}(s) \equiv \frac{1}{8} \pmod p.$$
+- **Legendre-sign form of Conjecture 1(2) (unit-weight) is false for $s = -1$:** Because $\operatorname{sgn}_p(4^{-1}) = +1$ universally, $\operatorname{sgn}_p([\hat{\mathcal{Q}}(v), \hat{\mathcal{Q}}(v)]_{\mathcal{K}}) = +1$ cannot match $s = -1$. (As ordinary positive integers, $\operatorname{sgn}_{\mathbb{Z}}(s\,c_p^{\mathrm{parity}}(s)) = s$ trivially; Version 1's weighted formulation [1] is not addressed here.)
+
+## Exact $\mathbb{F}_7$ Snapshots
+
+On the balanced orthic conic $K : xy + xz + 2yz \equiv 0 \pmod 7$ ($8$ non-null points, $4$ residue / $4$ non-residue), Lean 4 kernel-checks every projective filter model:
+
+| Polygon | Filter | $D$ | $D_+ / D_-$ | Notes |
+| :--- | :--- | ---: | :---: | :--- |
+| $N=3$ | `raw` | $56$ | $28 / 28$ | Degrees $\{3:8,\, 7:48\}$; lift-inv., $\mathcal{H}_3 = \mathcal{A}$, PQ |
+| $N=3$ | `q != 0` | $40$ | $24 / 16$ | Lift-inv., $\mathcal{H}_3 = \mathcal{A}$, PQ |
+| $N=3$ | `q != 1` | $24$ | $12 / 12$ | Lift-inv., $\mathcal{H}_3 = \mathcal{A}$, PQ |
+| $N=3$ | `q not in {0,1}` | $18$ | $12 / 6$ | Lift-inv., $\mathcal{H}_3 = \mathcal{A}$, PQ |
+| $N=4$ | `raw` | $210$ | $114 / 96$ | $\mathcal{H}_4$ Pfaffian invariant; lift-inv. |
+| $N=4$ | `q not in {0,1}` | $44$ | $20 / 24$ | $\mathcal{H}_4$ Pfaffian invariant; lift-inv. |
+
+Lean also checks the `raw` closed-form counts on $[1:0:0]$ ($309, 183, 492$) and $[0:0:1]$ ($174, 342, 516$), and verifies strict `q not in {0,1}` Conjecture 1(1) existence across all $49$ non-null points of $\mathbb{P}^2(\mathbb{F}_7) \setminus C$. Companion Python scripts extend the checks to $p = 3, 11, 19, 23$, non-raw degree multisets, and coupling admissibility.
+
+## Lean 4 Verification (Zero Imports, Zero Mathlib)
+
+The standalone artifact `UHG_Krein_v2.lean` compiles cleanly on Lean `v4.37.1` with **no explicit imports, no Mathlib, zero errors, and zero `sorryAx`**. Auditing all **29 declarations** with `#print axioms` yields:
+
+- **20 declarations** (Module A and most of Module B): `[propext, Classical.choice, Quot.sound]`
+- **1 declaration** (`std_exact_path_expansion`): `[propext]` only
+- **3 declarations** (Module C): `[propext, Classical.choice]`
+- **5 declarations** (Module C): **no axioms at all**
+
+::: {.callout-note collapse="false"}
+## Scope Note
+The Lean formalization proves the general-field algebraic identities over `Lean.Grind.Field` (including `q_pair_scale_inv`, `H3_eq_quadrea`, `H4_pfaffian_and_D4`, `std_krein_decomposition`, `propagator_unitary_and_krein_isometry`, `prop5_equivariance_parity`, and the polynomial form of the count identities), individual ring/involution laws on `QuadExt F`, and exact standalone $\mathbb{F}_7$ kernel checks. The combinatorial counting proof itself, non-raw $p = 7$ degree multisets, coupling admissibility, conic non-degeneracy, and the $p = 11, 19, 23$ benchmarks remain paper-proved and/or Python-verified.
+:::
+
+## What's Next
+
+With Version 2's scale-invariant framework stabilized, four natural next steps are on the roadmap:
+
+1. Computing and Lean-certifying characteristic-polynomial spectra for the balanced `raw` ($D = 56$) and `q != 1` ($D = 24$) models over $\mathbb{F}_7$.
+2. Finding closed-form counting polynomials for the filtered spaces (`q != 1`, `q not in {0, 1}`) and for $N = 4$ quadrangles.
+3. Coupling the Krein-space model to curved $K_4 / K_5$ networks and rational Fock–Goncharov parabolic shear coordinates.
+4. Lifting the $2 \times 2$ dihedron/Cayley machinery to $\mathrm{SL}(2, \mathbb{F}_p[\delta])$ for $(3+1)$-dimensional discrete Lorentz geometry.
+
+---
+
+## References
+
+1. **Version 1 (Krein-Space Model):** J. D. Coady, *A Candidate Finitist Indefinite Hermitian Model with Ghost-Parity Symmetry*, Zenodo, Version 4 (September 29, 2026). <https://doi.org/10.5281/zenodo.21464405> — Blog overview: [*Ghost Parity Without the Continuum: A Finitist Krein-Space Model in Universal Hyperbolic Geometry*](https://jcoady.github.io/blog/posts/finitist-krein-ghost-parity/).
+2. **Version 1 Audit:** J. D. Coady, *The Finitist UHG Krein-Space Model: Anchor-to-Cap Composition, Piecewise Edge Transport, Errata, and Lean 4 Verification*, Zenodo (December 19, 2026). <https://doi.org/10.5281/zenodo.25437058>.
+3. **Underlying Framework (UHG):** N. J. Wildberger, *Universal Hyperbolic Geometry I: Trigonometry*, *Geometriae Dedicata* **163** (2013), 215–274. <https://arxiv.org/abs/0909.1377>.
+4. **This Paper (Version 2):** J. D. Coady, *Scale-Invariant Finitist Krein-Space Models in Universal Hyperbolic Geometry: Vertex Half-Turn Products, Closed-Form Triangle Counts, and Lean 4 Verification*, Zenodo (December 20, 2026). <https://doi.org/10.5281/zenodo.25464402>.
