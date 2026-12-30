@@ -1,0 +1,75 @@
+---
+title: "(3+1)-Dimensional Discrete Lorentz Gauge Theory over SL(2, F[δ])"
+description: "A high-level overview of lifting Universal Hyperbolic Geometry lattice gauge theory from (2+1)D to (3+1)D Minkowski space, with norm-one screw holonomies, curved K5/K6 witnesses, chiral trace identities, and standalone Lean 4 verification."
+author: "John D. Coady"
+date: "2026-12-30"
+categories: [pure-math, mathematical-physics]
+format:
+  html:
+    toc: true
+    math: mathjax
+---
+
+I have published a new paper on Zenodo extending discrete rational lattice gauge theory in Universal Hyperbolic Geometry (UHG) from $(2+1)$ dimensions to $(3+1)$-dimensional Minkowski space of signature $(1,3)$:
+
+> **(3+1)-Dimensional Discrete Lorentz Gauge Theory via $\mathrm{SL}(2, \mathbb{F}[T]/(T^2+1))$: Edge-Covariant Gram Matrices, Norm-One Screw Loops, and Curved 4-Complexes**  
+> Available on Zenodo: [https://doi.org/10.5281/zenodo.25800847](https://doi.org/10.5281/zenodo.25800847)
+
+The paper builds an algebraic gauge theory over $\mathrm{SL}(2, \mathbb{F}[\delta])$, where $\mathbb{F}[\delta] = \mathbb{F}[T]/(T^2+1)$ ($\delta^2 = -1$) over any field $\mathbb{F}$ with $\operatorname{char}(\mathbb{F}) \neq 2$. Because $\mathbb{F}[\delta]$ is a field when $-1$ is a non-square (such as $\mathbb{Q}$ and $\mathbb{F}_p$ with $p \equiv 3 \pmod 4$) and a split algebra with zero divisors otherwise, all invertibility hypotheses are tracked explicitly via the norm $N_{\mathrm{ext}}(a + b\delta) = a^2 + b^2$.
+
+## Key Ideas and Results
+
+### 1. Edge Symmetry vs. Vertex-Gauge Invariance
+
+Using the standard $\mathrm{Herm}_2(\mathbb{F}[\delta]) \leftrightarrow \mathbb{F}^4$ dictionary with right spin action $\operatorname{spinAct}(P, X) = P^\dagger X P$, each edge $(i \to j)$ carries a transport matrix $P_{ij}$ and pairs vertex anchors $a_i, a_j \in \mathbb{F}^4$ through the edge-covariant Gram matrix
+
+$$G^{\mathrm{conn}}_{ij} = B_{1,3}\!\big(a_i \Lambda(P_{ij}),\, a_j\big) = T\!\left(P_{ij}^\dagger X(a_i) P_{ij}\operatorname{adj}(X(a_j))\right).$$
+
+Lifting from $\mathrm{GL}(2, \mathbb{F})$ in $(2+1)$D to $\mathrm{SL}(2, \mathbb{F}[\delta])$ in $(3+1)$D cleanly separates two norm conditions:
+
+- **Edge symmetry** holds unconditionally under adjugate reversal $P_{ji} = \operatorname{adj}(P_{ij})$, and universally requires $N_{\mathrm{ext}}(\det_2 P_{ij}) = 1$ under inverse reversal $P_{ji} = P_{ij}^{-1}$.
+- **Local vertex-gauge invariance** holds universally, for arbitrary admissible vertex anchors, on the maximal determinant-norm-one subgroup $\mathcal{G}_{\mathrm{unit}} = \{g \in \mathrm{GL}(2, \mathbb{F}[\delta]) : N_{\mathrm{ext}}(\det_2 g) = 1\}$.
+
+Working in the natural determinant-one subgroup $\mathrm{SL}(2, \mathbb{F}[\delta]) \subset \mathcal{G}_{\mathrm{unit}}$ unifies both reversal conventions and preserves reality, symmetry, local gauge invariance, and arbitrary-$k$ open-path and closed-loop trace invariance.
+
+### 2. The 4D Half-Spread and Norm-One Screw Loops
+
+The base-field-valued 4D Lorentz half-spread is
+
+$$p_4(\Lambda(U)) = \frac{4 - \operatorname{tr}(\Lambda(U))}{4} = 1 - N_{\mathrm{ext}}(T(U)) \in \mathbb{F},$$
+
+where $T = \frac{1}{2}\operatorname{tr}$. On admissible complexified Riemann–Silberstein caps $U = \operatorname{ca}(A(\mathbf{e}, \mathbf{b}))$ (with $N_{\mathrm{ext}}(1 - \mathcal{Q}_{\mathrm{rs}}) \neq 0$), we show that
+
+$$p_4(\Lambda(U)) = 0 \iff \mathbf{e}^2 = \mathbf{b}^2.$$
+
+When $\mathbf{e} \cdot \mathbf{b} = 0$, this produces unipotent elements; when $\mathbf{e} \cdot \mathbf{b} \neq 0$, it produces genuinely non-unipotent screw representatives (loxodromic over $\mathbb{R}$). Over $\mathbb{F}_p$ with $p \equiv 3 \pmod 4$, the norm-one subgroup of $\mathbb{F}_{p^2}^\times$ has order $p+1$, yielding $p-1$ distinct non-real norm-one spin half-traces beyond $w = \pm 1$ (pairing into $(p-1)/2$ sign-identified classes under $w \sim -w$ when passing to Lorentz transformations).
+
+### 3. Universal Spacelike-Anchor Realization
+
+Over $\mathbb{R}$, a timelike anchor $e_0 = (1,0,0,0)$ satisfies $B_{1,3}(e_0\Lambda(P), e_0) = \frac{1}{2}\sum |P_{ij}|^2 \ge 1$ for $P \in \mathrm{SL}(2,\mathbb{C})$ and cannot reach arbitrary real values. Switching to the spacelike anchor $e_3 = (0,0,0,1)$ yields a closed-form edgewise realization $S_u^{(3,1)} = \operatorname{ca}(A_u) \in \mathrm{SL}(2, \mathbb{F})$ for every $u \neq 7 \cdot 1_{\mathbb{F}}$, while the excluded pole $u = 7 \cdot 1_{\mathbb{F}}$ is realized by the null-bivector unipotent cap
+
+$$U_7 = \operatorname{ca}\!\begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 4 \\ 0 & 1 \end{pmatrix}.$$
+
+Because edge transports are chosen independently, this realizes arbitrary symmetric matrices with diagonal $-1$ as $G^{\mathrm{conn}}$—without imposing flatness.
+
+### 4. Flatness Bounds vs. Curved $K_5$ and $K_6$ Witnesses
+
+Proving $\ker(\Lambda|_{\mathrm{SL}}) = \{\pm I_2\}$ explicitly (including when $\mathbb{F}[\delta]$ splits) shows that adjoint flatness on $K_n$ reduces edge transports to pure gauge up to central signs and forces $\operatorname{rank}(G^{\mathrm{conn}}) \le 4$. Two explicit curved witnesses sit outside this bound:
+
+- **Curved unipotent $K_5$:** Using only $I_2$ and the null-bivector cap $U_{\mathrm{null}} = \bigl(\begin{smallmatrix} 1 & 2 \\ 0 & 1 \end{smallmatrix}\bigr)$ gives $G^{\mathrm{conn}} = -C(1,1,-1,-1,1)$, with all five principal $4\times 4$ minors zero and $\det_5 = -16 \neq 0$. Every triangle holonomy satisfies $p_4 = 0$ (four identity, six non-identity unipotent)—a sharp counterexample showing that vanishing $p_4$ on every triangle does *not* imply flatness.
+- **Curved uniform $\operatorname{ca}$ $K_6$:** Placing $S_{1/4}^{(3,1)}$ on every edge of $K_6$ (for $\operatorname{char}(\mathbb{F}) \notin \{2,3,5\}$) gives $G^{\mathrm{conn}} = -\frac{5}{4}I_6 + \frac{1}{4}J_6$, with all six principal $5\times 5$ minors zero and $\det_6 = -\frac{3125}{4096} \neq 0$ (genuine matrix rank $6$, spurious as a flat 4D Gram matrix). No member of the eight-element symmetric $\{\pm 1\}$-circulant $K_6$ family with diagonal $-1$ satisfies this obstruction over $\mathbb{Q}$.
+
+### 5. Chiral Trace Identities and Tetrahedral Bianchi Identity
+
+Both the Mandelstam skein identity and the $3$-loop Fricke–Klein trace identity lift cleanly to $\mathrm{SL}(2, \mathbb{F}[\delta])$, where the orientation-reversal split $T(H) - T(H_{\mathrm{rev}}) \in \mathbb{F}[\delta]$ now carries an imaginary chiral component. On tetrahedral boundaries ($K_4$), the four vertex-$0$-based face holonomies satisfy an exact non-abelian Bianchi identity, verified in Python across all $15$ tetrahedral $3$-faces of the minimal closed $4$-sphere $\partial\Delta^5$.
+
+## Verification & Reproducibility
+
+The Zenodo deposit includes the manuscript PDF, LaTeX source, exact-arithmetic Python checks, captured build/run logs, and a standalone Lean 4 core formalization:
+
+- **Lean 4 (`lean/UHG_Lorentz4D_Gauge.lean`):** Compiles cleanly on `leanprover/lean4:v4.37.1` with no explicit imports, no Mathlib, zero `sorryAx`, and zero linter warnings. It contains **29 audited public declarations**: 28 depending only on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and 1 completely axiom-free (`bench_f7_f11_K5_K6_dets`). Formalization scope boundaries (such as paper-level proofs for the spin-kernel lemma and arbitrary-$n$ rank bound, explicit determinant/recurrence checks for $K_5$/$K_6$, and the intermediate Fricke–Klein discriminant) are explicitly documented in Section 7 of the paper and in `README.md`.
+- **Python (`scripts/explore_lorentz4d_gauge.py`):** Standard-library-only exact arithmetic verifying gauge invariance, screw witnesses, $K_5$/$K_6$ minors and determinants, Fricke–Klein splits, and all $15/15$ tetrahedral Bianchi checks on $\partial\Delta^5$ over $\mathbb{Q}[\delta]$, $\mathbb{F}_7[\delta] \cong \mathbb{F}_{49}$, and $\mathbb{F}_{11}[\delta] \cong \mathbb{F}_{121}$.
+
+---
+
+*Paper, source archive, Lean 4 formalization, and verification logs:* [https://doi.org/10.5281/zenodo.25800847](https://doi.org/10.5281/zenodo.25800847)
