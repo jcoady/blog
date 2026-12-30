@@ -72,4 +72,5 @@ The Zenodo deposit includes the manuscript PDF, LaTeX source, exact-arithmetic P
 
 ---
 
+
 *Paper, source archive, Lean 4 formalization, and verification logs:* [https://doi.org/10.5281/zenodo.25800847](https://doi.org/10.5281/zenodo.25800847)
