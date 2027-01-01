@@ -2,7 +2,7 @@
 title: "(3+1)-Dimensional Discrete Lorentz Gauge Theory over SL(2, F[δ])"
 description: "A high-level overview of lifting Universal Hyperbolic Geometry lattice gauge theory from (2+1)D to (3+1)D Minkowski space, with norm-one screw holonomies, curved K5/K6 witnesses, chiral trace identities, and standalone Lean 4 verification."
 author: "John D. Coady"
-date: "2026-12-30"
+date: "2026-12-31"
 categories: [pure-math, mathematical-physics]
 format:
   html:
@@ -63,14 +63,17 @@ Proving $\ker(\Lambda|_{\mathrm{SL}}) = \{\pm I_2\}$ explicitly (including when 
 
 Both the Mandelstam skein identity and the $3$-loop Fricke–Klein trace identity lift cleanly to $\mathrm{SL}(2, \mathbb{F}[\delta])$, where the orientation-reversal split $T(H) - T(H_{\mathrm{rev}}) \in \mathbb{F}[\delta]$ now carries an imaginary chiral component. On tetrahedral boundaries ($K_4$), the four vertex-$0$-based face holonomies satisfy an exact non-abelian Bianchi identity, verified in Python across all $15$ tetrahedral $3$-faces of the minimal closed $4$-sphere $\partial\Delta^5$.
 
+## Relation to Prior Frameworks
+
+This post focuses on the *algebraic and kinematic* structure of discrete $(3+1)$D Lorentz connections. Its ingredients sit inside well-established classical traditions: Penrose–Rindler two-spinors ($\mathrm{SL}(2,\mathbb{C}) \to \mathrm{SO}^+(1,3)$), finite-field Minkowski/Lorentz geometry (Järnefelt, Kustaanheimo, Coish, Joos, Beltrametti–Blasi, and Nambu—where the order-$(p+1)$ norm-one subgroup in $\mathbb{F}_{p^2}^\times$ already appears), Fricke–Klein trace algebras, Wilson lattice gauge theory, Regge/spin-foam kinematics, and Cayley–Menger Gram-matrix embedding tests. What this paper adds is a unified, square-root-free UHG formulation over arbitrary fields ($\operatorname{char}(\mathbb{F}) \neq 2$), explicit curved $K_5$ and uniform $K_6$ witnesses linking edge-covariant Gram ranks to curvature, and core-only Lean 4 verification of the underlying algebraic identities.
+
 ## Verification & Reproducibility
 
 The Zenodo deposit includes the manuscript PDF, LaTeX source, exact-arithmetic Python checks, captured build/run logs, and a standalone Lean 4 core formalization:
 
-- **Lean 4 (`lean/UHG_Lorentz4D_Gauge.lean`):** Compiles cleanly on `leanprover/lean4:v4.37.1` with no explicit imports, no Mathlib, zero `sorryAx`, and zero linter warnings. It contains **29 audited public declarations**: 28 depending only on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and 1 completely axiom-free (`bench_f7_f11_K5_K6_dets`). Formalization scope boundaries (such as paper-level proofs for the spin-kernel lemma and arbitrary-$n$ rank bound, explicit determinant/recurrence checks for $K_5$/$K_6$, and the intermediate Fricke–Klein discriminant) are explicitly documented in Section 7 of the paper and in `README.md`.
+- **Lean 4 (`lean/UHG_Lorentz4D_Gauge.lean`):** Compiles cleanly on `leanprover/lean4:v4.37.1` with no explicit imports, no Mathlib, zero `sorryAx`, and zero linter warnings. It contains **29 audited public declarations**: 28 depending only on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and 1 completely axiom-free (`bench_f7_f11_K5_K6_dets`). Formalization scope boundaries (such as paper-level proofs for the spin-kernel lemma and arbitrary-$n$ rank bound, explicit determinant/recurrence checks for $K_5$/$K_6$, and the intermediate Fricke–Klein discriminant) are explicitly documented in Section 8 of the paper and in `README.md`.
 - **Python (`scripts/explore_lorentz4d_gauge.py`):** Standard-library-only exact arithmetic verifying gauge invariance, screw witnesses, $K_5$/$K_6$ minors and determinants, Fricke–Klein splits, and all $15/15$ tetrahedral Bianchi checks on $\partial\Delta^5$ over $\mathbb{Q}[\delta]$, $\mathbb{F}_7[\delta] \cong \mathbb{F}_{49}$, and $\mathbb{F}_{11}[\delta] \cong \mathbb{F}_{121}$.
 
 ---
-
 
 *Paper, source archive, Lean 4 formalization, and verification logs:* [https://doi.org/10.5281/zenodo.25800847](https://doi.org/10.5281/zenodo.25800847)
