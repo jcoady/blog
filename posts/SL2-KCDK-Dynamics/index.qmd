@@ -1,0 +1,111 @@
+---
+title: "Putting (3+1)D Discrete Lorentz Geometry in Motion"
+subtitle: "Non-Abelian Kick–Cayley-Drift–Kick Dynamics over SL(2, F[T]/(T²+1))"
+author: "John D. Coady"
+date: "2027-01-01"
+categories: [UHG, Lattice Gauge Theory, Lorentz Geometry, Lean 4, Rational Trigonometry]
+description: "Lifting exact, reversible kick–Cayley-drift–kick dynamics onto SL(2, F[δ]): a quadratic rational p₄ plaquette invariant, symplectic matter coupling, Gauss preservation, and core-only Lean 4 verification."
+format:
+  html:
+    toc: true
+    math: mathjax
+---
+
+In [(3+1)-D Discrete Lorentz Gauge Theory](https://jcoady.github.io/blog/posts/(3+1)-D-Discrete-Lorentz-Gauge-Theory/) ([doi:10.5281/zenodo.25800847](https://doi.org/10.5281/zenodo.25800847)), we built the *static* stage for discrete $(3+1)$-dimensional Lorentz gauge theory over $\mathrm{SL}(2, \mathbb{F}[\delta])$ ($\mathbb{F}[\delta] \equiv \mathbb{F}[T]/(T^2+1)$, $\delta^2 = -1$, $\operatorname{char}(\mathbb{F}) \neq 2$). After stepping back to map out the bigger picture in [UHG Physics Connections](https://jcoady.github.io/blog/posts/UHG-Physics-Connections/), the next logical step was to put that stage in motion.
+
+The resulting preprint is now up on Zenodo:
+
+> **Non-Abelian Kick–Cayley-Drift–Kick Dynamics over $\mathrm{SL}(2, \mathbb{F}[T]/(T^2+1))$: Exact Gauss Preservation, $p_4$ Plaquette Forces, and Lean 4 Verification**  
+> DOI: [https://doi.org/10.5281/zenodo.25881436](https://doi.org/10.5281/zenodo.25881436)
+
+Here is a concise summary of what changed, what was proved and tested, and—just as importantly—what this does and does not claim.
+
+## 1. The Right Quadratic Plaquette Invariant: $p_4$
+
+Earlier $(2+1)$D Krein-space models used the squared trace defect $(1 - T(H))^2$, which behaves like field strength to the *fourth* power ($\approx \theta^4/4$) at weak field—too flat for standard Maxwell or Yang–Mills dynamics.
+
+On $\mathrm{SL}(2, \mathbb{F}[\delta])$, the 4D Lorentz half-spread $p_4(\Lambda(U)) = 1 - N_{\mathrm{ext}}(T(U))$ turns out to be the exact rational analogue of the Minkowski field invariant $\mathbf{b}^2 - \mathbf{e}^2$. For any admissible complexified Riemann–Silberstein anchor $A(\mathbf{e}, \mathbf{b})$ with $N_{\mathrm{ext}}(1 - \mathcal{Q}_{\mathrm{rs}}) \neq 0$,
+
+$$
+p_4\big(\Lambda(\operatorname{ca}(A(\mathbf{e}, \mathbf{b})))\big)
+= \frac{4(\mathbf{b}^2 - \mathbf{e}^2)}{(1 - \mathbf{e}^2 + \mathbf{b}^2)^2 + 4(\mathbf{e}\cdot\mathbf{b})^2}.
+$$
+
+No square roots, no trig, and no exponentials: at weak field it is genuinely quadratic ($4(\mathbf{b}^2 - \mathbf{e}^2) + O(\varepsilon^4)$), and over $\mathbb{Q}$ and $\mathbb{R}$ (with their usual orderings) the denominator is strictly positive, so $p_4$ is globally sign-locked to $\mathbf{b}^2 - \mathbf{e}^2$. That also gives a clean physical reading of why the curved null-unipotent $K_5$ witness from the December 31 paper has $p_4 = 0$ on every triangle: a quadratic $\mathbf{b}^2 - \mathbf{e}^2$ action naturally vanishes on null and balanced-screw faces.
+
+## 2. Boost-Safe Matter Coupling and Hamiltonian Structure
+
+In ordinary $\mathrm{SU}(2)$ lattice models, the Hermitian norm $\phi_i^\dagger \phi_i$ is gauge-invariant because $P^\dagger P = I_2$. Under Lorentz boosts in $\mathrm{SL}(2, \mathbb{F}[\delta])$, that fails.
+
+To keep local $\mathrm{SL}(2, \mathbb{F}[\delta])$ invariance exact, we replace $\phi_i^\dagger$ with a **symplectic spinor doublet** $(\phi_i, \chi_i)$ paired through $\tilde{v} = v^T J$ ($J = \bigl(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\bigr)$), which satisfies
+
+$$
+(g^{-1} v)^T J = \tilde{v}\,g \qquad \text{for all } g \in \mathrm{SL}(2, \mathbb{F}[\delta]).
+$$
+
+Along the unitary $\mathrm{SU}(2, \mathbb{F}[\delta])$ real-form slice (compact over $\mathbb{R}$),
+
+$$
+\chi_i = J\overline{\phi_i}, \qquad
+\pi_i^\chi = J\overline{\pi_i^\phi}, \qquad
+m^2 \in \mathbb{F}, \qquad
+P_{ij} \in \mathrm{SU}(2,\mathbb{F}[\delta]), \qquad
+E_{ij} \in \mathfrak{su}(2,\mathbb{F}[\delta]),
+$$
+
+the entire model reduces identically to the standard Hermitian $\mathrm{SU}(2)$ doublet (note that both the momentum slice $\pi_i^\chi = J\overline{\pi_i^\phi}$ and the base-field mass condition $m^2 \in \mathbb{F}$ are essential).
+
+With right-trivialized cotangent coordinates $(\mathrm{d}P_e)P_e^{-1}$ and the non-degenerate $\mathbb{F}$-bilinear pairing $\langle A, B\rangle_{\mathbb{F}} = -\operatorname{re}\operatorname{tr}(AB)$, the scheme comes from an explicit $\mathbb{F}$-valued Hamiltonian $\mathcal{H}$ and canonical $1$-form $\theta$ ($\omega = -\mathrm{d}\theta$, $\iota_{X_{\mathcal{H}}}\omega = \mathrm{d}\mathcal{H}$):
+
+- Over $\mathbb{R}$ or $\mathbb{C}$ this gives the usual continuous-time Hamiltonian equations; over general (including finite) fields it is understood algebraically via directional derivations on coordinate functions.
+- Under the matching convention $\iota_{\eta_{\mathcal{M}}}\omega = \mathrm{d}\langle\mu, \eta\rangle_{\mathbb{F}}$, the local $\mathrm{SL}(2, \mathbb{F}[\delta])$ momentum map is $\mu_i = -\mathcal{G}_i$, so the non-abelian **Gauss constraint** $\mathcal{G}_i = \sum_{j\sim i} E_{ij} - \rho_i = 0$ is precisely the zero-momentum locus.
+- Along non-compact boost directions, $-\frac{1}{2}\operatorname{re}\operatorname{tr}(E_{ij}^2)$ and $\operatorname{re}(\tilde{\pi}_i^\chi \pi_i^\phi)$ are indefinite; on the real slice over $\mathbb{R}$ (and on rational states under the usual ordering of $\mathbb{Q}$) with $m^2 \ge 0$, $\mathcal{H}$ is nonnegative with positive kinetic terms and nonnegative potential terms.
+
+## 3. Kick–Cayley-Drift–Kick (KCDK) Preservation
+
+Using both the Wilson staple force $f^{\mathrm{W}}(H) = -\operatorname{tl}(H)$ and the $p_4$ staple force $f^{p_4}(H) = -\overline{T(H)}\,\operatorname{tl}(H)$, each symmetric step $S(h)$ performs:
+
+1. **Half-kick ($h/2$):** exact split update of $E_{ij}$, $\pi_i^\phi$, and $\pi_i^\chi$,
+2. **Full drift ($h$):** rational Cayley link drift $P'_{ij} = \operatorname{ca}(\frac{h}{2}E_{ij}^{\mathrm{mid}})P_{ij}$ and exact linear matter drift,
+3. **Half-kick ($h/2$):** second exact split update of $E'_{ij}$, $\pi_i^{\phi\prime}$, and $\pi_i^{\chi\prime}$.
+
+Because $\operatorname{ca}(\frac{h}{2}E_{ij}^{\mathrm{mid}})$ is a polynomial in $E_{ij}^{\mathrm{mid}}$, it commutes with $E_{ij}^{\mathrm{mid}}$—leaving **both** endpoint electric views unchanged during the drift. Combined with exact staple-force cancellation in each common vertex frame and the symplectic matter-kick cancellation, we prove:
+
+- exact one-step non-abelian **Gauss preservation** ($\mathcal{G}'_i = \mathcal{G}_i$) on every substep,
+- exact time-centred **discrete continuity** ($\rho'_i - \rho_i = -\frac{h}{2}\sum_{j\sim i}(J_{ij} + J'_{ij})$),
+- exact **time-reversibility** $S(-h) \circ S(h) = \mathrm{id}$ (assuming forward and reverse Cayley denominators are admissible),
+- exact local $\mathrm{SL}(2, \mathbb{F}[\delta])$ **gauge covariance**, and
+- automatic preservation of the tetrahedral **Bianchi identity** (as an identity of any inverse-oriented $\mathrm{SL}(2, \mathbb{F}[\delta])$ link assignment).
+
+*Important caveat:* the kicks and matter drift are exact Hamiltonian split maps, while the non-abelian Cayley link drift is a rational second-order Lie-group approximation. The full KCDK map is symmetric and reversible, **not** claimed to be symplectic.
+
+## 4. Python Tests and Lean 4 Verification
+
+### Two-stage Python checks (`scripts/explore_sl2_dynamics.py`)
+
+- **Exact $p_4$ identity:** `75/75` checks pass (`25/25` each over $\mathbb{Q}[\delta]$, $\mathbb{F}_7[\delta] \cong \mathbb{F}_{49}$, and $\mathbb{F}_{11}[\delta] \cong \mathbb{F}_{121}$).
+- **Stage 1 — unitary $\mathrm{SU}(2, \mathbb{F}[\delta])$ on a $4\times 3$ periodic lattice:**
+  - `6/6` exact batteries pass (Gauss, continuity, reversibility, gauge covariance, $\mathrm{SU}(2)$ closure, and exact match with the symplectic real slice).
+  - Exact $\mathbb{Q}[\delta]$ matter-mode dispersion hits spread $59/400$ with two-step residual identically `0`; finite-amplitude ($\varepsilon = 10^{-3}$) gauge-mode checks match $h^2\lambda/4 = 0.125$ with residuals $8.50\times 10^{-8}$ ($f^{\mathrm{W}}$) and $1.90\times 10^{-7}$ ($f^{p_4}$).
+  - Projected float64 runs (using skew-traceless projection and $\operatorname{re} T(H)$ in $f^{p_4}$ to suppress rounding leakage) show second-order convergence (`ratios [4.082, 4.031]`), a bounded $T = 200$ energy-error plateau with observed $h^2$ scaling (`ratio 3.96`, $|\Delta\mathcal{G}| \le 2.05\times 10^{-13}$, $|PP^\dagger - I| \le 4.42\times 10^{-14}$), and a `16.6×` jump in a two-point comparison across $h_{\mathrm{crit}} = \sqrt{2}$ over 60 steps.
+- **Stage 2 — full $\mathrm{SL}(2, \mathbb{F}[\delta])$ on $K_5$ and $\partial\Delta^5 = K_6$:**
+  - `12/12` sampled exact one-step batteries pass (one admissible state and non-unitary gauge transformation per graph/field/force combination).
+  - 10-step evolution on $\partial\Delta^5$ over $\mathbb{F}_{49}$ and $\mathbb{F}_{121}$ preserves all `15/15` Bianchi identities and Gauss's law identically. (Over $\mathbb{Q}[\delta]$, multi-step $f^{p_4}$ hits rapid `Fraction` GCD growth from high-degree triangle holonomies and denominator squaring in $\operatorname{ca}$.)
+  - On the **curved null-unipotent $K_5$** witness (zero-electric, zero-matter initial data; all 10 triangles at $p_4 = 0$), the two forces coincide ($F^{\mathrm{W}} = F^{p_4}$), **8/10 edges are nonzero**, all vertex sums cancel, and after one step ($h = 1/4$) all 10 triangles remain in the abelian unipotent subgroup with $p_4 = 0$.
+  - An illustrative 40-step float64 $\mathrm{SL}(2, \mathbb{C})$ run shows $\max|P|$ climbing `1.67 → 2.938`, illustrating different finite-time behaviour from the projected compact-real $\mathrm{SU}(2)$ run.
+
+### Core-only Lean 4 (`lean/UHG_SL2_Dynamics.lean`)
+
+Compiled on `leanprover/lean4:v4.37.1` with zero explicit imports, no Mathlib, zero `sorryAx`, and zero warnings, the file audits **21 theorem and benchmark declarations**: **20** on Lean's standard axioms `[propext, Classical.choice, Quot.sound]` and **1** (`bench_p4_identity_f7_f11`, checking cleared-denominator congruences mod 7 and mod 11) completely axiom-free.
+
+Scope stays transparent: Lean certifies the single-edge, single-face, and single-vertex algebraic building blocks plus three exact kernel benchmarks—not full finite-graph summations, composed reversibility, graph-level gauge covariance, Hamiltonian directional derivations, full real-slice update equality, or the $K_5$ matrix evolution.
+
+## 5. Honest Takeaway and What's Next
+
+This is solid, transparent groundwork rather than a physics breakthrough: the individual pieces ($\mathrm{SL}(2)$ two-spinors, finite-field Minkowski spaces, Hamiltonian lattice gauge theory, Cayley integration) are well-known in classical frameworks. What it adds is a clean, exact-arithmetic synthesis tying Wildberger's anchor-to-cap half-spread $p_4$ directly to a quadratic $\mathbf{b}^2 - \mathbf{e}^2$ plaquette action and constraint-preserving discrete dynamics—complete with reproducible Python scripts and a core-only Lean 4 audit.
+
+The sharpest next target is **coupling geometry to curvature**: pairing the 3D UHG face quadreas $A_\Delta$ ([doi:10.5281/zenodo.25737199](https://doi.org/10.5281/zenodo.25737199)) with $p_4(\Lambda(H_\Delta))$ on $\partial\Delta^5$ and larger 4-complexes, to test how those unipotent $p_4 = 0$ directions with nonzero staple force behave in a Regge-style discrete action.
+
+---
+
+**Full paper, Python script, Lean 4 source, and verification logs:** [https://doi.org/10.5281/zenodo.25881436](https://doi.org/10.5281/zenodo.25881436)
