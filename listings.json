@@ -2,6 +2,7 @@
   {
     "listing": "/physics.html",
     "items": [
+      "/posts/UHG-Physics-Connections/index.html",
       "/posts/(3+1)-D-Discrete-Lorentz-Gauge-Theory/index.html",
       "/posts/Krein-space-COPS-model/index.html",
       "/posts/finitist-krein-lean4-verification/index.html",
@@ -34,8 +35,9 @@
     ]
   },
   {
-    "listing": "/index.html",
+    "listing": "/math.html",
     "items": [
+      "/posts/UHG-Physics-Connections/index.html",
       "/posts/(3+1)-D-Discrete-Lorentz-Gauge-Theory/index.html",
       "/posts/Krein-space-COPS-model/index.html",
       "/posts/3D-UHG-Tetrahedron/index.html",
@@ -51,7 +53,6 @@
       "/posts/bargmann-quaternion/index.html",
       "/posts/rotor-lattice-qed/index.html",
       "/posts/rotor-math-electromagnetic-part9/index.html",
-      "/posts/rotor-math-electromagnetic-part8/index.html",
       "/posts/rotor-math-electromagnetic-part7/index.html",
       "/posts/rotor-math-electromagnetic-part6/index.html",
       "/posts/rotor-math-electromagnetic-part5/index.html",
@@ -72,9 +73,7 @@
       "/posts/parallax-diagonal-triangulation/index.html",
       "/posts/reciprocal-parallax-symmetry/index.html",
       "/posts/uhg-invariants-from-4-null-points/index.html",
-      "/posts/from-galois-to-ghost-parity/index.html",
       "/posts/quadrea-projective-quadrangle/index.html",
-      "/posts/no-infinities-allowed/index.html",
       "/posts/projective-trigonometry-tetrahedron/index.html",
       "/posts/projective-quadrume/index.html",
       "/posts/orthic-mass-gap-null-tetrahedra/index.html",
@@ -83,8 +82,9 @@
     ]
   },
   {
-    "listing": "/math.html",
+    "listing": "/index.html",
     "items": [
+      "/posts/UHG-Physics-Connections/index.html",
       "/posts/(3+1)-D-Discrete-Lorentz-Gauge-Theory/index.html",
       "/posts/Krein-space-COPS-model/index.html",
       "/posts/3D-UHG-Tetrahedron/index.html",
@@ -100,6 +100,7 @@
       "/posts/bargmann-quaternion/index.html",
       "/posts/rotor-lattice-qed/index.html",
       "/posts/rotor-math-electromagnetic-part9/index.html",
+      "/posts/rotor-math-electromagnetic-part8/index.html",
       "/posts/rotor-math-electromagnetic-part7/index.html",
       "/posts/rotor-math-electromagnetic-part6/index.html",
       "/posts/rotor-math-electromagnetic-part5/index.html",
@@ -120,7 +121,9 @@
       "/posts/parallax-diagonal-triangulation/index.html",
       "/posts/reciprocal-parallax-symmetry/index.html",
       "/posts/uhg-invariants-from-4-null-points/index.html",
+      "/posts/from-galois-to-ghost-parity/index.html",
       "/posts/quadrea-projective-quadrangle/index.html",
+      "/posts/no-infinities-allowed/index.html",
       "/posts/projective-trigonometry-tetrahedron/index.html",
       "/posts/projective-quadrume/index.html",
       "/posts/orthic-mass-gap-null-tetrahedra/index.html",

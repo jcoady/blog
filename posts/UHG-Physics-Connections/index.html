@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.40">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="John D. Coady">
+<meta name="dcterms.date" content="2027-01-01">
+<meta name="description" content="How classical spinor, lattice-gauge, spin-foam, and finite-field Lorentz frameworks are actually used in physics—and what role a square-root-free, Lean 4-verified UHG formulation can realistically play.">
+
+<title>From Algebraic Sandbox to Physics: Where Discrete SL(2, F[δ]) Lorentz Geometry Fits – John Coady’s Blog</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-fe7872a82928c9cb84149cb81cc2feaf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">John Coady’s Blog</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">All Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../math.html"> 
+<span class="menu-text">Pure Mathematics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../physics.html"> 
+<span class="menu-text">Math Physics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://orcid.org/0009-0008-6020-5733"> 
+<span class="menu-text"><img src="https://upload.wikimedia.org/wikipedia/commons/0/06/ORCID_iD.svg" alt="ORCID iD" style="height:20px; width:20px; vertical-align:-3px;"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://x.com/johndavidcoady"> <i class="bi bi-twitter-x" role="img" aria-label="X">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/jcoady"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">From Algebraic Sandbox to Physics: Where Discrete SL(2, F[δ]) Lorentz Geometry Fits</h1>
+                  <div>
+        <div class="description">
+          How classical spinor, lattice-gauge, spin-foam, and finite-field Lorentz frameworks are actually used in physics—and what role a square-root-free, Lean 4-verified UHG formulation can realistically play.
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">pure-math</div>
+                <div class="quarto-category">mathematical-physics</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>John D. Coady </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">January 1, 2027</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#how-the-prior-frameworks-are-used-in-physics" id="toc-how-the-prior-frameworks-are-used-in-physics" class="nav-link active" data-scroll-target="#how-the-prior-frameworks-are-used-in-physics">1. How the Prior Frameworks Are Used in Physics</a>
+  <ul class="collapse">
+  <li><a href="#everyday-workhorses-of-modern-physics" id="toc-everyday-workhorses-of-modern-physics" class="nav-link" data-scroll-target="#everyday-workhorses-of-modern-physics">Everyday workhorses of modern physics</a></li>
+  <li><a href="#active-theoretical-and-quantum-gravity-frameworks" id="toc-active-theoretical-and-quantum-gravity-frameworks" class="nav-link" data-scroll-target="#active-theoretical-and-quantum-gravity-frameworks">Active theoretical and quantum-gravity frameworks</a></li>
+  <li><a href="#exploratory-finite-field-tradition" id="toc-exploratory-finite-field-tradition" class="nav-link" data-scroll-target="#exploratory-finite-field-tradition">Exploratory finite-field tradition</a></li>
+  </ul></li>
+  <li><a href="#where-our-exact-mathrmsl2-mathbbfdelta-framework-can-be-used" id="toc-where-our-exact-mathrmsl2-mathbbfdelta-framework-can-be-used" class="nav-link" data-scroll-target="#where-our-exact-mathrmsl2-mathbbfdelta-framework-can-be-used">2. Where Our Exact <span class="math inline">\(\mathrm{SL}(2, \mathbb{F}[\delta])\)</span> Framework Can Be Used</a></li>
+  <li><a href="#clear-practical-boundaries" id="toc-clear-practical-boundaries" class="nav-link" data-scroll-target="#clear-practical-boundaries">3. Clear Practical Boundaries</a></li>
+  <li><a href="#looking-ahead" id="toc-looking-ahead" class="nav-link" data-scroll-target="#looking-ahead">Looking Ahead</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<p>After publishing my recent paper and <a href="LINK-TO-DEC-30-POST">previous post</a> on discrete <span class="math inline">\((3+1)\)</span>-dimensional Lorentz gauge theory over <span class="math inline">\(\mathrm{SL}(2, \mathbb{F}[T]/(T^2+1))\)</span>, a natural question comes up: <em>how do these algebraic ideas actually connect to real physics?</em></p>
+<p>The short answer is straightforward:</p>
+<blockquote class="blockquote">
+<p>Many of the classical mathematical frameworks synthesized in the paper are deeply embedded in modern physics. The exact, square-root-free Universal Hyperbolic Geometry (UHG) formulation built on top of them can also be used in physics—specifically as an <strong>exact kinematic testbed, diagnostic toolkit, and formally verified reference implementation</strong>, rather than as a standalone physical theory.</p>
+</blockquote>
+<p>Keeping that distinction clear makes it much easier to see both what <em>is</em> genuinely useful here and what remains outside its scope.</p>
+<section id="how-the-prior-frameworks-are-used-in-physics" class="level2">
+<h2 class="anchored" data-anchor-id="how-the-prior-frameworks-are-used-in-physics">1. How the Prior Frameworks Are Used in Physics</h2>
+<p>The building blocks in the paper come from well-established traditions that play very different roles in physics. It helps to separate them into three tiers.</p>
+<section id="everyday-workhorses-of-modern-physics" class="level3">
+<h3 class="anchored" data-anchor-id="everyday-workhorses-of-modern-physics">Everyday workhorses of modern physics</h3>
+<ul>
+<li><strong>Penrose–Rindler two-spinors (<span class="math inline">\(\mathrm{SL}(2, \mathbb{C}) \to \mathrm{SO}^+(1,3)\)</span>):</strong> Writing a 4D spacetime event <span class="math inline">\((t, x, y, z)\)</span> as a <span class="math inline">\(2\times 2\)</span> Hermitian matrix <span class="math inline">\(X\)</span> with action <span class="math inline">\(X \mapsto P^\dagger X P\)</span> (Penrose &amp; Rindler, 1984) is standard machinery across particle physics and relativity. It underpins Weyl and Dirac spinors, the Newman–Penrose formalism for black holes and gravitational waves, twistor theory, and modern spinor-helicity methods for scattering amplitudes.</li>
+<li><strong>Electromagnetic invariants (<span class="math inline">\(\mathbf{e}^2 - \mathbf{b}^2\)</span> and <span class="math inline">\(\mathbf{e}\cdot\mathbf{b}\)</span>):</strong> The complexified Riemann–Silberstein invariant <span class="math inline">\(\mathcal{Q}_{\mathrm{rs}} = (\mathbf{e}^2 - \mathbf{b}^2) + 2\delta(\mathbf{e}\cdot\mathbf{b})\)</span> captures the two classical Lorentz invariants of the electromagnetic field tensor. Its vanishing (<span class="math inline">\(\mathbf{e}^2 = \mathbf{b}^2\)</span>, <span class="math inline">\(\mathbf{e}\cdot\mathbf{b} = 0\)</span>) is the textbook signature of null electromagnetic waves such as plane-wave light.</li>
+<li><strong>Wilson lattice gauge theory (1974):</strong> Placing group-valued transport matrices <span class="math inline">\(P_{ij}\)</span> on graph edges, transforming them by <span class="math inline">\(P'_{ij} = g_i^{-1} P_{ij} g_j\)</span> at vertices, forming closed Wilson loops, and imposing non-abelian Bianchi identities on faces are the core tools of <strong>lattice QCD</strong>, used worldwide on supercomputers to compute strong-force physics and hadron masses from first principles.</li>
+</ul>
+</section>
+<section id="active-theoretical-and-quantum-gravity-frameworks" class="level3">
+<h3 class="anchored" data-anchor-id="active-theoretical-and-quantum-gravity-frameworks">Active theoretical and quantum-gravity frameworks</h3>
+<ul>
+<li><strong>Regge calculus (1961) and Lorentzian spin foams (e.g., EPRL, 2008):</strong> Regge calculus discretizes general relativity onto triangulated 4-manifolds using simplex edge lengths and volumes instead of smooth coordinates. Spin-foam models such as Engle–Livine–Pereira–Rovelli (EPRL) attach <span class="math inline">\(\mathrm{SL}(2, \mathbb{C})\)</span> holonomies and spinor/bivector data to the faces and tetrahedra of 4-simplices and triangulated 4-complexes—the same combinatorial arena as <span class="math inline">\(\partial\Delta^5\)</span>.</li>
+<li><strong>Fricke–Klein <span class="math inline">\(\mathrm{SL}(2)\)</span> trace algebras:</strong> Polynomial trace identities for triples of <span class="math inline">\(\mathrm{SL}(2)\)</span> matrices (Fricke &amp; Klein, 1897; Goldman, 2009) hold over arbitrary commutative rings. In physics, they appear naturally in <span class="math inline">\((2+1)\)</span>-dimensional gravity (via its Chern–Simons formulation) and in the geometry of flat holonomy spaces.</li>
+<li><strong>Cayley–Menger distance geometry (1841 / 1928):</strong> Testing whether pairwise pairings or distances can embed flatly in <span class="math inline">\(d\)</span> dimensions via Gram-matrix ranks and vanishing minors is widely used in structural and molecular geometry, robotics, and discrete gravity.</li>
+</ul>
+</section>
+<section id="exploratory-finite-field-tradition" class="level3">
+<h3 class="anchored" data-anchor-id="exploratory-finite-field-tradition">Exploratory finite-field tradition</h3>
+<ul>
+<li><strong>Finite-field Minkowski and Lorentz geometry:</strong> Replacing <span class="math inline">\(\mathbb{R}\)</span> and <span class="math inline">\(\mathbb{C}\)</span> with a prime field <span class="math inline">\(\mathbb{F}_p\)</span> (<span class="math inline">\(p \equiv 3 \pmod 4\)</span>) and its quadratic extension <span class="math inline">\(\mathbb{F}_{p^2} = \mathbb{F}_p[\delta]\)</span> (<span class="math inline">\(\delta^2 = -1\)</span>)—including the order-<span class="math inline">\((p+1)\)</span> norm-one subgroup of <span class="math inline">\(\mathbb{F}_{p^2}^\times\)</span>—has a long history in theoretical physics, going back to Järnefelt (1951), Järnefelt &amp; Kustaanheimo (1952), Coish (1959), Joos (1964), Beltrametti &amp; Blasi (1968), and Nambu (1987). Coish even explored interpreting the cyclic norm-one subgroup as an internal charge-like symmetry. While this tradition has not produced a working model of real-world particle physics or gravity, it provides a clean algebraic arena for discrete Lorentz geometry without infinities or transcendental functions.</li>
+</ul>
+</section>
+</section>
+<section id="where-our-exact-mathrmsl2-mathbbfdelta-framework-can-be-used" class="level2">
+<h2 class="anchored" data-anchor-id="where-our-exact-mathrmsl2-mathbbfdelta-framework-can-be-used">2. Where Our Exact <span class="math inline">\(\mathrm{SL}(2, \mathbb{F}[\delta])\)</span> Framework Can Be Used</h2>
+<p>Because the UHG formulation faithfully preserves the algebra of spinors, Lorentz transformations, bivectors, holonomies, and Bianchi identities over <span class="math inline">\(\mathbb{Q}[\delta]\)</span> and <span class="math inline">\(\mathbb{F}_p[\delta]\)</span>, it can play several concrete roles in physics and mathematical physics:</p>
+<ol type="1">
+<li><strong>Exact, zero-rounding-error testbeds and benchmarks:</strong> Working over <span class="math inline">\(\mathbb{Q}[\delta]\)</span> eliminates floating-point drift completely. When testing discrete-geometry code, holonomy routines, or algebraic trace formulas, small exact fraction witnesses—like the screw half-trace <span class="math inline">\(w = \frac{3}{5} + \frac{4}{5}\delta\)</span>, the curved <span class="math inline">\(K_5\)</span> determinant <span class="math inline">\(\det_5 = -16\)</span>, or the uniform <span class="math inline">\(K_6\)</span> determinant <span class="math inline">\(\det_6 = -\frac{3125}{4096}\)</span>—provide unambiguous ground truth.</li>
+<li><strong>Discrete curvature diagnostics and counterexamples:</strong> Connecting <span class="math inline">\(\mathrm{SL}(2, \mathbb{F}[\delta])\)</span> holonomies directly to the edge-covariant Gram matrix <span class="math inline">\(G^{\mathrm{conn}}\)</span> exposes sharp failure modes for naive flatness tests. In particular, the pure null-unipotent <span class="math inline">\(K_5\)</span> witness has <span class="math inline">\(p_4(\Lambda(H_\Delta)) = 0\)</span> on all ten triangles (four flat, six non-identity parabolic), yet <span class="math inline">\(\operatorname{rank}(G^{\mathrm{conn}}) = 5\)</span>, proving that vanishing half-spread on every face does <em>not</em> imply adjoint flatness. Likewise, the uniform <span class="math inline">\(S_{1/4}^{(3,1)}\)</span> connection on <span class="math inline">\(K_6\)</span> passes every principal <span class="math inline">\(5\times 5\)</span> minor test while having genuine matrix rank <span class="math inline">\(6\)</span>.</li>
+<li><strong>Machine-verified mathematical physics (Lean 4):</strong> Formalizing spinor transformations, gauge invariance, trace reductions, and Bianchi identities in core-only Lean 4 eliminates silent sign, ordering, and convention errors—increasingly useful when chaining together delicate algebraic identities across papers.</li>
+<li><strong>Finite-field toy models on small 4-complexes:</strong> Over <span class="math inline">\(\mathbb{F}_{p^2}\)</span> (<span class="math inline">\(p \equiv 3 \pmod 4\)</span>), the minimal closed <span class="math inline">\(4\)</span>-sphere <span class="math inline">\(\partial\Delta^5\)</span> and ideal tetrahedra on <span class="math inline">\(\mathbb{P}^1(\mathbb{F}_{p^2})\)</span> give exact, finite arenas for exploring discrete Lorentz kinematics, orientation-sensitive chiral Fricke–Klein splits, and Pachner moves without transcendental functions.</li>
+<li><strong>Teaching and geometric intuition:</strong> Introducing Lorentz boosts, screw motions, bivectors, and non-abelian holonomies using small rational fractions and the anchor-to-cap map <span class="math inline">\(\operatorname{ca}(A)\)</span> avoids hiding the underlying geometry behind <span class="math inline">\(\sinh\)</span>, <span class="math inline">\(\cosh\)</span>, and decimal approximations.</li>
+</ol>
+</section>
+<section id="clear-practical-boundaries" class="level2">
+<h2 class="anchored" data-anchor-id="clear-practical-boundaries">3. Clear Practical Boundaries</h2>
+<p>Being clear about what the framework <em>does</em> do also means being clear about what it <em>does not</em> replace:</p>
+<ul>
+<li><strong>Kinematics rather than dynamics:</strong> The current framework builds the geometric stage—symmetries, edge transports, invariants, rank bounds, and Bianchi identities. It does not yet derive dynamical equations of motion from an action principle (such as Regge/Einstein gravity, Yang–Mills, or Dirac equations), nor does it define interacting continuum quantum field theory or scattering amplitudes.</li>
+<li><strong>Spacetime symmetry rather than internal forces:</strong> <span class="math inline">\(\mathrm{SL}(2, \mathbb{F}[\delta])\)</span> encodes Lorentz (spacetime) transformations. Reproducing the Standard Model additionally requires compact internal gauge groups (<span class="math inline">\(\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)\)</span>), matter representations, and symmetry-breaking structure.</li>
+<li><strong>Scaling to large simulations:</strong> Exact rational arithmetic over <span class="math inline">\(\mathbb{Q}\)</span> suffers rapid numerator and denominator growth on large meshes. Production lattice QCD and numerical relativity rightly rely on floating-point arithmetic; exact <span class="math inline">\(\mathbb{Q}[\delta]\)</span> and <span class="math inline">\(\mathbb{F}_p[\delta]\)</span> methods are best suited to small exact benchmarks, symbolic proofs, finite-field experiments, and formal verification.</li>
+</ul>
+</section>
+<section id="looking-ahead" class="level2">
+<h2 class="anchored" data-anchor-id="looking-ahead">Looking Ahead</h2>
+<p>Within those boundaries, the most natural physics-adjacent next steps are concrete rather than speculative: studying ideal tetrahedra and <span class="math inline">\(2\)</span>–<span class="math inline">\(3\)</span> Pachner moves on <span class="math inline">\(\mathbb{P}^1(\mathbb{F}_{p^2})\)</span>, testing whether discrete curvature invariants built from <span class="math inline">\(p_4\)</span> and dihedral spreads yield clean discrete actions on small 4-complexes like <span class="math inline">\(\partial\Delta^5\)</span>, and expanding the Lean 4 formalization to cover the spin-kernel lemma and finite-4-complex Cayley propagators.</p>
+<p>In short, the classical mathematics behind <span class="math inline">\(\mathrm{SL}(2, \mathbb{F}[\delta])\)</span> already has a strong track record in physics. Packaging it inside a single square-root-free, Lean 4-verified UHG framework turns it into a sharp exact sandbox for discrete Lorentz geometry and gauge kinematics—while leaving the harder dynamical questions cleanly in view.</p>
+<hr>
+<p><em>Related paper (Zenodo, PDF, LaTeX source, Python scripts, and Lean 4 formalization):</em> <a href="https://doi.org/10.5281/zenodo.25800847">https://doi.org/10.5281/zenodo.25800847</a></p>
+
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/jcoady\.github\.io\/blog\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<script src="https://giscus.app/client.js" data-repo="jcoady/blog" data-repo-id="R_kgDOUEMSRA" data-category="General" data-category-id="DIC_kwDOUEMSRM4DEZKl" data-mapping="pathname" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="en" crossorigin="anonymous" async="">
+</script>
+<input type="hidden" id="giscus-base-theme" value="preferred_color_scheme">
+<input type="hidden" id="giscus-alt-theme" value="preferred_color_scheme">
+</div> <!-- /content -->
+
+
+
+
+</body></html>
