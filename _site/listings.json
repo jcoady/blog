@@ -2,7 +2,8 @@
   {
     "listing": "/physics.html",
     "items": [
-      "/posts/*3+1)-D-Discrete-Lorentz-Gauge-Theory/index.html",
+      "/posts/UHG-Physics-Connections/index.html",
+      "/posts/(3+1)-D-Discrete-Lorentz-Gauge-Theory/index.html",
       "/posts/Krein-space-COPS-model/index.html",
       "/posts/finitist-krein-lean4-verification/index.html",
       "/posts/uhg-roadmap-and-physics-connections/index.html",
@@ -36,7 +37,8 @@
   {
     "listing": "/index.html",
     "items": [
-      "/posts/*3+1)-D-Discrete-Lorentz-Gauge-Theory/index.html",
+      "/posts/UHG-Physics-Connections/index.html",
+      "/posts/(3+1)-D-Discrete-Lorentz-Gauge-Theory/index.html",
       "/posts/Krein-space-COPS-model/index.html",
       "/posts/3D-UHG-Tetrahedron/index.html",
       "/posts/skew-quadrilateral-quadrea/index.html",
@@ -85,7 +87,8 @@
   {
     "listing": "/math.html",
     "items": [
-      "/posts/*3+1)-D-Discrete-Lorentz-Gauge-Theory/index.html",
+      "/posts/UHG-Physics-Connections/index.html",
+      "/posts/(3+1)-D-Discrete-Lorentz-Gauge-Theory/index.html",
       "/posts/Krein-space-COPS-model/index.html",
       "/posts/3D-UHG-Tetrahedron/index.html",
       "/posts/skew-quadrilateral-quadrea/index.html",
